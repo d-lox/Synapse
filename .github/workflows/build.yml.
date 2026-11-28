@@ -3,9 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-  workflow_dispatch: # This lets you start the build manually from the Actions tab
+  workflow_dispatch:
 
 jobs:
   build:
@@ -25,10 +23,11 @@ jobs:
       uses: subosito/flutter-action@v2
       with:
         channel: 'stable'
-        cache: true
 
-    - name: Install dependencies
-      run: flutter pub get
+    - name: Generate Android files and get dependencies
+      run: |
+        flutter create . --platforms=android
+        flutter pub get
 
     - name: Build APK
       run: flutter build apk --release
