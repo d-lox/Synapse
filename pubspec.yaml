@@ -1,0 +1,33 @@
+name: synapse
+description: "An interactive 2D animated explanatory game for NCERT Physics, Chemistry, and Biology."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  # Add this package to generate the app icon automatically
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  # This tells Flutter where your logo is
+  assets:
+    - M.png
+
+# This section automatically turns M.png into the actual app icon
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "M.png"
+  min_sdk_android: 21
