@@ -1,0 +1,85 @@
+name: Build Synapse APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Stamp build number
+        run: echo "${{ github.run_number }}" > www/build.txt
+
+      - name: Install Capacitor
+        run: npm install
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Copy web files into Android
+        run: npx cap sync android
+
+      - name: Restore signing key
+        run: |
+          printf '%s' "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/app/synapse.keystore
+          ls -l android/app/synapse.keystore
+
+      - name: Set version and signing
+        env:
+          VC: ${{ github.run_number }}
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const p = 'android/app/build.gradle';
+          let g = fs.readFileSync(p, 'utf8');
+          const vc = process.env.VC;
+          g = g.replace(/versionCode\s+\d+/, 'versionCode ' + vc);
+          g = g.replace(/versionName\s+"[^"]*"/, 'versionName "1.0.' + vc + '"');
+          g = g.replace(/android\s*\{/, `android {
+    signingConfigs {
+        release {
+            storeFile file("synapse.keystore")
+            storePassword System.getenv("KS_PASS")
+            keyAlias "synapse"
+            keyPassword System.getenv("KS_PASS")
+        }
+    }`);
+          g = g.replace(/buildTypes\s*\{\s*release\s*\{/, `buildTypes {
+        release {
+            signingConfig signingConfigs.release`);
+          fs.writeFileSync(p, g);
+          console.log('versionCode set to ' + vc);
+          EOF
+
+      - name: Build signed APK
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Confirm it is signed
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          ls -lh "$APK"
+          $ANDROID_HOME/build-tools/34.0.0/apksigner verify --print-certs "$APK" | grep -i "SHA-256" || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Synapse-APK-build-${{ github.run_number }}
+          path: android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 30
