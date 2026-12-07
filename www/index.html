@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="glass" data-bright="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Synapse</title>
+<style>
+:root{
+  --bg:#0B0D12; --bg2:#141824; --text:#F2F5FF; --dim:#9AA4C2; --accent:#6EA8FF;
+  --surface:rgba(255,255,255,.06); --border:1px solid rgba(255,255,255,.14);
+  --radius:20px; --blur:blur(18px); --shadow:0 8px 32px rgba(0,0,0,.45);
+  --pad:18px; --font:16px;
+}
+html[data-bright="light"]{--bg:#EEF1F8;--bg2:#FFFFFF;--text:#10131C;--dim:#55607A;--surface:rgba(255,255,255,.7);--border:1px solid rgba(0,0,0,.08);--shadow:0 8px 28px rgba(20,30,60,.12)}
+html[data-bright="amoled"]{--bg:#000;--bg2:#070707;--surface:rgba(255,255,255,.04)}
+
+html[data-theme="glass"]{--radius:20px;--blur:blur(20px)}
+html[data-theme="liquid"]{--radius:28px;--blur:blur(26px);--accent:#7CF3E3;--surface:rgba(255,255,255,.09)}
+html[data-theme="clay"]{--radius:30px;--blur:none;--accent:#FFB4A2;--surface:#1C2130;--shadow:8px 8px 18px rgba(0,0,0,.5),-6px -6px 16px rgba(255,255,255,.05)}
+html[data-theme="skeuo"]{--radius:12px;--blur:none;--accent:#D9A441;--surface:linear-gradient(#2A2F3C,#1B1F29);--border:1px solid rgba(0,0,0,.6);--shadow:0 2px 0 rgba(255,255,255,.12) inset,0 6px 14px rgba(0,0,0,.6)}
+html[data-theme="maxi"]{--radius:8px;--blur:none;--accent:#FF4FD8;--surface:linear-gradient(135deg,#2B1055,#7F1D9B);--border:3px solid #FFD93D;--shadow:6px 6px 0 #FFD93D}
+html[data-theme="spatial"]{--radius:24px;--blur:blur(8px);--accent:#A8FF9E;--surface:rgba(255,255,255,.05);--shadow:0 20px 60px rgba(0,0,0,.6)}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:var(--font);color:var(--text);
+  background:radial-gradient(900px 500px at 15% -10%,var(--bg2),var(--bg)) fixed;
+  min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);}
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:30px;margin:6px 0 2px;letter-spacing:-.5px}
+.sub{color:var(--dim);margin:0 0 22px;font-size:14px}
+.card{background:var(--surface);border:var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  padding:var(--pad);margin-bottom:14px;transition:transform .25s ease}
+.card:active{transform:scale(.985)}
+.label{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:14px;color:var(--text);background:var(--surface);
+  border:var(--border);border-radius:calc(var(--radius) / 1.8);padding:10px 14px}
+button.on{background:var(--accent);color:#0B0D12;font-weight:700;border-color:transparent}
+.big{width:100%;padding:16px;font-size:17px;font-weight:700;background:var(--accent);color:#0B0D12;border:none;border-radius:var(--radius);margin-top:4px}
+.count{font-size:46px;font-weight:800;text-align:center;margin:6px 0 2px}
+.foot{color:var(--dim);font-size:12px;text-align:center;margin-top:26px;line-height:1.7}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Synapse</h1>
+  <p class="sub">Offline revision for Class 11-12, NEET and JEE</p>
+
+  <div class="card">
+    <div class="label">Theme</div>
+    <div class="row" id="themes"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Brightness</div>
+    <div class="row" id="brights"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Update test</div>
+    <div class="count" id="count">0</div>
+    <p class="sub" style="text-align:center;margin:0 0 12px">Taps saved on this device</p>
+    <button class="big" id="tap">Tap to save progress</button>
+  </div>
+
+  <p class="foot">
+    Build <span id="ver">-</span> · Data schema v1<br>
+    100% offline. Nothing leaves your phone.
+  </p>
+</div>
+
+<script>
+var THEMES=[["glass","Glass"],["liquid","Liquid Glass"],["clay","Clay"],
+            ["skeuo","Skeuomorphic"],["maxi","Maximalist"],["spatial","Spatial"]];
+var BRIGHTS=[["dark","Dark"],["light","Light"],["amoled","AMOLED"]];
+var KEY="synapse.save";
+var save={schema:1,taps:0,theme:"glass",bright:"dark"};
+
+try{
+  var raw=localStorage.getItem(KEY);
+  if(raw){
+    var old=JSON.parse(raw);
+    if(!old.schema){old.schema=1;}          // migration slot for future versions
+    save=Object.assign(save,old);
+  }
+}catch(e){}
+
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+function apply(){
+  document.documentElement.setAttribute("data-theme",save.theme);
+  document.documentElement.setAttribute("data-bright",save.bright);
+  document.getElementById("count").textContent=save.taps;
+  draw();
+}
+function draw(){
+  var t=document.getElementById("themes");t.innerHTML="";
+  THEMES.forEach(function(x){
+    var b=document.createElement("button");
+    b.textContent=x[1]; if(save.theme===x[0])b.className="on";
+    b.onclick=function(){save.theme=x[0];store();apply();};
+    t.appendChild(b);
+  });
+  var r=document.getElementById("brights");r.innerHTML="";
+  BRIGHTS.forEach(function(x){
+    var b=document.createElement("button");
+    b.textContent=x[1]; if(save.bright===x[0])b.className="on";
+    b.onclick=function(){save.bright=x[0];store();apply();};
+    r.appendChild(b);
+  });
+}
+document.getElementById("tap").onclick=function(){
+  save.taps++;store();
+  document.getElementById("count").textContent=save.taps;
+  if(navigator.vibrate)navigator.vibrate(12);
+};
+fetch("build.txt").then(function(r){return r.text();})
+  .then(function(t){document.getElementById("ver").textContent=t.trim();})
+  .catch(function(){document.getElementById("ver").textContent="local";});
+apply();
+</script>
+</body>
+</html>
