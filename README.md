@@ -1,6 +1,6 @@
 # SYNAPSE 🧠⚡
 
-An **offline-first, 2D animated, gamified revision application** built for **Class 11 & 12 Physics, Chemistry, and Biology**.
+An **offline-first, 2D&3D animated, gamified revision application** built for **Class 11 & 12 Physics, Chemistry, and Biology**.
 
 Designed specifically for **NEET, JEE, and Class 11 & 12 Board exam aspirants**—as well as any curious learner studying this curriculum—**SYNAPSE** transforms dense textbooks and rote memorization into a playable, visual experience. Every concept is broken down into clear summaries, side-by-side cross-subject analogies, interactive 2D mini-games, and spaced-repetition recall.
 
