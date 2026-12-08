@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "biology-12-health-disease",
+  "subject": "biology",
+  "class": "12",
+  "chapter": "Human Health and Disease",
+  "exams": ["neet", "boards"],
+  "summary": {
+    "short": "This chapter covers common human diseases, the immune system, immunity types, vaccination, allergies, AIDS, cancer and the effects of drug and alcohol abuse. Understanding pathogens and the body's defence is central.",
+    "points": [
+      { "title": "Pathogens", "text": "Disease causing organisms include bacteria, viruses, protozoa, fungi and worms." },
+      { "title": "Immunity", "text": "Innate immunity is present from birth, while acquired immunity develops after exposure." },
+      { "title": "Vaccination", "text": "Vaccines prime the immune system to respond quickly to a specific pathogen." },
+      { "title": "Lifestyle risks", "text": "Drug and alcohol abuse and cancer are major modern health concerns." }
+    ]
+  },
+  "topics": [
+    { "id": "pathogens", "title": "Common diseases and pathogens", "body": "Different pathogens cause specific diseases. Typhoid and pneumonia are bacterial, the common cold is viral, malaria is caused by a protozoan, and ascariasis is caused by a worm. Knowing the pathogen helps in prevention and treatment." },
+    { "id": "immunity", "title": "Innate and acquired immunity", "body": "Innate immunity provides general defence through barriers and cells present from birth. Acquired immunity is specific and develops after exposure to a pathogen. It shows memory, so the response is faster on re-exposure." },
+    { "id": "antibodies", "title": "Antibodies and immune response", "body": "Acquired immunity has humoral immunity involving antibodies produced by B cells, and cell mediated immunity involving T cells. Antibodies are proteins with a characteristic structure of light and heavy chains." },
+    { "id": "vaccination", "title": "Vaccination and immunisation", "body": "A vaccine contains weakened or inactivated pathogens or their parts. It generates memory cells so that a later infection is met with a rapid and strong response. This is the basis of active immunisation." },
+    { "id": "aids-cancer", "title": "AIDS, cancer and drug abuse", "body": "AIDS is caused by HIV, which attacks helper T cells and weakens immunity. Cancer results from uncontrolled cell division. Drug and alcohol abuse harms health and can lead to addiction and organ damage." }
+  ],
+  "formulas": [
+    { "id": "immunity-types", "name": "Types of immunity", "expression": "Innate (non-specific) vs Acquired (specific, has memory)", "meaning": "The two broad categories of defence.", "units": "—" },
+    { "id": "acquired-branches", "name": "Branches of acquired immunity", "expression": "Humoral (B cells, antibodies) + Cell mediated (T cells)", "meaning": "Two arms of specific immunity.", "units": "—" },
+    { "id": "antibody", "name": "Antibody structure", "expression": "2 light chains + 2 heavy chains (H2L2)", "meaning": "Basic structure of an antibody molecule.", "units": "—" },
+    { "id": "hiv-target", "name": "HIV target", "expression": "HIV attacks helper T cells", "meaning": "This reduces immunity and leads to AIDS.", "units": "—" }
+  ],
+  "flashcards": [
+    { "id": "hd-fc-1", "front": "What causes malaria?", "back": "A protozoan of the genus Plasmodium, transmitted by the female Anopheles mosquito." },
+    { "id": "hd-fc-2", "front": "What is the difference between innate and acquired immunity?", "back": "Innate immunity is non-specific and present from birth, while acquired immunity is specific and develops after exposure and shows memory." },
+    { "id": "hd-fc-3", "front": "What is the basic structure of an antibody?", "back": "Two light chains and two heavy chains, written as H2L2." },
+    { "id": "hd-fc-4", "front": "Which cells does HIV mainly attack?", "back": "Helper T cells, which weakens the immune response and leads to AIDS." }
+  ],
+  "questions": [
+    { "id": "hd-q1", "type": "mcq", "question": "Malaria is caused by:", "options": ["A bacterium", "A virus", "A protozoan", "A worm"], "answer": 2, "explanation": "Malaria is caused by the protozoan Plasmodium, carried by the female Anopheles mosquito." },
+    { "id": "hd-q2", "type": "mcq", "question": "Immunity that is present from birth and non-specific is called:", "options": ["Acquired immunity", "Innate immunity", "Active immunity", "Passive immunity"], "answer": 1, "explanation": "Innate immunity is non-specific and present from birth." },
+    { "id": "hd-q3", "type": "mcq", "question": "HIV primarily attacks:", "options": ["Red blood cells", "Helper T cells", "Platelets", "Neurons"], "answer": 1, "explanation": "HIV infects and destroys helper T cells, weakening immunity and causing AIDS." },
+    { "id": "hd-q4", "type": "subjective", "question": "Explain how vaccination provides protection against a disease.", "modelAnswer": "A vaccine contains a weakened or inactivated pathogen or its antigenic parts. When introduced into the body, it stimulates the immune system to produce antibodies and, importantly, memory cells against that pathogen, without causing the disease. If the person is later exposed to the actual pathogen, the memory cells recognise it quickly and launch a rapid and strong immune response, preventing illness. This is the basis of active immunisation.", "checklist": ["Mentioned vaccine contains weakened or inactivated pathogen", "Mentioned production of antibodies", "Mentioned formation of memory cells", "Explained faster response on later exposure"] }
+  ]
+}
