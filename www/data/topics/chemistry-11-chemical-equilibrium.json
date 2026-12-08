@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "chemistry-11-chemical-equilibrium",
+  "subject": "chemistry",
+  "class": "11",
+  "chapter": "Chemical Equilibrium",
+  "exams": ["neet", "jee", "boards"],
+  "summary": {
+    "short": "Chemical equilibrium is a dynamic state in a reversible reaction where the rates of the forward and backward reactions are equal, so concentrations stay constant. The position of equilibrium is described by the equilibrium constant and shifts predictably under Le Chatelier's principle.",
+    "points": [
+      { "title": "Dynamic nature", "text": "At equilibrium, both reactions continue, but at equal rates, so no net change in concentration is observed." },
+      { "title": "Equilibrium constant", "text": "Kc and Kp relate product and reactant concentrations or partial pressures at equilibrium at a given temperature." },
+      { "title": "Reaction quotient", "text": "Q compares current conditions with equilibrium. Comparing Q and K predicts the direction of shift." },
+      { "title": "Le Chatelier", "text": "If a system at equilibrium is disturbed, it shifts to oppose the change in concentration, pressure or temperature." }
+    ]
+  },
+  "topics": [
+    { "id": "reversible", "title": "Reversible reactions and equilibrium", "body": "Many reactions proceed in both directions. As reactants form products, the reverse reaction speeds up until the two rates become equal. At that point the system reaches dynamic equilibrium, which can only occur in a closed system." },
+    { "id": "kc-kp", "title": "Equilibrium constant Kc and Kp", "body": "For a balanced reaction, Kc uses molar concentrations and Kp uses partial pressures of gases. They are related by Kp = Kc(RT)^Δn, where Δn is the change in moles of gas. A large K means products are favoured." },
+    { "id": "quotient", "title": "Reaction quotient and direction", "body": "The reaction quotient Q has the same form as K but uses current values. If Q is less than K, the forward reaction is favoured. If Q is greater than K, the backward reaction is favoured." },
+    { "id": "le-chatelier", "title": "Le Chatelier's principle", "body": "Increasing reactant concentration, increasing pressure for fewer gas moles, or changing temperature shifts the equilibrium to oppose the disturbance. A catalyst does not shift equilibrium; it only speeds up reaching it." }
+  ],
+  "formulas": [
+    { "id": "kc", "name": "Equilibrium constant Kc", "expression": "Kc = [products]^coeff / [reactants]^coeff", "meaning": "Ratio of product to reactant concentrations, each raised to its stoichiometric coefficient, at equilibrium.", "units": "depends on reaction" },
+    { "id": "kp-kc", "name": "Relation between Kp and Kc", "expression": "Kp = Kc(RT)^Δn", "meaning": "Δn is moles of gaseous products minus gaseous reactants.", "units": "R: J mol⁻¹K⁻¹, T: K" },
+    { "id": "q-direction", "name": "Reaction quotient test", "expression": "Q < K forward, Q = K equilibrium, Q > K backward", "meaning": "Predicts the direction a reaction must move to reach equilibrium.", "units": "—" }
+  ],
+  "flashcards": [
+    { "id": "ceq-fc-1", "front": "Why is chemical equilibrium called dynamic?", "back": "Because both forward and backward reactions continue at equal rates, even though concentrations stay constant." },
+    { "id": "ceq-fc-2", "front": "What does a large value of K indicate?", "back": "A large K means the equilibrium favours products." },
+    { "id": "ceq-fc-3", "front": "Does a catalyst change the equilibrium constant?", "back": "No. A catalyst speeds up both directions equally and only helps reach equilibrium faster." },
+    { "id": "ceq-fc-4", "front": "How do you predict reaction direction?", "back": "Compare Q with K. Q less than K means forward, Q greater than K means backward." }
+  ],
+  "questions": [
+    { "id": "ceq-q1", "type": "mcq", "question": "At chemical equilibrium in a closed system:", "options": ["Both reactions stop", "Forward rate equals backward rate", "Only forward reaction occurs", "Concentrations keep rising"], "answer": 1, "explanation": "Equilibrium is dynamic. The forward and backward rates become equal, so concentrations stay constant." },
+    { "id": "ceq-q2", "type": "mcq", "question": "A catalyst added to a system at equilibrium will:", "options": ["Shift equilibrium forward", "Shift equilibrium backward", "Not change the equilibrium position", "Increase K"], "answer": 2, "explanation": "A catalyst speeds both directions equally, so it does not shift equilibrium or change K." },
+    { "id": "ceq-q3", "type": "mcq", "question": "If Q is greater than K, the reaction proceeds:", "options": ["Forward", "Backward", "Stops completely", "Cannot be predicted"], "answer": 1, "explanation": "When Q is greater than K, there are too many products, so the backward reaction is favoured." },
+    { "id": "ceq-q4", "type": "subjective", "question": "State Le Chatelier's principle and explain the effect of increasing pressure on a gaseous equilibrium.", "modelAnswer": "Le Chatelier's principle states that when a system at equilibrium is disturbed, it shifts in the direction that opposes the disturbance. If pressure is increased by reducing volume, the equilibrium shifts towards the side with fewer moles of gas to reduce pressure. If both sides have equal gas moles, pressure change does not shift the equilibrium.", "checklist": ["Stated Le Chatelier's principle correctly", "Mentioned shift towards fewer gas moles on increasing pressure", "Explained this opposes the disturbance", "Noted no shift when gas moles are equal"] }
+  ]
+}
