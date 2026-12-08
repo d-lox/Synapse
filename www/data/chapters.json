@@ -24,18 +24,30 @@
             "title": "Oscillations",
             "path": "data/topics/physics-11-oscillations.json"
           },
-          { "id": "waves", "title": "Waves" }
+          {
+            "id": "waves",
+            "title": "Waves",
+            "path": "data/topics/physics-11-waves.json"
+          }
         ],
         "12": [
           { "id": "charges-fields", "title": "Electric Charges and Fields" },
-          { "id": "potential-capacitance", "title": "Electrostatic Potential and Capacitance" },
+          {
+            "id": "potential-capacitance",
+            "title": "Electrostatic Potential and Capacitance",
+            "path": "data/topics/physics-12-potential-capacitance.json"
+          },
           { "id": "current-electricity", "title": "Current Electricity" },
           { "id": "moving-charges", "title": "Moving Charges and Magnetism" },
           { "id": "magnetism-matter", "title": "Magnetism and Matter" },
           { "id": "emi", "title": "Electromagnetic Induction" },
           { "id": "ac", "title": "Alternating Current" },
           { "id": "em-waves", "title": "Electromagnetic Waves" },
-          { "id": "ray-optics", "title": "Ray Optics and Optical Instruments" },
+          {
+            "id": "ray-optics",
+            "title": "Ray Optics and Optical Instruments",
+            "path": "data/topics/physics-12-ray-optics.json"
+          },
           { "id": "wave-optics", "title": "Wave Optics" },
           { "id": "dual-nature", "title": "Dual Nature of Radiation and Matter" },
           { "id": "atoms", "title": "Atoms" },
