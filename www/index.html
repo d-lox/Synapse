@@ -1,125 +1,712 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="glass" data-bright="dark">
+<html lang="en" data-theme="liquid" data-bright="dark" data-motion="on" data-perf="off">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Synapse</title>
 <style>
 :root{
-  --bg:#0B0D12; --bg2:#141824; --text:#F2F5FF; --dim:#9AA4C2; --accent:#6EA8FF;
-  --surface:rgba(255,255,255,.06); --border:1px solid rgba(255,255,255,.14);
-  --radius:20px; --blur:blur(18px); --shadow:0 8px 32px rgba(0,0,0,.45);
-  --pad:18px; --font:16px;
+  --bg:#0B0D12; --bg2:#151A28; --text:#F2F5FF; --dim:#98A2C0; --accent:#6EA8FF; --ink:#080A10;
+  --ok:#54E6A5; --warn:#FFB454; --bad:#FF6B81;
+  --surface:rgba(255,255,255,.06); --raise:rgba(255,255,255,.10);
+  --border:1px solid rgba(255,255,255,.13);
+  --radius:22px; --rsm:14px; --blur:blur(20px);
+  --shadow:0 10px 34px rgba(0,0,0,.45); --font:16px; --pad:18px;
+  --head:800; --deco:none;
 }
-html[data-bright="light"]{--bg:#EEF1F8;--bg2:#FFFFFF;--text:#10131C;--dim:#55607A;--surface:rgba(255,255,255,.7);--border:1px solid rgba(0,0,0,.08);--shadow:0 8px 28px rgba(20,30,60,.12)}
-html[data-bright="amoled"]{--bg:#000;--bg2:#070707;--surface:rgba(255,255,255,.04)}
+html[data-bright="light"]{--bg:#EDF1F9;--bg2:#FFFFFF;--text:#0F1420;--dim:#596484;--ink:#FFFFFF;
+  --surface:rgba(255,255,255,.72);--raise:rgba(255,255,255,.92);--border:1px solid rgba(10,20,50,.10);
+  --shadow:0 10px 30px rgba(20,35,80,.12)}
+html[data-bright="amoled"]{--bg:#000000;--bg2:#050507;--surface:rgba(255,255,255,.045);--raise:rgba(255,255,255,.08)}
 
-html[data-theme="glass"]{--radius:20px;--blur:blur(20px)}
-html[data-theme="liquid"]{--radius:28px;--blur:blur(26px);--accent:#7CF3E3;--surface:rgba(255,255,255,.09)}
-html[data-theme="clay"]{--radius:30px;--blur:none;--accent:#FFB4A2;--surface:#1C2130;--shadow:8px 8px 18px rgba(0,0,0,.5),-6px -6px 16px rgba(255,255,255,.05)}
-html[data-theme="skeuo"]{--radius:12px;--blur:none;--accent:#D9A441;--surface:linear-gradient(#2A2F3C,#1B1F29);--border:1px solid rgba(0,0,0,.6);--shadow:0 2px 0 rgba(255,255,255,.12) inset,0 6px 14px rgba(0,0,0,.6)}
-html[data-theme="maxi"]{--radius:8px;--blur:none;--accent:#FF4FD8;--surface:linear-gradient(135deg,#2B1055,#7F1D9B);--border:3px solid #FFD93D;--shadow:6px 6px 0 #FFD93D}
-html[data-theme="spatial"]{--radius:24px;--blur:blur(8px);--accent:#A8FF9E;--surface:rgba(255,255,255,.05);--shadow:0 20px 60px rgba(0,0,0,.6)}
+html[data-theme="glass"]{--radius:22px;--blur:blur(22px);--accent:#6EA8FF}
+html[data-theme="liquid"]{--radius:30px;--blur:blur(28px);--accent:#7CF3E3;--surface:rgba(255,255,255,.09);
+  --raise:rgba(255,255,255,.14);--border:1px solid rgba(255,255,255,.22)}
+html[data-theme="clay"]{--radius:32px;--blur:none;--accent:#FFB4A2;--surface:#1B2030;--raise:#232A3D;
+  --border:none;--shadow:10px 10px 22px rgba(0,0,0,.55),-7px -7px 18px rgba(255,255,255,.05)}
+html[data-theme="clay"][data-bright="light"]{--surface:#E6EBF7;--raise:#F2F5FD;
+  --shadow:10px 10px 22px rgba(160,172,200,.45),-7px -7px 18px rgba(255,255,255,.95)}
+html[data-theme="skeuo"]{--radius:12px;--rsm:9px;--blur:none;--accent:#D9A441;
+  --surface:linear-gradient(#2B3140,#191D27);--raise:linear-gradient(#333A4B,#20242F);
+  --border:1px solid rgba(0,0,0,.65);
+  --shadow:0 1px 0 rgba(255,255,255,.14) inset,0 7px 16px rgba(0,0,0,.6)}
+html[data-theme="skeuo"][data-bright="light"]{--surface:linear-gradient(#FFFFFF,#DFE4EF);
+  --raise:linear-gradient(#FFFFFF,#EAEEF8);--border:1px solid rgba(60,70,100,.3)}
+html[data-theme="maxi"]{--radius:6px;--rsm:6px;--blur:none;--accent:#FF4FD8;--head:900;
+  --surface:linear-gradient(135deg,#2A1050,#6C1A96);--raise:linear-gradient(135deg,#3A1670,#8E22B4);
+  --border:3px solid #FFD93D;--shadow:7px 7px 0 #FFD93D;--deco:block}
+html[data-theme="spatial"]{--radius:26px;--blur:blur(10px);--accent:#A8FF9E;
+  --surface:rgba(255,255,255,.055);--raise:rgba(255,255,255,.1);
+  --shadow:0 26px 70px rgba(0,0,0,.6),0 2px 0 rgba(255,255,255,.08) inset}
+html[data-perf="on"]{--blur:none!important}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  font-size:var(--font);color:var(--text);
-  background:radial-gradient(900px 500px at 15% -10%,var(--bg2),var(--bg)) fixed;
-  min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);}
-.wrap{max-width:560px;margin:0 auto;padding:22px 16px 60px}
-h1{font-size:30px;margin:6px 0 2px;letter-spacing:-.5px}
-.sub{color:var(--dim);margin:0 0 22px;font-size:14px}
-.card{background:var(--surface);border:var(--border);border-radius:var(--radius);
-  box-shadow:var(--shadow);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-  padding:var(--pad);margin-bottom:14px;transition:transform .25s ease}
-.card:active{transform:scale(.985)}
-.label{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-button{font:inherit;font-size:14px;color:var(--text);background:var(--surface);
-  border:var(--border);border-radius:calc(var(--radius) / 1.8);padding:10px 14px}
-button.on{background:var(--accent);color:#0B0D12;font-weight:700;border-color:transparent}
-.big{width:100%;padding:16px;font-size:17px;font-weight:700;background:var(--accent);color:#0B0D12;border:none;border-radius:var(--radius);margin-top:4px}
-.count{font-size:46px;font-weight:800;text-align:center;margin:6px 0 2px}
-.foot{color:var(--dim);font-size:12px;text-align:center;margin-top:26px;line-height:1.7}
-html[data-motion="off"] *{transition:none!important;animation:none!important}
+body{margin:0;font-size:var(--font);color:var(--text);overflow-x:hidden;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(1000px 560px at 12% -12%,var(--bg2),var(--bg)) fixed;min-height:100vh}
+.scr{display:none;max-width:600px;margin:0 auto;
+  padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 44px)}
+.scr.live{display:block;animation:in .32s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:28px;font-weight:var(--head);margin:4px 0 4px;letter-spacing:-.6px}
+h2{font-size:19px;font-weight:var(--head);margin:0 0 4px}
+p.sub{color:var(--dim);font-size:14px;margin:0 0 18px;line-height:1.55}
+.card{background:var(--surface);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);padding:var(--pad);margin-bottom:13px;
+  transition:transform .22s ease;position:relative;overflow:hidden}
+.card.tap:active{transform:scale(.978)}
+.label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin-bottom:11px;font-weight:700}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+button,.btn{font:inherit;font-size:14px;color:var(--text);background:var(--raise);border:var(--border);
+  border-radius:var(--rsm);padding:11px 14px;cursor:pointer;transition:transform .18s ease}
+button:active{transform:scale(.96)}
+button.on{background:var(--accent);color:var(--ink);font-weight:800;border-color:transparent}
+.big{width:100%;padding:17px;font-size:17px;font-weight:800;background:var(--accent);color:var(--ink);
+  border:none;border-radius:var(--radius);margin-top:6px;box-shadow:var(--shadow)}
+.ghost{width:100%;padding:15px;background:transparent;border:var(--border);border-radius:var(--radius);margin-top:9px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ico{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;font-size:19px;
+  background:var(--surface);border:var(--border);border-radius:50%;box-shadow:var(--shadow);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
+html[data-theme="maxi"] .ico{border-radius:6px}
+.logo{height:92px;display:block;margin:0 auto 14px;filter:drop-shadow(0 8px 26px rgba(0,0,0,.5))}
+.count{font-size:54px;font-weight:900;line-height:1;letter-spacing:-2px}
+.chip{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;background:var(--raise);border:var(--border);color:var(--dim)}
+html[data-theme="maxi"] .chip{border-radius:4px}
+.bar{height:7px;border-radius:99px;background:rgba(128,140,180,.26);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+.item{display:flex;align-items:center;gap:13px;padding:14px;margin-bottom:9px;background:var(--surface);
+  border:var(--border);border-radius:var(--rsm);box-shadow:var(--shadow);transition:transform .2s ease}
+.item:active{transform:scale(.982)}
+.num{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;
+  background:var(--raise);font-size:13px;font-weight:800;color:var(--dim)}
+html[data-theme="maxi"] .num{border-radius:4px}
+.gr{flex:1;min-width:0}
+.gr b{display:block;font-size:15px;font-weight:700;line-height:1.3}
+.gr span{display:block;font-size:12px;color:var(--dim);margin-top:3px}
+.mode{display:flex;flex-direction:column;gap:7px;align-items:flex-start;padding:17px 15px;min-height:104px;
+  background:var(--surface);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);text-align:left;transition:transform .2s ease}
+.mode:active{transform:scale(.97)}
+.mode em{font-size:25px;font-style:normal;line-height:1}
+.mode b{font-size:15px;font-weight:800}
+.mode span{font-size:11.5px;color:var(--dim);line-height:1.4}
+input,textarea,select{font:inherit;width:100%;color:var(--text);background:var(--raise);border:var(--border);
+  border-radius:var(--rsm);padding:13px 14px;margin-bottom:9px;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:120px;font-size:12px;font-family:ui-monospace,Menlo,monospace;resize:vertical}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(90px);z-index:99;
+  background:var(--accent);color:var(--ink);font-weight:800;font-size:14px;padding:13px 22px;
+  border-radius:999px;box-shadow:0 12px 34px rgba(0,0,0,.5);transition:transform .35s ease;max-width:88vw;text-align:center}
+.toast.live{transform:translateX(-50%) translateY(0)}
+.foot{color:var(--dim);font-size:11.5px;text-align:center;margin-top:24px;line-height:1.8}
+.shine{display:var(--deco);position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 10px,transparent 10px 20px)}
+html[data-theme="liquid"] .card::after{content:"";position:absolute;top:0;left:0;right:0;height:42%;
+  background:linear-gradient(rgba(255,255,255,.14),transparent);pointer-events:none}
+html[data-theme="spatial"] .scr.live .card:nth-child(2){transform:translateZ(0) scale(1.004)}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:20px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--raise);transition:all .3s ease}
+.dots i.on{background:var(--accent);width:22px;border-radius:99px}
+#splash{display:grid;place-items:center;min-height:100vh;max-width:none;padding:0}
+#splash.live{animation:none}
+#splash .in{text-align:center;animation:pop .9s ease}
+@keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+#splash h1{font-size:40px;letter-spacing:5px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Synapse</h1>
-  <p class="sub">Offline revision for Class 11-12, NEET and JEE</p>
+
+<!-- SPLASH -->
+<section id="splash" class="scr live">
+  <div class="in">
+    <img class="logo" id="splashLogo" src="img/logo.png" alt="" style="height:130px">
+    <h1>SYNAPSE</h1>
+    <p class="sub" style="text-align:center;margin-top:8px">Learn it. Link it. Lock it in.</p>
+  </div>
+</section>
+
+<!-- ONBOARDING -->
+<section id="onboard" class="scr">
+  <div class="dots"><i id="d1"></i><i id="d2"></i><i id="d3"></i><i id="d4"></i></div>
+
+  <div id="ob1" class="step">
+    <h1>What are you preparing for?</h1>
+    <p class="sub">This decides your subjects and how deep each topic goes. You can change it later in Settings.</p>
+    <div class="card tap" onclick="pickGoal('neet')"><span class="shine"></span>
+      <h2>NEET</h2><p class="sub" style="margin:0">Physics, Chemistry, Biology. Recall speed and high-volume MCQs.</p></div>
+    <div class="card tap" onclick="pickGoal('jee')"><span class="shine"></span>
+      <h2>JEE</h2><p class="sub" style="margin:0">Physics and Chemistry. Deeper derivations and harder numericals.</p></div>
+    <div class="card tap" onclick="pickGoal('boards')"><span class="shine"></span>
+      <h2>Board Exams</h2><p class="sub" style="margin:0">Class 11 or 12. Concept clarity, definitions and written answers.</p></div>
+  </div>
+
+  <div id="ob2" class="step" style="display:none">
+    <h1>Your class and stream</h1>
+    <p class="sub">We only show the subjects you actually study.</p>
+    <div class="card">
+      <div class="label">Class</div>
+      <div class="row" id="clsRow"></div>
+    </div>
+    <div class="card">
+      <div class="label">Stream</div>
+      <div class="row" id="strRow"></div>
+    </div>
+    <button class="big" onclick="step(3)">Continue</button>
+    <button class="ghost" onclick="step(1)">Back</button>
+  </div>
+
+  <div id="ob3" class="step" style="display:none">
+    <h1>What should we call you?</h1>
+    <p class="sub">Shown on your main menu. Stays on this phone only.</p>
+    <div class="card"><input id="nameIn" placeholder="Your name" maxlength="20" autocomplete="off"></div>
+    <button class="big" onclick="saveName()">Continue</button>
+    <button class="ghost" onclick="step(bk3())">Back</button>
+  </div>
+
+  <div id="ob4" class="step" style="display:none">
+    <h1>When is your exam?</h1>
+    <p class="sub">Synapse counts down the days left so every session has a purpose.</p>
+    <div class="card">
+      <div class="label">Quick pick</div>
+      <div class="row" id="presets"></div>
+    </div>
+    <div class="card">
+      <div class="label">Or choose a date</div>
+      <input type="date" id="dateIn">
+      <div id="prev" class="sub" style="margin:4px 0 0">No date chosen yet.</div>
+    </div>
+    <button class="big" onclick="finishOnboard()">Start using Synapse</button>
+    <button class="ghost" onclick="step(3)">Back</button>
+  </div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="scr">
+  <div class="top">
+    <div style="min-width:0">
+      <p class="sub" style="margin:0 0 2px" id="hello">Welcome back</p>
+      <h1 style="margin:0" id="hName">Student</h1>
+    </div>
+    <div class="ico" onclick="go('settings')">&#9881;</div>
+  </div>
+
+  <div class="card">
+    <span class="shine"></span>
+    <div class="label">Target</div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px">
+      <div style="min-width:0">
+        <div class="count" id="dLeft">0</div>
+        <p class="sub" style="margin:4px 0 0" id="dText">days left</p>
+      </div>
+      <div style="text-align:right;flex:0 0 auto">
+        <span class="chip" id="goalChip">NEET</span>
+        <p class="sub" style="margin:9px 0 0;font-size:12px" id="examTxt">-</p>
+      </div>
+    </div>
+    <div class="bar"><i id="dBar" style="width:0%"></i></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <div class="label">Streak</div>
+      <div style="font-size:30px;font-weight:900" id="stk">0</div>
+      <p class="sub" style="margin:2px 0 0;font-size:12px">days in a row</p>
+    </div>
+    <div class="card" style="margin:0">
+      <div class="label">Chapters opened</div>
+      <div style="font-size:30px;font-weight:900" id="opened">0</div>
+      <p class="sub" style="margin:2px 0 0;font-size:12px">keep going</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:13px">
+    <div class="label">Planner</div>
+    <div id="plan"></div>
+    <input id="pTitle" placeholder="Next test or plan, e.g. Physics unit test" maxlength="40">
+    <input type="date" id="pDate">
+    <button class="big" style="padding:13px;font-size:15px" onclick="addPlan()">Add to planner</button>
+  </div>
+
+  <div class="card">
+    <div class="label">Daily goal</div>
+    <p class="sub" style="margin:0 0 4px">Open 3 chapters today to keep the streak alive.</p>
+    <div class="bar"><i id="goalBar" style="width:0%"></i></div>
+  </div>
+
+  <div class="label" style="margin:22px 0 11px">Subjects</div>
+  <div id="subs"></div>
+
+  <p class="foot">Build <span id="ver">-</span> · App schema v2<br>100% offline. Nothing leaves your phone.</p>
+</section>
+
+<!-- CHAPTERS -->
+<section id="chapters" class="scr">
+  <div class="top">
+    <div class="ico" onclick="go('home')">&#8592;</div>
+    <div style="flex:1;min-width:0"><h1 style="margin:0" id="subName">Physics</h1>
+      <p class="sub" style="margin:2px 0 0" id="subMeta">Chapters</p></div>
+    <div class="ico" onclick="go('settings')">&#9881;</div>
+  </div>
+  <div class="card" id="clsTabsCard">
+    <div class="label">Class</div>
+    <div class="row" id="clsTabs"></div>
+  </div>
+  <div id="chList"></div>
+</section>
+
+<!-- CHAPTER HUB -->
+<section id="hub" class="scr">
+  <div class="top">
+    <div class="ico" onclick="go('chapters')">&#8592;</div>
+    <div style="flex:1;min-width:0"><h1 style="margin:0;font-size:22px" id="chName">Chapter</h1>
+      <p class="sub" style="margin:2px 0 0" id="chMeta">-</p></div>
+    <div class="ico" onclick="go('settings')">&#9881;</div>
+  </div>
+  <p class="sub">Pick how you want to work on this chapter today.</p>
+  <div class="grid2" id="modes"></div>
+  <div class="card" style="margin-top:13px">
+    <div class="label">Chapter progress</div>
+    <div class="bar"><i id="chBar" style="width:0%"></i></div>
+    <p class="sub" style="margin:9px 0 0;font-size:12px">Progress starts counting once content is added.</p>
+  </div>
+</section>
+
+<!-- MODE PLACEHOLDER -->
+<section id="mode" class="scr">
+  <div class="top">
+    <div class="ico" onclick="go('hub')">&#8592;</div>
+    <div style="flex:1;min-width:0"><h1 style="margin:0;font-size:22px" id="mName">Mode</h1>
+      <p class="sub" style="margin:2px 0 0" id="mCh">-</p></div>
+    <div class="ico" onclick="go('settings')">&#9881;</div>
+  </div>
+  <div class="card" style="text-align:center;padding:40px 20px">
+    <span class="shine"></span>
+    <div style="font-size:52px;line-height:1" id="mIcon">&#9881;</div>
+    <h2 style="margin:16px 0 8px" id="mTitle">Coming in the next build</h2>
+    <p class="sub" id="mDesc" style="margin:0">This screen is built. The content engine lands next.</p>
+  </div>
+  <button class="ghost" onclick="go('hub')">Back to chapter</button>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="scr">
+  <div class="top">
+    <div class="ico" onclick="go(lastScr)">&#8592;</div>
+    <div style="flex:1"><h1 style="margin:0">Settings</h1></div>
+  </div>
 
   <div class="card">
     <div class="label">Theme</div>
-    <div class="row" id="themes"></div>
+    <div class="row" id="thRow"></div>
   </div>
-
   <div class="card">
     <div class="label">Brightness</div>
-    <div class="row" id="brights"></div>
+    <div class="row" id="brRow"></div>
+  </div>
+  <div class="card">
+    <div class="label">Text size</div>
+    <div class="row" id="fsRow"></div>
+  </div>
+  <div class="card">
+    <div class="label">Motion and performance</div>
+    <div class="row" id="mtRow" style="margin-bottom:9px"></div>
+    <div class="row" id="pfRow" style="margin-bottom:9px"></div>
+    <div class="row" id="hpRow"></div>
+    <p class="sub" style="margin:11px 0 0;font-size:12px">Turn on Performance mode if scrolling feels slow on glass themes.</p>
   </div>
 
   <div class="card">
-    <div class="label">Update test</div>
-    <div class="count" id="count">0</div>
-    <p class="sub" style="text-align:center;margin:0 0 12px">Taps saved on this device</p>
-    <button class="big" id="tap">Tap to save progress</button>
+    <div class="label">Your profile</div>
+    <input id="sName" placeholder="Your name" maxlength="20">
+    <div class="label" style="margin-top:6px">Goal</div>
+    <div class="row" id="sGoal" style="margin-bottom:11px"></div>
+    <div id="sClsWrap" style="display:none">
+      <div class="label">Class</div>
+      <div class="row" id="sCls" style="margin-bottom:11px"></div>
+      <div class="label">Stream</div>
+      <div class="row" id="sStr" style="margin-bottom:11px"></div>
+    </div>
+    <div class="label">Exam date</div>
+    <input type="date" id="sDate">
+    <button class="big" style="padding:14px;font-size:15px" onclick="saveProfile()">Save profile</button>
   </div>
 
-  <p class="foot">
-    Build <span id="ver">-</span> · Data schema v1<br>
-    100% offline. Nothing leaves your phone.
-  </p>
-</div>
+  <div class="card">
+    <div class="label">Backup</div>
+    <p class="sub" style="margin:0 0 11px">Copy this text somewhere safe. Paste it back any time to restore everything.</p>
+    <textarea id="bkTxt" readonly></textarea>
+    <button class="big" style="padding:14px;font-size:15px" onclick="copyBackup()">Copy my data</button>
+    <button class="ghost" onclick="openRestore()">Restore from text</button>
+    <div id="rsWrap" style="display:none;margin-top:11px">
+      <textarea id="rsTxt" placeholder="Paste your backup text here"></textarea>
+      <button class="big" style="padding:14px;font-size:15px" onclick="doRestore()">Restore now</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Danger zone</div>
+    <p class="sub" style="margin:0 0 11px">Erases progress, planner and settings on this phone. Copy your backup first.</p>
+    <button class="ghost" style="color:var(--bad)" onclick="wipe()">Reset everything</button>
+  </div>
+
+  <p class="foot">Synapse · Build <span id="ver2">-</span><br>No accounts. No internet. No ads.</p>
+</section>
+
+<div class="toast" id="toast"></div>
 
 <script>
-var THEMES=[["glass","Glass"],["liquid","Liquid Glass"],["clay","Clay"],
-            ["skeuo","Skeuomorphic"],["maxi","Maximalist"],["spatial","Spatial"]];
-var BRIGHTS=[["dark","Dark"],["light","Light"],["amoled","AMOLED"]];
-var KEY="synapse.save";
-var save={schema:1,taps:0,theme:"glass",bright:"dark"};
-
-try{
-  var raw=localStorage.getItem(KEY);
-  if(raw){
-    var old=JSON.parse(raw);
-    if(!old.schema){old.schema=1;}          // migration slot for future versions
-    save=Object.assign(save,old);
-  }
-}catch(e){}
-
-function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
-function apply(){
-  document.documentElement.setAttribute("data-theme",save.theme);
-  document.documentElement.setAttribute("data-bright",save.bright);
-  document.getElementById("count").textContent=save.taps;
-  draw();
-}
-function draw(){
-  var t=document.getElementById("themes");t.innerHTML="";
-  THEMES.forEach(function(x){
-    var b=document.createElement("button");
-    b.textContent=x[1]; if(save.theme===x[0])b.className="on";
-    b.onclick=function(){save.theme=x[0];store();apply();};
-    t.appendChild(b);
-  });
-  var r=document.getElementById("brights");r.innerHTML="";
-  BRIGHTS.forEach(function(x){
-    var b=document.createElement("button");
-    b.textContent=x[1]; if(save.bright===x[0])b.className="on";
-    b.onclick=function(){save.bright=x[0];store();apply();};
-    r.appendChild(b);
-  });
-}
-document.getElementById("tap").onclick=function(){
-  save.taps++;store();
-  document.getElementById("count").textContent=save.taps;
-  if(navigator.vibrate)navigator.vibrate(12);
+/* ---------- CHAPTER DATA (placeholder names, content comes later) ---------- */
+var CH = {
+  physics:{
+    "11":["Units and Measurements","Motion in a Straight Line","Motion in a Plane","Laws of Motion","Work, Energy and Power","System of Particles and Rotational Motion","Gravitation","Mechanical Properties of Solids","Mechanical Properties of Fluids","Thermal Properties of Matter","Thermodynamics","Kinetic Theory","Oscillations","Waves"],
+    "12":["Electric Charges and Fields","Electrostatic Potential and Capacitance","Current Electricity","Moving Charges and Magnetism","Magnetism and Matter","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics and Optical Instruments","Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics"]},
+  chemistry:{
+    "11":["Some Basic Concepts of Chemistry","Structure of Atom","Classification of Elements and Periodicity","Chemical Bonding and Molecular Structure","Thermodynamics","Equilibrium","Redox Reactions","Organic Chemistry: Basic Principles","Hydrocarbons"],
+    "12":["Solutions","Electrochemistry","Chemical Kinetics","The d and f Block Elements","Coordination Compounds","Haloalkanes and Haloarenes","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines","Biomolecules"]},
+  biology:{
+    "11":["The Living World","Biological Classification","Plant Kingdom","Animal Kingdom","Morphology of Flowering Plants","Anatomy of Flowering Plants","Structural Organisation in Animals","Cell: The Unit of Life","Biomolecules","Cell Cycle and Cell Division","Photosynthesis in Higher Plants","Respiration in Plants","Plant Growth and Development","Breathing and Exchange of Gases","Body Fluids and Circulation","Excretory Products and their Elimination","Locomotion and Movement","Neural Control and Coordination","Chemical Coordination and Integration"],
+    "12":["Sexual Reproduction in Flowering Plants","Human Reproduction","Reproductive Health","Principles of Inheritance and Variation","Molecular Basis of Inheritance","Evolution","Human Health and Disease","Microbes in Human Welfare","Biotechnology: Principles and Processes","Biotechnology and its Applications","Organisms and Populations","Ecosystem","Biodiversity and Conservation"]},
+  maths:{"11":[],"12":[]}
 };
-fetch("build.txt").then(function(r){return r.text();})
-  .then(function(t){document.getElementById("ver").textContent=t.trim();})
-  .catch(function(){document.getElementById("ver").textContent="local";});
-apply();
+var SUBMETA={physics:{n:"Physics",i:"&#9883;"},chemistry:{n:"Chemistry",i:"&#9879;"},biology:{n:"Biology",i:"&#127807;"},maths:{n:"Mathematics",i:"&#8734;"}};
+var MODES=[
+ {k:"summary",i:"&#128214;",n:"Summary",d:"Short NCERT-aligned recap in simple words"},
+ {k:"topics",i:"&#129504;",n:"Topics",d:"Read concept by concept, in detail"},
+ {k:"cards",i:"&#127183;",n:"Flashcards",d:"Fast recall, swipe and self-rate"},
+ {k:"formula",i:"&#8730;",n:"Formula Sheet",d:"Every formula, units and meaning"},
+ {k:"play",i:"&#127918;",n:"Play",d:"2D mini-games built from the concept"},
+ {k:"lab",i:"&#128300;",n:"Lab",d:"Experiment simulator, change it and watch"},
+ {k:"test",i:"&#128221;",n:"Test",d:"Objective and subjective, with explanations"}
+];
+var THEMES=[["glass","Glass"],["liquid","Liquid Glass"],["clay","Clay"],["skeuo","Skeuomorphic"],["maxi","Maximalist"],["spatial","Spatial"]];
+var BRIGHTS=[["dark","Dark"],["light","Light"],["amoled","AMOLED"]];
+var FONTS=[["15","Small"],["16","Normal"],["18","Large"],["20","Extra"]];
+
+/* ---------- STORAGE with schema + migration ---------- */
+var KEY="synapse.save", SCHEMA=2;
+var S={schema:SCHEMA,
+  profile:{name:"",goal:"",cls:"12",stream:"pcb",exam:""},
+  prefs:{theme:"liquid",bright:"dark",font:"16",motion:"on",perf:"off",haptics:"on"},
+  progress:{},planner:[],streak:{last:"",count:0},today:{date:"",opens:0},done:false,legacy:{}};
+
+function migrate(o){
+  if(!o || typeof o!=="object") return S;
+  var v=o.schema||1;
+  if(v===1){ // old test build: {schema:1,taps,theme,bright}
+    var n=JSON.parse(JSON.stringify(S));
+    n.legacy.taps=o.taps||0;
+    if(o.theme)n.prefs.theme=o.theme;
+    if(o.bright)n.prefs.bright=o.bright;
+    o=n; v=2;
+  }
+  o.schema=SCHEMA;
+  o.profile=Object.assign({},S.profile,o.profile||{});
+  o.prefs=Object.assign({},S.prefs,o.prefs||{});
+  o.progress=o.progress||{}; o.planner=o.planner||[];
+  o.streak=Object.assign({},S.streak,o.streak||{});
+  o.today=Object.assign({},S.today,o.today||{});
+  return o;
+}
+try{var raw=localStorage.getItem(KEY); if(raw) S=migrate(JSON.parse(raw));}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function buzz(ms){if(S.prefs.haptics==="on"&&navigator.vibrate)navigator.vibrate(ms||12);}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.classList.add("live");
+  clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("live");},2200);}
+function today(){return new Date().toISOString().slice(0,10);}
+
+/* ---------- THEME ---------- */
+function paint(){
+  var h=document.documentElement,p=S.prefs;
+  h.setAttribute("data-theme",p.theme); h.setAttribute("data-bright",p.bright);
+  h.setAttribute("data-motion",p.motion); h.setAttribute("data-perf",p.perf);
+  h.style.setProperty("--font",p.font+"px");
+}
+function pills(id,list,cur,fn){
+  var w=document.getElementById(id); if(!w)return; w.innerHTML="";
+  list.forEach(function(x){
+    var b=document.createElement("button"); b.innerHTML=x[1];
+    if(String(cur)===String(x[0]))b.className="on";
+    b.onclick=function(){buzz();fn(x[0]);}; w.appendChild(b);
+  });
+}
+
+/* ---------- ROUTER ---------- */
+var cur="splash",lastScr="home",SUB="physics",CLS="12",CHAP="";
+function go(id){
+  document.querySelectorAll(".scr").forEach(function(s){s.classList.remove("live");});
+  document.getElementById(id).classList.add("live");
+  if(id!=="settings")lastScr=id;
+  cur=id; window.scrollTo(0,0);
+  if(id==="home")drawHome();
+  if(id==="settings")drawSettings();
+}
+
+/* ---------- ONBOARDING ---------- */
+function step(n){
+  for(var i=1;i<=4;i++){
+    var el=document.getElementById("ob"+i); if(el)el.style.display=(i===n?"block":"none");
+    var d=document.getElementById("d"+i); if(d)d.className=(i<=n?"on":"");
+  }
+}
+function bk3(){return S.profile.goal==="boards"?2:1;}
+function pickGoal(g){
+  buzz(); S.profile.goal=g; store();
+  if(g==="boards"){drawClassStream();step(2);} else {S.profile.cls="12";step(3);}
+}
+function drawClassStream(){
+  pills("clsRow",[["11","Class 11"],["12","Class 12"]],S.profile.cls,function(v){S.profile.cls=v;store();drawClassStream();});
+  pills("strRow",[["pcm","PCM"],["pcb","PCB"],["pcmb","PCMB"]],S.profile.stream,function(v){S.profile.stream=v;store();drawClassStream();});
+}
+function saveName(){
+  var v=document.getElementById("nameIn").value.trim();
+  if(!v){toast("Please enter a name");return;}
+  S.profile.name=v; store(); drawPresets(); step(4);
+}
+function presetList(){
+  var y=new Date().getFullYear(), m=new Date().getMonth(), g=S.profile.goal;
+  var yr=(m>=5?y+1:y); // after June, aim at next year
+  var out=[];
+  if(g==="neet")out.push(["neet","NEET "+yr,yr+"-05-03"]);
+  if(g==="jee"){out.push(["j1","JEE Main Jan "+yr,yr+"-01-24"]);out.push(["j2","JEE Main Apr "+yr,yr+"-04-04"]);out.push(["ja","JEE Advanced "+yr,yr+"-05-24"]);}
+  out.push(["bd","Boards "+yr,yr+"-02-17"]);
+  out.push(["m3","In 3 months",addM(3)]); out.push(["m6","In 6 months",addM(6)]);
+  return out;
+}
+function addM(n){var d=new Date();d.setMonth(d.getMonth()+n);return d.toISOString().slice(0,10);}
+function drawPresets(){
+  var w=document.getElementById("presets");w.innerHTML="";
+  presetList().forEach(function(p){
+    var b=document.createElement("button");b.textContent=p[1];
+    if(S.profile.exam===p[2])b.className="on";
+    b.onclick=function(){buzz();setDate(p[2]);};w.appendChild(b);
+  });
+}
+function setDate(d){
+  S.profile.exam=d;store();
+  document.getElementById("dateIn").value=d;
+  var n=daysLeft();
+  document.getElementById("prev").textContent=n>=0?(pretty(d)+" · "+n+" days away"):"That date has passed.";
+  drawPresets();
+}
+document.getElementById("dateIn").addEventListener("change",function(){if(this.value)setDate(this.value);});
+function finishOnboard(){
+  if(!S.profile.exam){toast("Choose your exam date");return;}
+  S.done=true;store();buzz(22);go("home");
+}
+
+/* ---------- DATES ---------- */
+function daysLeft(){
+  if(!S.profile.exam)return 0;
+  var a=new Date(today()+"T00:00:00"), b=new Date(S.profile.exam+"T00:00:00");
+  return Math.round((b-a)/86400000);
+}
+function pretty(d){
+  if(!d)return "-";
+  var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var p=d.split("-"); return parseInt(p[2],10)+" "+M[parseInt(p[1],10)-1]+" "+p[0];
+}
+
+/* ---------- SUBJECTS BY GOAL ---------- */
+function mySubjects(){
+  var g=S.profile.goal;
+  if(g==="jee")return ["physics","chemistry"];
+  if(g==="neet")return ["physics","chemistry","biology"];
+  var s=S.profile.stream;
+  if(s==="pcm")return ["physics","chemistry","maths"];
+  if(s==="pcmb")return ["physics","chemistry","biology","maths"];
+  return ["physics","chemistry","biology"];
+}
+function myClasses(){
+  return S.profile.goal==="boards"?[S.profile.cls]:["11","12"];
+}
+
+/* ---------- HOME ---------- */
+function drawHome(){
+  var p=S.profile;
+  document.getElementById("hName").textContent=p.name||"Student";
+  var h=new Date().getHours();
+  document.getElementById("hello").textContent=h<12?"Good morning":(h<17?"Good afternoon":"Good evening");
+  document.getElementById("goalChip").textContent=p.goal==="boards"?("Class "+p.cls+" · "+p.stream.toUpperCase()):p.goal.toUpperCase();
+  var n=daysLeft();
+  var c=document.getElementById("dLeft"),t=document.getElementById("dText");
+  if(n>0){c.textContent=n;t.textContent=n===1?"day left":"days left";}
+  else if(n===0){c.textContent="Today";t.textContent="all the best";}
+  else {c.textContent="Done";t.textContent="set a new target in Settings";}
+  document.getElementById("examTxt").textContent=pretty(p.exam);
+  var pct=n>0?Math.max(4,Math.min(100,100-(n/365*100))):100;
+  document.getElementById("dBar").style.width=pct+"%";
+
+  // streak
+  var td=today();
+  if(S.streak.last!==td){
+    var y=new Date(Date.now()-86400000).toISOString().slice(0,10);
+    if(S.streak.last===y)S.streak.count++; else if(S.streak.last!=="")S.streak.count=1;
+    if(S.streak.count===0)S.streak.count=1;
+    S.streak.last=td; S.today={date:td,opens:0}; store();
+  }
+  document.getElementById("stk").textContent=S.streak.count||1;
+  document.getElementById("opened").textContent=Object.keys(S.progress).length;
+  document.getElementById("goalBar").style.width=Math.min(100,(S.today.opens/3)*100)+"%";
+
+  drawPlanner();
+
+  var w=document.getElementById("subs");w.innerHTML="";
+  mySubjects().forEach(function(k){
+    var meta=SUBMETA[k], total=0, done=0;
+    myClasses().forEach(function(c){
+      var list=CH[k][c]||[]; total+=list.length;
+      list.forEach(function(nm){if(S.progress[k+"|"+c+"|"+nm])done++;});
+    });
+    var d=document.createElement("div");
+    d.className="card tap"; d.style.marginBottom="11px";
+    d.innerHTML='<span class="shine"></span><div style="display:flex;align-items:center;gap:13px">'+
+      '<div class="num" style="width:42px;height:42px;flex:0 0 42px;font-size:20px">'+meta.i+'</div>'+
+      '<div class="gr"><b style="font-size:17px">'+meta.n+'</b><span>'+
+      (total?total+" chapters · "+done+" opened":"Coming soon")+'</span></div>'+
+      '<div style="font-size:20px;color:var(--dim)">&#8250;</div></div>'+
+      (total?'<div class="bar"><i style="width:'+(done/total*100)+'%"></i></div>':'');
+    d.onclick=function(){
+      if(!total){toast("Mathematics content comes later");return;}
+      buzz();openSub(k);
+    };
+    w.appendChild(d);
+  });
+}
+function drawPlanner(){
+  var w=document.getElementById("plan");w.innerHTML="";
+  S.planner.sort(function(a,b){return a.d<b.d?-1:1;});
+  if(!S.planner.length){
+    w.innerHTML='<p class="sub" style="margin:0 0 11px">Nothing planned yet. Add your next test below.</p>';return;
+  }
+  S.planner.forEach(function(it,i){
+    var a=new Date(today()+"T00:00:00"),b=new Date(it.d+"T00:00:00");
+    var n=Math.round((b-a)/86400000);
+    var d=document.createElement("div");d.className="item";
+    d.innerHTML='<div class="num">'+(n<0?"&#10003;":n)+'</div><div class="gr"><b>'+esc(it.t)+
+      '</b><span>'+pretty(it.d)+(n<0?" · done":(n===0?" · today":" · in "+n+" days"))+'</span></div>'+
+      '<button style="padding:8px 11px">&#10005;</button>';
+    d.querySelector("button").onclick=function(ev){ev.stopPropagation();S.planner.splice(i,1);store();drawPlanner();buzz();};
+    w.appendChild(d);
+  });
+}
+function addPlan(){
+  var t=document.getElementById("pTitle").value.trim(),d=document.getElementById("pDate").value;
+  if(!t||!d){toast("Add a title and a date");return;}
+  S.planner.push({t:t,d:d});store();
+  document.getElementById("pTitle").value="";document.getElementById("pDate").value="";
+  drawPlanner();buzz(18);toast("Added to planner");
+}
+function esc(s){return String(s).replace(/[<>&]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;"}[c];});}
+
+/* ---------- CHAPTERS ---------- */
+function openSub(k){
+  SUB=k; var cls=myClasses(); CLS=(cls.indexOf(CLS)>=0?CLS:cls[0]);
+  document.getElementById("subName").textContent=SUBMETA[k].n;
+  document.getElementById("clsTabsCard").style.display=cls.length>1?"block":"none";
+  pills("clsTabs",cls.map(function(c){return [c,"Class "+c];}),CLS,function(v){CLS=v;drawChapters();pills("clsTabs",cls.map(function(c){return [c,"Class "+c];}),CLS,arguments.callee);});
+  drawChapters(); go("chapters");
+}
+function drawChapters(){
+  var list=CH[SUB][CLS]||[];
+  document.getElementById("subMeta").textContent=list.length+" chapters · Class "+CLS;
+  var w=document.getElementById("chList");w.innerHTML="";
+  list.forEach(function(nm,i){
+    var key=SUB+"|"+CLS+"|"+nm, seen=!!S.progress[key];
+    var d=document.createElement("div");d.className="item";
+    d.innerHTML='<div class="num"'+(seen?' style="background:var(--accent);color:var(--ink)"':'')+'>'+
+      (seen?"&#10003;":(i+1))+'</div><div class="gr"><b>'+esc(nm)+'</b><span>'+
+      (seen?"Opened":"Not started yet")+'</span></div><div style="font-size:19px;color:var(--dim)">&#8250;</div>';
+    d.onclick=function(){buzz();openChapter(nm);};
+    w.appendChild(d);
+  });
+}
+function openChapter(nm){
+  CHAP=nm;
+  var key=SUB+"|"+CLS+"|"+nm;
+  if(!S.progress[key]){S.progress[key]={opened:today()};S.today.opens=(S.today.opens||0)+1;store();}
+  document.getElementById("chName").textContent=nm;
+  document.getElementById("chMeta").textContent=SUBMETA[SUB].n+" · Class "+CLS;
+  var w=document.getElementById("modes");w.innerHTML="";
+  MODES.forEach(function(m){
+    var b=document.createElement("button");b.className="mode";
+    b.innerHTML='<em>'+m.i+'</em><b>'+m.n+'</b><span>'+m.d+'</span>';
+    b.onclick=function(){buzz();openMode(m);};
+    w.appendChild(b);
+  });
+  go("hub");
+}
+function openMode(m){
+  document.getElementById("mName").textContent=m.n;
+  document.getElementById("mCh").textContent=CHAP;
+  document.getElementById("mIcon").innerHTML=m.i;
+  document.getElementById("mTitle").textContent=m.n+" is next";
+  document.getElementById("mDesc").textContent=m.d+". The screen is ready; the engine and content arrive in the next build.";
+  go("mode");
+}
+
+/* ---------- SETTINGS ---------- */
+function drawSettings(){
+  pills("thRow",THEMES,S.prefs.theme,function(v){S.prefs.theme=v;store();paint();drawSettings();});
+  pills("brRow",BRIGHTS,S.prefs.bright,function(v){S.prefs.bright=v;store();paint();drawSettings();});
+  pills("fsRow",FONTS,S.prefs.font,function(v){S.prefs.font=v;store();paint();drawSettings();});
+  pills("mtRow",[["on","Animations on"],["off","Reduced motion"]],S.prefs.motion,function(v){S.prefs.motion=v;store();paint();drawSettings();});
+  pills("pfRow",[["off","Full effects"],["on","Performance mode"]],S.prefs.perf,function(v){S.prefs.perf=v;store();paint();drawSettings();});
+  pills("hpRow",[["on","Haptics on"],["off","Haptics off"]],S.prefs.haptics,function(v){S.prefs.haptics=v;store();drawSettings();});
+  document.getElementById("sName").value=S.profile.name||"";
+  document.getElementById("sDate").value=S.profile.exam||"";
+  pills("sGoal",[["neet","NEET"],["jee","JEE"],["boards","Boards"]],S.profile.goal,function(v){S.profile.goal=v;store();drawSettings();});
+  var b=S.profile.goal==="boards";
+  document.getElementById("sClsWrap").style.display=b?"block":"none";
+  if(b){
+    pills("sCls",[["11","Class 11"],["12","Class 12"]],S.profile.cls,function(v){S.profile.cls=v;store();drawSettings();});
+    pills("sStr",[["pcm","PCM"],["pcb","PCB"],["pcmb","PCMB"]],S.profile.stream,function(v){S.profile.stream=v;store();drawSettings();});
+  }
+  document.getElementById("bkTxt").value=JSON.stringify(S);
+}
+function saveProfile(){
+  var n=document.getElementById("sName").value.trim(),d=document.getElementById("sDate").value;
+  if(n)S.profile.name=n; if(d)S.profile.exam=d;
+  store();buzz(18);toast("Profile saved");drawSettings();
+}
+function copyBackup(){
+  var t=document.getElementById("bkTxt");t.select();t.setSelectionRange(0,999999);
+  try{document.execCommand("copy");toast("Copied. Paste it somewhere safe.");}
+  catch(e){if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(function(){toast("Copied");});}
+  buzz(18);
+}
+function openRestore(){var w=document.getElementById("rsWrap");w.style.display=w.style.display==="none"?"block":"none";}
+function doRestore(){
+  var v=document.getElementById("rsTxt").value.trim(); if(!v){toast("Paste your backup first");return;}
+  try{
+    var o=migrate(JSON.parse(v));
+    if(!o.profile){toast("That text is not a Synapse backup");return;}
+    S=o;store();paint();toast("Restored");buzz(25);go("home");
+  }catch(e){toast("That text could not be read");}
+}
+function wipe(){
+  if(!window._w){window._w=1;toast("Tap Reset again to confirm");setTimeout(function(){window._w=0;},4000);return;}
+  localStorage.removeItem(KEY);location.reload();
+}
+
+/* ---------- BOOT ---------- */
+paint();
+fetch("build.txt").then(function(r){return r.text();}).then(function(t){
+  document.getElementById("ver").textContent=t.trim();
+  document.getElementById("ver2").textContent=t.trim();
+}).catch(function(){
+  document.getElementById("ver").textContent="local";
+  document.getElementById("ver2").textContent="local";
+});
+document.getElementById("splashLogo").onerror=function(){this.style.display="none";};
+setTimeout(function(){
+  if(S.done&&S.profile.goal){go("home");}
+  else{go("onboard");step(1);}
+},1400);
 </script>
 </body>
 </html>
