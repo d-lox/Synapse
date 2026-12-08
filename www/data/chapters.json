@@ -19,35 +19,19 @@
           { "id": "thermal", "title": "Thermal Properties of Matter" },
           { "id": "thermodynamics", "title": "Thermodynamics" },
           { "id": "kinetic-theory", "title": "Kinetic Theory" },
-          {
-            "id": "oscillations",
-            "title": "Oscillations",
-            "path": "data/topics/physics-11-oscillations.json"
-          },
-          {
-            "id": "waves",
-            "title": "Waves",
-            "path": "data/topics/physics-11-waves.json"
-          }
+          { "id": "oscillations", "title": "Oscillations", "path": "data/topics/physics-11-oscillations.json" },
+          { "id": "waves", "title": "Waves", "path": "data/topics/physics-11-waves.json" }
         ],
         "12": [
           { "id": "charges-fields", "title": "Electric Charges and Fields" },
-          {
-            "id": "potential-capacitance",
-            "title": "Electrostatic Potential and Capacitance",
-            "path": "data/topics/physics-12-potential-capacitance.json"
-          },
+          { "id": "potential-capacitance", "title": "Electrostatic Potential and Capacitance", "path": "data/topics/physics-12-potential-capacitance.json" },
           { "id": "current-electricity", "title": "Current Electricity" },
           { "id": "moving-charges", "title": "Moving Charges and Magnetism" },
           { "id": "magnetism-matter", "title": "Magnetism and Matter" },
           { "id": "emi", "title": "Electromagnetic Induction" },
           { "id": "ac", "title": "Alternating Current" },
           { "id": "em-waves", "title": "Electromagnetic Waves" },
-          {
-            "id": "ray-optics",
-            "title": "Ray Optics and Optical Instruments",
-            "path": "data/topics/physics-12-ray-optics.json"
-          },
+          { "id": "ray-optics", "title": "Ray Optics and Optical Instruments", "path": "data/topics/physics-12-ray-optics.json" },
           { "id": "wave-optics", "title": "Wave Optics" },
           { "id": "dual-nature", "title": "Dual Nature of Radiation and Matter" },
           { "id": "atoms", "title": "Atoms" },
@@ -65,9 +49,10 @@
           { "id": "mole-concept", "title": "Some Basic Concepts of Chemistry" },
           { "id": "atomic-structure", "title": "Structure of Atom" },
           { "id": "periodicity", "title": "Classification of Elements and Periodicity" },
-          { "id": "bonding", "title": "Chemical Bonding and Molecular Structure" },
+          { "id": "bonding", "title": "Chemical Bonding and Molecular Structure", "path": "data/topics/chemistry-11-bonding.json" },
           { "id": "thermo-chem", "title": "Thermodynamics" },
-          { "id": "equilibrium", "title": "Equilibrium" },
+          { "id": "chemical-equilibrium", "title": "Chemical Equilibrium", "path": "data/topics/chemistry-11-chemical-equilibrium.json" },
+          { "id": "ionic-equilibrium", "title": "Ionic Equilibrium", "path": "data/topics/chemistry-11-ionic-equilibrium.json" },
           { "id": "redox", "title": "Redox Reactions" },
           { "id": "goc", "title": "Organic Chemistry: Basic Principles" },
           { "id": "hydrocarbons", "title": "Hydrocarbons" }
@@ -114,15 +99,15 @@
         ],
         "12": [
           { "id": "flowering-reproduction", "title": "Sexual Reproduction in Flowering Plants" },
-          { "id": "human-reproduction", "title": "Human Reproduction" },
+          { "id": "human-reproduction", "title": "Human Reproduction", "path": "data/topics/biology-12-human-reproduction.json" },
           { "id": "reproductive-health", "title": "Reproductive Health" },
-          { "id": "inheritance", "title": "Principles of Inheritance and Variation" },
+          { "id": "inheritance", "title": "Principles of Inheritance and Variation", "path": "data/topics/biology-12-inheritance.json" },
           { "id": "molecular-inheritance", "title": "Molecular Basis of Inheritance" },
           { "id": "evolution", "title": "Evolution" },
-          { "id": "health-disease", "title": "Human Health and Disease" },
-          { "id": "microbes", "title": "Microbes in Human Welfare" },
-          { "id": "biotech-principles", "title": "Biotechnology: Principles and Processes" },
-          { "id": "biotech-applications", "title": "Biotechnology and its Applications" },
+          { "id": "health-disease", "title": "Human Health and Disease", "path": "data/topics/biology-12-health-disease.json" },
+          { "id": "microbes", "title": "Microbes in Human Welfare", "path": "data/topics/biology-12-microbes.json" },
+          { "id": "biotech-principles", "title": "Biotechnology: Principles and Processes", "path": "data/topics/biology-12-biotech-principles.json" },
+          { "id": "biotech-applications", "title": "Biotechnology and its Applications", "path": "data/topics/biology-12-biotech-applications.json" },
           { "id": "organisms-populations", "title": "Organisms and Populations" },
           { "id": "ecosystem", "title": "Ecosystem" },
           { "id": "biodiversity", "title": "Biodiversity and Conservation" }
@@ -133,10 +118,7 @@
       "key": "maths",
       "name": "Mathematics",
       "icon": "∞",
-      "classes": {
-        "11": [],
-        "12": []
-      }
+      "classes": { "11": [], "12": [] }
     }
   ]
 }
