@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "biology-12-human-reproduction",
+  "subject": "biology",
+  "class": "12",
+  "chapter": "Human Reproduction",
+  "exams": ["neet", "boards"],
+  "summary": {
+    "short": "Human reproduction involves the male and female reproductive systems, formation of gametes, the menstrual cycle, fertilisation, development of the embryo, pregnancy and childbirth. Hormonal control coordinates these events.",
+    "points": [
+      { "title": "Gametogenesis", "text": "Sperm form by spermatogenesis in the testes and eggs form by oogenesis in the ovaries." },
+      { "title": "Menstrual cycle", "text": "A roughly 28 day cycle controlled by hormones, with ovulation around the middle of the cycle." },
+      { "title": "Fertilisation", "text": "Fusion of sperm and egg in the fallopian tube forms a zygote." },
+      { "title": "Pregnancy", "text": "The embryo implants in the uterus and develops, supported by the placenta." }
+    ]
+  },
+  "topics": [
+    { "id": "male-system", "title": "Male reproductive system", "body": "The testes produce sperm and the male hormone testosterone. Sperm pass through the epididymis and vas deferens, and secretions from accessory glands such as the prostate and seminal vesicles form semen along with the sperm." },
+    { "id": "female-system", "title": "Female reproductive system", "body": "The ovaries produce eggs and hormones such as estrogen and progesterone. The fallopian tubes carry the egg towards the uterus, where a fertilised egg implants and develops." },
+    { "id": "gametogenesis", "title": "Gametogenesis", "body": "Spermatogenesis produces four sperm from each precursor cell, while oogenesis usually produces one functional egg and polar bodies. Both involve meiosis, which halves the chromosome number." },
+    { "id": "menstrual-cycle", "title": "Menstrual cycle", "body": "The menstrual cycle has menstrual, follicular, ovulatory and luteal phases. A surge of luteinising hormone triggers ovulation around day 14. If fertilisation does not occur, the uterine lining is shed as menstruation." },
+    { "id": "fertilisation", "title": "Fertilisation and development", "body": "Fertilisation occurs in the fallopian tube and forms a diploid zygote. The zygote divides to form a blastocyst that implants in the uterus. The placenta then supports the growing embryo with nutrients and gas exchange." }
+  ],
+  "formulas": [
+    { "id": "cycle-length", "name": "Menstrual cycle timing", "expression": "Ovulation around day 14 of a 28 day cycle", "meaning": "Triggered by the luteinising hormone surge.", "units": "days" },
+    { "id": "spermatogenesis", "name": "Spermatogenesis yield", "expression": "1 primary spermatocyte → 4 sperm", "meaning": "Each precursor cell forms four functional sperm.", "units": "—" },
+    { "id": "oogenesis", "name": "Oogenesis yield", "expression": "1 primary oocyte → 1 egg + polar bodies", "meaning": "Usually one functional egg is produced.", "units": "—" },
+    { "id": "gestation", "name": "Human gestation", "expression": "About 9 months", "meaning": "Average length of human pregnancy.", "units": "months" }
+  ],
+  "flashcards": [
+    { "id": "hr-fc-1", "front": "Where does fertilisation normally occur?", "back": "In the fallopian tube, also called the oviduct." },
+    { "id": "hr-fc-2", "front": "What triggers ovulation?", "back": "A surge of luteinising hormone around the middle of the menstrual cycle." },
+    { "id": "hr-fc-3", "front": "How many sperm form from one primary spermatocyte?", "back": "Four functional sperm." },
+    { "id": "hr-fc-4", "front": "What is the function of the placenta?", "back": "It supplies nutrients and oxygen to the embryo and removes waste, acting as a link between mother and foetus." }
+  ],
+  "questions": [
+    { "id": "hr-q1", "type": "mcq", "question": "Fertilisation in humans normally occurs in the:", "options": ["Uterus", "Ovary", "Fallopian tube", "Vagina"], "answer": 2, "explanation": "Fertilisation usually occurs in the ampullary region of the fallopian tube." },
+    { "id": "hr-q2", "type": "mcq", "question": "Ovulation is triggered by a surge of:", "options": ["Insulin", "Luteinising hormone", "Thyroxine", "Adrenaline"], "answer": 1, "explanation": "A surge of luteinising hormone around day 14 triggers ovulation." },
+    { "id": "hr-q3", "type": "mcq", "question": "Oogenesis in humans usually produces:", "options": ["Four eggs", "Two eggs", "One functional egg", "No egg"], "answer": 2, "explanation": "Oogenesis usually gives one functional egg and polar bodies that degenerate." },
+    { "id": "hr-q4", "type": "subjective", "question": "Describe the main phases of the menstrual cycle.", "modelAnswer": "The menstrual cycle has four main phases. The menstrual phase involves shedding of the uterine lining. The follicular phase involves development of a follicle and thickening of the uterine lining under the influence of estrogen. The ovulatory phase is marked by a surge of luteinising hormone that causes release of the egg around day 14. The luteal phase involves the corpus luteum secreting progesterone to maintain the uterine lining. If fertilisation does not occur, the lining breaks down and the cycle repeats.", "checklist": ["Mentioned menstrual phase and shedding of lining", "Mentioned follicular phase and follicle development", "Mentioned ovulation and LH surge around day 14", "Mentioned luteal phase and progesterone"] }
+  ]
+}
