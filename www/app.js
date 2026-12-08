@@ -132,6 +132,34 @@ async function buzz(ms){
   if(!S || !S.prefs || S.prefs.haptics !== "on"){
     return;
   }
+
+  var now = Date.now();
+
+  if(now - lastHapticAt < 70){
+    return;
+  }
+
+  lastHapticAt = now;
+
+  try{
+    var capacitor = window.Capacitor;
+    var plugins = capacitor && capacitor.Plugins;
+    var haptics = plugins && plugins.Haptics;
+
+    if(haptics && haptics.impact){
+      await haptics.impact({
+        style: Number(ms || 8) >= 24 ? "MEDIUM" : "LIGHT"
+      });
+      return;
+    }
+    
+  }catch(error){
+    console.log("Native haptic unavailable", error);
+  }
+
+  if(navigator.vibrate){
+    navigator.vibrate(ms || 12);
+  }
 }
 
 function toast(text){
