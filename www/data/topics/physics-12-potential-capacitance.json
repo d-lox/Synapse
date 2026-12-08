@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "id": "physics-12-potential-capacitance",
+  "subject": "physics",
+  "class": "12",
+  "chapter": "Electrostatic Potential and Capacitance",
+  "exams": ["neet", "jee", "boards"],
+  "summary": {
+    "short": "Electric potential is electric potential energy per unit charge. Capacitance is the ability of a conductor system to store charge for a given potential difference. This chapter connects electric field, potential, equipotential surfaces, capacitors, dielectric effect and energy stored in a capacitor.",
+    "points": [
+      {
+        "title": "Electric potential",
+        "text": "Potential at a point is the work done per unit positive test charge in bringing it from infinity to that point without acceleration."
+      },
+      {
+        "title": "Potential difference",
+        "text": "Potential difference between two points is work done per unit charge in moving a charge between them."
+      },
+      {
+        "title": "Capacitance",
+        "text": "Capacitance is C = Q/V. It depends on geometry and medium, not on charge or potential separately."
+      },
+      {
+        "title": "Dielectric",
+        "text": "A dielectric reduces effective electric field inside a capacitor and increases capacitance."
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "electric-potential",
+      "title": "Electric potential",
+      "body": "Electric potential is a scalar quantity. It tells how much potential energy a unit positive charge would have at a point. Around a positive charge, potential is positive; around a negative charge, potential is negative."
+    },
+    {
+      "id": "field-potential-relation",
+      "title": "Relation between electric field and potential",
+      "body": "Electric field points in the direction in which potential decreases most rapidly. In one dimension, E = -dV/dr. The minus sign means field acts from higher potential towards lower potential for a positive charge."
+    },
+    {
+      "id": "equipotential",
+      "title": "Equipotential surfaces",
+      "body": "An equipotential surface has the same potential at every point. No work is done in moving a charge along it. Electric field is always perpendicular to an equipotential surface."
+    },
+    {
+      "id": "capacitor-basics",
+      "title": "Capacitor and capacitance",
+      "body": "A capacitor stores equal and opposite charges on two conductors separated by an insulator or vacuum. Its capacitance is the charge stored per unit potential difference."
+    },
+    {
+      "id": "parallel-plate",
+      "title": "Parallel plate capacitor",
+      "body": "For a parallel plate capacitor, capacitance is C = ε0A/d in vacuum. It increases with plate area and decreases with plate separation."
+    },
+    {
+      "id": "capacitor-combinations",
+      "title": "Series and parallel combinations",
+      "body": "In parallel, capacitors have the same potential difference and capacitances add directly. In series, capacitors carry the same charge and reciprocals of capacitance add."
+    },
+    {
+      "id": "energy-capacitor",
+      "title": "Energy stored in a capacitor",
+      "body": "Energy is stored in the electric field between capacitor plates. The energy can be written as U = 1/2 CV², U = 1/2 QV or U = Q²/2C."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "potential-charge",
+      "name": "Potential due to point charge",
+      "expression": "V = kQ/r",
+      "meaning": "Electric potential at distance r from a point charge Q.",
+      "units": "V: volt, Q: C, r: m"
+    },
+    {
+      "id": "potential-energy",
+      "name": "Potential energy of two charges",
+      "expression": "U = kq1q2/r",
+      "meaning": "Electrostatic potential energy of two point charges separated by r.",
+      "units": "U: J, q1/q2: C, r: m"
+    },
+    {
+      "id": "field-potential",
+      "name": "Field-potential relation",
+      "expression": "E = -dV/dr",
+      "meaning": "Electric field is negative potential gradient.",
+      "units": "E: V m⁻¹ or N C⁻¹, V: volt"
+    },
+    {
+      "id": "capacitance",
+      "name": "Capacitance",
+      "expression": "C = Q/V",
+      "meaning": "Charge stored per unit potential difference.",
+      "units": "C: farad, Q: coulomb, V: volt"
+    },
+    {
+      "id": "parallel-plate-capacitance",
+      "name": "Parallel plate capacitor",
+      "expression": "C = ε0A/d",
+      "meaning": "Capacitance of parallel plates in vacuum or air approximately.",
+      "units": "C: F, A: m², d: m"
+    },
+    {
+      "id": "dielectric-capacitance",
+      "name": "With dielectric",
+      "expression": "C = Kε0A/d",
+      "meaning": "A dielectric of constant K increases capacitance.",
+      "units": "K: unitless"
+    },
+    {
+      "id": "energy-capacitor",
+      "name": "Energy stored",
+      "expression": "U = 1/2 CV² = Q²/2C = 1/2 QV",
+      "meaning": "Energy stored in a charged capacitor.",
+      "units": "U: J, C: F, V: volt, Q: C"
+    },
+    {
+      "id": "parallel-combination",
+      "name": "Parallel combination",
+      "expression": "Cp = C1 + C2 + C3",
+      "meaning": "Equivalent capacitance in parallel.",
+      "units": "C: F"
+    },
+    {
+      "id": "series-combination",
+      "name": "Series combination",
+      "expression": "1/Cs = 1/C1 + 1/C2 + 1/C3",
+      "meaning": "Equivalent capacitance in series.",
+      "units": "C: F"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "cap-fc-1",
+      "front": "Is electric potential scalar or vector?",
+      "back": "Electric potential is a scalar quantity."
+    },
+    {
+      "id": "cap-fc-2",
+      "front": "What is the SI unit of capacitance?",
+      "back": "Farad."
+    },
+    {
+      "id": "cap-fc-3",
+      "front": "What is the formula for a parallel plate capacitor?",
+      "back": "C = ε0A/d in vacuum or air approximately."
+    },
+    {
+      "id": "cap-fc-4",
+      "front": "What happens to capacitance when plate separation increases?",
+      "back": "Capacitance decreases because C is inversely proportional to d."
+    },
+    {
+      "id": "cap-fc-5",
+      "front": "What is the energy stored in a capacitor?",
+      "back": "U = 1/2 CV² = Q²/2C = 1/2 QV."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cap-q1",
+      "type": "mcq",
+      "question": "Electric potential is:",
+      "options": ["Vector", "Scalar", "Always zero", "Same as electric field"],
+      "answer": 1,
+      "explanation": "Electric potential has magnitude but no direction, so it is a scalar."
+    },
+    {
+      "id": "cap-q2",
+      "type": "mcq",
+      "question": "The capacitance of a parallel plate capacitor increases when:",
+      "options": ["Plate area decreases", "Plate separation increases", "A dielectric is inserted", "Charge is removed completely"],
+      "answer": 2,
+      "explanation": "With dielectric, C = Kε0A/d. Since K > 1, capacitance increases."
+    },
+    {
+      "id": "cap-q3",
+      "type": "mcq",
+      "question": "In a series combination of capacitors, the quantity common to all capacitors is:",
+      "options": ["Charge", "Potential difference", "Capacitance", "Plate area"],
+      "answer": 0,
+      "explanation": "In series, each capacitor carries the same magnitude of charge."
+    },
+    {
+      "id": "cap-q4",
+      "type": "mcq",
+      "question": "No work is done in moving a charge on an equipotential surface because:",
+      "options": ["Electric field is zero everywhere", "Potential difference is zero", "Charge becomes zero", "Mass becomes zero"],
+      "answer": 1,
+      "explanation": "Work done per unit charge equals potential difference. On an equipotential surface, potential difference is zero."
+    },
+    {
+      "id": "cap-q5",
+      "type": "subjective",
+      "question": "Explain why inserting a dielectric increases the capacitance of a parallel plate capacitor.",
+      "modelAnswer": "A dielectric becomes polarised in the electric field. The induced field inside the dielectric opposes the original field, so the effective field and potential difference between the plates decrease for the same charge. Since C = Q/V, a smaller potential difference for the same charge means capacitance increases.",
+      "checklist": [
+        "Mentioned polarisation of dielectric",
+        "Mentioned induced field opposes original field",
+        "Mentioned potential difference decreases for same charge",
+        "Connected this to C = Q/V increasing"
+      ]
+    }
+  ]
+}
