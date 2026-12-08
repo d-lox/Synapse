@@ -6,46 +6,51 @@
   "chapter": "Oscillations",
   "exams": ["neet", "jee", "boards"],
   "summary": {
-    "short": "Oscillation means repeated to-and-fro motion about a mean position. In simple harmonic motion, the restoring force is directly proportional to displacement and always acts towards the mean position.",
+    "short": "Oscillation is repeated to-and-fro motion about a stable mean position. Simple harmonic motion is the special case in which acceleration is directly proportional to displacement and always directed towards the mean position. The key equation is a = -ω²x.",
     "points": [
       {
         "title": "Mean position",
-        "text": "The central position where net restoring force is zero. The object keeps crossing this point during oscillation."
+        "text": "The mean position is the central equilibrium position where net restoring force is zero. The body has maximum speed there in ideal SHM."
       },
       {
         "title": "Restoring force",
-        "text": "The force that tries to bring the body back towards the mean position. In SHM, it is proportional to displacement but opposite in direction."
+        "text": "Restoring force tries to bring the body back towards equilibrium. In SHM, F = -kx or, equivalently, a = -ω²x."
       },
       {
-        "title": "Amplitude",
-        "text": "Maximum displacement from the mean position. It changes the energy of the oscillator, but for ideal spring SHM it does not change the time period."
+        "title": "Phase",
+        "text": "Phase tells the state of the oscillator at an instant. Two oscillations may have the same amplitude and time period but different phase."
       },
       {
-        "title": "Time period",
-        "text": "Time taken for one complete oscillation. For an ideal spring-mass system it depends on mass and spring constant."
+        "title": "Energy exchange",
+        "text": "In ideal SHM, energy keeps changing between kinetic and potential energy, while total mechanical energy remains constant."
       }
     ]
   },
   "topics": [
     {
-      "id": "basic-idea",
-      "title": "What counts as oscillation?",
-      "body": "A motion is oscillatory when it repeats around a stable mean position. A pendulum, a spring-mass system and vibration of a tuning fork are examples. The key idea is not just repetition, but repetition around an equilibrium point."
+      "id": "oscillation-basics",
+      "title": "Oscillation and periodic motion",
+      "body": "A motion is periodic if it repeats after equal intervals of time. It becomes oscillatory when the repetition happens about a stable mean position. A pendulum, a spring-mass system and the vibration of a tuning fork are familiar examples."
     },
     {
       "id": "shm-condition",
       "title": "Condition for simple harmonic motion",
-      "body": "Simple harmonic motion happens when acceleration is directly proportional to displacement and opposite in direction. This is written as a = -ω²x. The minus sign means acceleration always points back to the mean position."
+      "body": "Simple harmonic motion requires acceleration to be proportional to displacement and opposite in direction. This is written as a = -ω²x. The minus sign is essential because it shows that the acceleration points back towards the mean position."
     },
     {
-      "id": "spring-system",
+      "id": "spring-mass",
       "title": "Spring-mass oscillator",
-      "body": "When a mass attached to a spring is displaced and released, the spring pulls it back. Hooke's law gives F = -kx. Combining this with F = ma gives a = -(k/m)x, which matches the SHM condition."
+      "body": "For a spring obeying Hooke's law, F = -kx. Combining this with F = ma gives a = -(k/m)x. This matches the SHM condition, so a mass attached to an ideal spring performs SHM."
     },
     {
-      "id": "energy",
+      "id": "simple-pendulum",
+      "title": "Simple pendulum",
+      "body": "For small angular displacement, a simple pendulum performs approximate SHM. Its time period is T = 2π√(l/g), so it depends on length and gravitational acceleration, not on the mass of the bob."
+    },
+    {
+      "id": "energy-in-shm",
       "title": "Energy in SHM",
-      "body": "In ideal SHM, total mechanical energy remains constant. At extreme positions, potential energy is maximum and kinetic energy is zero. At the mean position, kinetic energy is maximum and potential energy is minimum."
+      "body": "At the extreme positions, displacement and potential energy are maximum while speed is zero. At the mean position, speed and kinetic energy are maximum while potential energy is minimum. The total energy remains constant if damping is ignored."
     }
   ],
   "formulas": [
@@ -57,47 +62,66 @@
       "units": "a: m s⁻², ω: rad s⁻¹, x: m"
     },
     {
-      "id": "angular-frequency",
-      "name": "Angular frequency",
-      "expression": "ω = 2π / T",
-      "meaning": "Angular frequency tells how quickly phase changes during oscillation.",
-      "units": "ω: rad s⁻¹, T: s"
+      "id": "shm-displacement",
+      "name": "Displacement in SHM",
+      "expression": "x = A sin(ωt + φ)",
+      "meaning": "Position of a particle executing SHM as a function of time.",
+      "units": "x, A: m; ω: rad s⁻¹; t: s; φ: rad"
+    },
+    {
+      "id": "velocity-shm",
+      "name": "Maximum speed",
+      "expression": "vmax = Aω",
+      "meaning": "Maximum speed occurs at the mean position.",
+      "units": "vmax: m s⁻¹, A: m, ω: rad s⁻¹"
     },
     {
       "id": "spring-period",
       "name": "Spring-mass time period",
-      "expression": "T = 2π√(m / k)",
-      "meaning": "For an ideal spring-mass system, time period increases with mass and decreases with spring constant.",
+      "expression": "T = 2π√(m/k)",
+      "meaning": "The time period increases with mass and decreases with spring constant.",
       "units": "T: s, m: kg, k: N m⁻¹"
     },
     {
-      "id": "spring-energy",
-      "name": "Total energy in spring SHM",
+      "id": "pendulum-period",
+      "name": "Simple pendulum time period",
+      "expression": "T = 2π√(l/g)",
+      "meaning": "For small oscillations, time period depends on length and gravity.",
+      "units": "T: s, l: m, g: m s⁻²"
+    },
+    {
+      "id": "energy-shm",
+      "name": "Total energy of spring SHM",
       "expression": "E = 1/2 kA²",
-      "meaning": "Energy depends on spring constant and square of amplitude.",
+      "meaning": "Total mechanical energy is proportional to the square of amplitude.",
       "units": "E: J, k: N m⁻¹, A: m"
     }
   ],
   "flashcards": [
     {
-      "id": "fc-1",
-      "front": "What is the condition for SHM?",
+      "id": "osc-fc-1",
+      "front": "What is the basic condition for SHM?",
       "back": "Acceleration must be directly proportional to displacement and opposite in direction: a = -ω²x."
     },
     {
-      "id": "fc-2",
-      "front": "Does amplitude change the time period of an ideal spring-mass SHM?",
-      "back": "No. For ideal spring SHM, T = 2π√(m/k), so amplitude is not present in the formula."
-    },
-    {
-      "id": "fc-3",
+      "id": "osc-fc-2",
       "front": "Where is speed maximum in SHM?",
       "back": "At the mean position, because kinetic energy is maximum there."
     },
     {
-      "id": "fc-4",
-      "front": "Where is restoring force maximum?",
-      "back": "At the extreme positions, because displacement from the mean position is maximum."
+      "id": "osc-fc-3",
+      "front": "Where is acceleration maximum in SHM?",
+      "back": "At the extreme positions, because displacement is maximum."
+    },
+    {
+      "id": "osc-fc-4",
+      "front": "Does mass affect the time period of a simple pendulum?",
+      "back": "No. For small oscillations, T = 2π√(l/g), so mass is not present."
+    },
+    {
+      "id": "osc-fc-5",
+      "front": "What does the minus sign in a = -ω²x mean?",
+      "back": "It means acceleration is opposite to displacement and directed towards the mean position."
     }
   ],
   "questions": [
@@ -107,34 +131,42 @@
       "question": "In simple harmonic motion, acceleration is always directed:",
       "options": ["Away from the mean position", "Towards the mean position", "Along velocity", "Opposite to velocity only"],
       "answer": 1,
-      "explanation": "In SHM, a = -ω²x. The negative sign shows that acceleration is directed opposite to displacement, towards the mean position."
+      "explanation": "In SHM, a = -ω²x. The negative sign means acceleration is directed opposite to displacement, towards the mean position."
     },
     {
       "id": "osc-q2",
       "type": "mcq",
-      "question": "For an ideal spring-mass system, if mass is increased, the time period:",
-      "options": ["Decreases", "Increases", "Becomes zero", "Does not depend on mass"],
+      "question": "For an ideal spring-mass oscillator, if the mass is increased four times, the time period becomes:",
+      "options": ["Four times", "Two times", "Half", "Unchanged"],
       "answer": 1,
-      "explanation": "T = 2π√(m/k). Since m is inside the square root, increasing mass increases the time period."
+      "explanation": "T = 2π√(m/k). If mass becomes 4m, time period becomes √4 = 2 times."
     },
     {
       "id": "osc-q3",
       "type": "mcq",
-      "question": "At the extreme position of ideal SHM:",
-      "options": ["Speed is maximum", "Kinetic energy is maximum", "Potential energy is maximum", "Acceleration is zero"],
-      "answer": 2,
-      "explanation": "At the extreme position, displacement is maximum, so potential energy is maximum and speed is zero."
+      "question": "At the mean position in ideal SHM:",
+      "options": ["Speed is maximum", "Acceleration is maximum", "Potential energy is maximum", "Restoring force is maximum"],
+      "answer": 0,
+      "explanation": "At the mean position, displacement is zero, so restoring force and acceleration are zero, while speed is maximum."
     },
     {
       "id": "osc-q4",
+      "type": "mcq",
+      "question": "The time period of a simple pendulum for small oscillations depends on:",
+      "options": ["Mass of bob", "Amplitude only", "Length and gravitational acceleration", "Material of bob only"],
+      "answer": 2,
+      "explanation": "T = 2π√(l/g), so the period depends on length and gravitational acceleration."
+    },
+    {
+      "id": "osc-q5",
       "type": "subjective",
       "question": "Explain why the minus sign is important in a = -ω²x.",
-      "modelAnswer": "The minus sign shows that acceleration is opposite to displacement. If the particle is displaced to the right of the mean position, acceleration acts to the left. If it is displaced to the left, acceleration acts to the right. This direction towards the mean position is what makes the motion restoring and oscillatory.",
+      "modelAnswer": "The minus sign shows that acceleration is opposite to displacement. If the particle is displaced to the right of the mean position, acceleration acts to the left. If it is displaced to the left, acceleration acts to the right. This direction towards the mean position makes the motion restoring and oscillatory.",
       "checklist": [
-        "Mentioned that acceleration is opposite to displacement",
+        "Mentioned acceleration is opposite to displacement",
         "Mentioned acceleration acts towards the mean position",
         "Connected the minus sign with restoring nature",
-        "Explained using left/right or similar direction example"
+        "Used a direction example or equivalent explanation"
       ]
     }
   ]
