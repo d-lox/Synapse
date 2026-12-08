@@ -1,12 +1,3 @@
-block.
-
-/* =========================================================
-   SYNAPSE V4 UI PATCH
-   Selection indicators, richer themes, Mentor, About, Calendar
-   ========================================================= */
-
-/* ---------- Clearly selected settings ---------- */
-
 button.on,
 .row button.on {
   position: relative;
@@ -39,8 +30,6 @@ button.on::after,
 button.on:active {
   transform: scale(.98);
 }
-
-/* ---------- Home AI card ---------- */
 
 .mentorCard {
   isolation: isolate;
@@ -125,8 +114,6 @@ button.on:active {
     transform: scale(1.04);
   }
 }
-
-/* ---------- Shared modal/sheet ---------- */
 
 .synapseModal {
   position: fixed;
@@ -268,7 +255,6 @@ button.on:active {
   }
 }
 
-/* ---------- Custom calendar ---------- */
 
 .calendarHeader {
   display: grid;
@@ -366,8 +352,6 @@ button.on:active {
   font-size: 12px;
 }
 
-/* ---------- About setting ---------- */
-
 .aboutSetting {
   display: flex;
   align-items: center;
@@ -398,11 +382,6 @@ button.on:active {
   font-size: 12px;
 }
 
-/* =========================================================
-   SIX DISTINCT THEME IDENTITIES
-   ========================================================= */
-
-/* ---------- Glassmorphism ---------- */
 
 html[data-theme="glass"] body {
   background:
@@ -428,8 +407,6 @@ html[data-theme="glass"] .roundBtn {
   backdrop-filter: blur(23px) saturate(145%);
   -webkit-backdrop-filter: blur(23px) saturate(145%);
 }
-
-/* ---------- Liquid Glass ---------- */
 
 html[data-theme="liquid"] body {
   background:
@@ -458,8 +435,6 @@ html[data-theme="liquid"] button {
 html[data-theme="liquid"] .item {
   border-radius: 23px;
 }
-
-/* ---------- Claymorphism ---------- */
 
 html[data-theme="clay"] body {
   background: #171c2a;
@@ -502,8 +477,6 @@ html[data-theme="clay"][data-bright="light"] .item {
     9px 9px 18px #c5cbd7,
     -8px -8px 17px #ffffff;
 }
-
-/* ---------- Skeuomorphism ---------- */
 
 html[data-theme="skeuo"] body {
   font-family: Georgia, "Times New Roman", serif;
@@ -562,7 +535,6 @@ html[data-theme="skeuo"] button {
     0 3px 0 #0b0907;
 }
 
-/* ---------- Maximalism ---------- */
 
 html[data-theme="maxi"] body {
   background:
@@ -606,8 +578,6 @@ html[data-theme="maxi"] button {
   text-transform: uppercase;
 }
 
-/* ---------- Spatial UI ---------- */
-
 html[data-theme="spatial"] body {
   background:
     radial-gradient(circle at 50% -15%, rgba(168,255,158,.14), transparent 34%),
@@ -643,8 +613,6 @@ html[data-theme="spatial"] h2 {
   font-weight: 600;
   letter-spacing: .15px;
 }
-
-/* Light-mode corrections for richer themes */
 
 html[data-bright="light"][data-theme="glass"] body,
 html[data-bright="light"][data-theme="liquid"] body,
