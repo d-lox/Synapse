@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "biology-12-biotech-applications",
+  "subject": "biology",
+  "class": "12",
+  "chapter": "Biotechnology and its Applications",
+  "exams": ["neet", "boards"],
+  "summary": {
+    "short": "Biotechnology is applied in agriculture, medicine and other fields. Important examples include genetically modified crops such as Bt cotton, pest resistant plants using RNA interference, recombinant insulin, gene therapy, molecular diagnosis and the issues of biopiracy and ethics.",
+    "points": [
+      { "title": "GM crops", "text": "Genetically modified plants show improved traits such as pest resistance and better nutrition." },
+      { "title": "Bt crops", "text": "Bt toxin genes from a bacterium are introduced into crops to kill specific insect pests." },
+      { "title": "Recombinant therapeutics", "text": "Human proteins such as insulin are made using genetically engineered microbes." },
+      { "title": "Diagnosis and ethics", "text": "PCR and ELISA enable early diagnosis, while biopiracy and GM safety raise ethical issues." }
+    ]
+  },
+  "topics": [
+    { "id": "gm-crops", "title": "Genetically modified crops", "body": "Genetically modified plants are made by introducing useful genes. Benefits include pest resistance, tolerance to stress, reduced use of chemical pesticides and improved nutritional value such as in Golden Rice." },
+    { "id": "bt", "title": "Bt crops and pest resistance", "body": "Bt cotton carries a gene from Bacillus thuringiensis that codes for a protein toxic to certain insects. The toxin exists as an inactive protoxin and becomes active in the alkaline gut of the insect, killing it." },
+    { "id": "rnai", "title": "RNA interference for pest control", "body": "RNA interference silences a specific gene using complementary RNA. In some crops, it is used to protect plants from nematodes by preventing the parasite from surviving in the host." },
+    { "id": "insulin", "title": "Recombinant insulin", "body": "Human insulin has two chains, A and B. Using recombinant technology, the chains are produced in bacteria and then combined. This avoids the earlier problem of allergic reactions from animal insulin." },
+    { "id": "therapy-diagnosis", "title": "Gene therapy and molecular diagnosis", "body": "Gene therapy corrects a defective gene, as attempted for ADA deficiency. Molecular diagnosis using PCR and ELISA detects diseases early, even before symptoms appear, which helps in timely treatment." }
+  ],
+  "formulas": [
+    { "id": "bt-action", "name": "Bt toxin activation", "expression": "Inactive protoxin → alkaline gut → active toxin", "meaning": "The crystal protein becomes active only in the insect's alkaline gut.", "units": "—" },
+    { "id": "insulin", "name": "Recombinant insulin", "expression": "Chain A + Chain B → combined by disulfide bonds", "meaning": "Separately produced chains are joined to form functional human insulin.", "units": "—" },
+    { "id": "diagnosis", "name": "Early diagnosis tools", "expression": "PCR detects nucleic acid, ELISA detects antigen or antibody", "meaning": "Both allow detection before visible symptoms appear.", "units": "—" }
+  ],
+  "flashcards": [
+    { "id": "bta-fc-1", "front": "What is the source of the Bt gene?", "back": "The bacterium Bacillus thuringiensis, which produces a protein toxic to certain insects." },
+    { "id": "bta-fc-2", "front": "Why is the Bt protein harmless to the bacterium itself?", "back": "It exists as an inactive protoxin and becomes active only in the alkaline gut of the insect." },
+    { "id": "bta-fc-3", "front": "What is gene therapy?", "back": "A method of correcting a defective gene by inserting a normal functional gene, as attempted for ADA deficiency." },
+    { "id": "bta-fc-4", "front": "What is biopiracy?", "back": "The use of bioresources or traditional knowledge by organisations without proper authorisation or fair benefit sharing." }
+  ],
+  "questions": [
+    { "id": "bta-q1", "type": "mcq", "question": "The Bt toxin gene is obtained from:", "options": ["A virus", "Bacillus thuringiensis", "A fungus", "A plant"], "answer": 1, "explanation": "The Bt toxin gene comes from the bacterium Bacillus thuringiensis." },
+    { "id": "bta-q2", "type": "mcq", "question": "The Bt protoxin becomes active in the insect because of the:", "options": ["Acidic gut", "Alkaline gut", "Neutral blood", "Low temperature"], "answer": 1, "explanation": "The alkaline pH of the insect gut converts the inactive protoxin into active toxin." },
+    { "id": "bta-q3", "type": "mcq", "question": "Which technique silences a specific gene for pest resistance?", "options": ["PCR", "RNA interference", "ELISA", "Electrophoresis"], "answer": 1, "explanation": "RNA interference silences a specific gene using complementary RNA, protecting plants from certain pests." },
+    { "id": "bta-q4", "type": "subjective", "question": "Explain how recombinant human insulin is produced and why it is better than earlier insulin.", "modelAnswer": "Human insulin consists of two short polypeptide chains, A and B, linked by disulfide bonds. In recombinant production, the DNA sequences for chains A and B are introduced into bacteria, which produce the chains separately. The chains are then extracted and combined by forming disulfide bonds to make functional insulin. This is better than insulin extracted from animals because it is identical to human insulin and does not cause the allergic reactions sometimes seen with animal insulin.", "checklist": ["Mentioned insulin has A and B chains", "Mentioned chains produced in bacteria", "Mentioned chains joined by disulfide bonds", "Explained it avoids allergy from animal insulin"] }
+  ]
+}
