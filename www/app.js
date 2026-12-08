@@ -1492,5 +1492,16 @@ async function init(){
     }
   }, 1200);
 }
+document.addEventListener("pointerdown", function(event){
+  var target = event.target.closest(
+    "button, .tap, .item, .aiCard, .modeCard"
+  );
+
+  if(target && !target.disabled){
+    buzz(8);
+  }
+}, {
+  passive: true
+});
 
 init();
