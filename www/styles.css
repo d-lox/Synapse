@@ -353,11 +353,6 @@ button.on,
   box-shadow:0 0 0 2px rgba(255,255,255,.18),0 10px 22px rgba(0,0,0,.22);
 }
 
-button.on::after,
-.row button.on::after{
-  content:" ✓";
-  font-weight:950;
-}
 
 .homeTop,.top{
   display:flex;
