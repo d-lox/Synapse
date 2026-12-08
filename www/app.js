@@ -1,8 +1,3 @@
-/* =========================================================
-   SYNAPSE V4 UI PATCH
-   Mentor preview, About sheet and custom calendar
-   ========================================================= */
-
 var calendarState = {
   input: null,
   value: "",
@@ -10,11 +5,6 @@ var calendarState = {
   year: new Date().getFullYear()
 };
 
-/*
-  Preserve newer save fields when an old save is migrated.
-  This replaces the earlier migrate function because function
-  declarations are available before the app starts loading.
-*/
 function migrate(old) {
   var n = copyObj(blankSave);
 
@@ -351,8 +341,6 @@ function maybeShowFirstAbout() {
   }, 1550);
 }
 
-/* ---------- Custom calendar ---------- */
-
 function connectCustomCalendars() {
   [
     "examDateInput",
@@ -558,8 +546,6 @@ function formatLocalDate(date) {
 
   return year + "-" + month + "-" + day;
 }
-
-/* Wait until the existing app has loaded its chapter index and screen. */
 
 setTimeout(function () {
   ensureV4SaveFields();
