@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "biology-12-microbes",
+  "subject": "biology",
+  "class": "12",
+  "chapter": "Microbes in Human Welfare",
+  "exams": ["neet", "boards"],
+  "summary": {
+    "short": "Microbes are useful in many areas of human life, including food production, industrial products, sewage treatment, biogas production and as biofertilisers and biocontrol agents. They are also sources of antibiotics.",
+    "points": [
+      { "title": "Food production", "text": "Microbes help make curd, bread, cheese and fermented foods." },
+      { "title": "Industrial products", "text": "Microbes produce antibiotics, organic acids, enzymes and alcohol." },
+      { "title": "Sewage and biogas", "text": "Microbes treat sewage and produce biogas from organic waste." },
+      { "title": "Agriculture", "text": "Biofertilisers and biocontrol agents reduce the need for chemicals." }
+    ]
+  },
+  "topics": [
+    { "id": "food", "title": "Microbes in household food production", "body": "Lactic acid bacteria convert milk into curd and also improve its nutritional value. Yeast is used in baking bread and in producing fermented beverages. Different microbes give specific flavours and textures to cheese." },
+    { "id": "industrial", "title": "Microbes in industrial products", "body": "Microbes produce antibiotics such as penicillin from Penicillium, organic acids such as citric acid, enzymes such as lipases, and alcohol. Industrial production uses large bioreactors under controlled conditions." },
+    { "id": "sewage", "title": "Microbes in sewage treatment", "body": "Sewage treatment uses microbes to break down organic matter. Primary treatment is physical, while secondary treatment is biological and uses microbes to reduce the biochemical oxygen demand of the effluent." },
+    { "id": "biogas", "title": "Microbes and biogas", "body": "Methanogens such as Methanobacterium produce methane rich biogas from the dung of cattle and other organic waste. Biogas is a clean fuel, and the plant also provides spent slurry as manure." },
+    { "id": "agriculture", "title": "Biofertilisers and biocontrol", "body": "Biofertilisers such as Rhizobium, mycorrhiza and cyanobacteria enrich soil nutrients. Biocontrol agents such as Bacillus thuringiensis, Trichoderma and Baculoviruses control pests and diseases without harming the environment." }
+  ],
+  "formulas": [
+    { "id": "curd", "name": "Curd formation", "expression": "Milk + Lactic acid bacteria → Curd", "meaning": "LAB produce acids that coagulate milk protein.", "units": "—" },
+    { "id": "penicillin", "name": "Antibiotic source", "expression": "Penicillium → Penicillin", "meaning": "The first widely used antibiotic came from this fungus.", "units": "—" },
+    { "id": "biogas", "name": "Biogas production", "expression": "Organic waste + Methanogens → Methane rich biogas", "meaning": "Methanogens produce biogas anaerobically.", "units": "—" },
+    { "id": "bod", "name": "Sewage treatment measure", "expression": "Secondary treatment lowers BOD", "meaning": "Lower biochemical oxygen demand means cleaner water.", "units": "—" }
+  ],
+  "flashcards": [
+    { "id": "mic-fc-1", "front": "Which microbes convert milk into curd?", "back": "Lactic acid bacteria, which also increase vitamin B12 content." },
+    { "id": "mic-fc-2", "front": "From which fungus is penicillin obtained?", "back": "Penicillium notatum, discovered by Alexander Fleming." },
+    { "id": "mic-fc-3", "front": "What are methanogens used for?", "back": "They produce methane rich biogas from organic waste such as cattle dung." },
+    { "id": "mic-fc-4", "front": "Give one example of a biofertiliser.", "back": "Rhizobium, which fixes atmospheric nitrogen in root nodules of legumes." }
+  ],
+  "questions": [
+    { "id": "mic-q1", "type": "mcq", "question": "Curd is formed from milk mainly by:", "options": ["Yeast", "Lactic acid bacteria", "Methanogens", "Viruses"], "answer": 1, "explanation": "Lactic acid bacteria produce acid that coagulates milk proteins to form curd." },
+    { "id": "mic-q2", "type": "mcq", "question": "Penicillin is obtained from:", "options": ["A bacterium", "The fungus Penicillium", "A virus", "An alga"], "answer": 1, "explanation": "Penicillin is produced by the fungus Penicillium, first noted by Alexander Fleming." },
+    { "id": "mic-q3", "type": "mcq", "question": "Biogas is mainly produced by:", "options": ["Lactic acid bacteria", "Methanogens", "Yeast", "Mycorrhiza"], "answer": 1, "explanation": "Methanogens produce methane rich biogas from organic waste under anaerobic conditions." },
+    { "id": "mic-q4", "type": "subjective", "question": "Explain the role of microbes in sewage treatment.", "modelAnswer": "Sewage contains large amounts of organic matter and harmful microbes. In treatment, primary treatment removes solids physically. In secondary or biological treatment, useful aerobic microbes form flocs and consume the organic matter in the effluent, which reduces the biochemical oxygen demand. Anaerobic microbes then digest the settled sludge and produce biogas. This makes the water much cleaner before it is released into natural water bodies.", "checklist": ["Mentioned organic matter in sewage", "Mentioned microbes reduce biochemical oxygen demand", "Mentioned aerobic microbes consuming organic matter", "Mentioned anaerobic digestion of sludge or biogas"] }
+  ]
+}
