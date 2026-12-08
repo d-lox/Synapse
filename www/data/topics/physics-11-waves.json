@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "physics-11-waves",
+  "subject": "physics",
+  "class": "11",
+  "chapter": "Waves",
+  "exams": ["neet", "jee", "boards"],
+  "summary": {
+    "short": "A wave is a disturbance that transfers energy from one point to another without transporting matter as a whole. Mechanical waves need a medium, while electromagnetic waves can travel through vacuum. In Class 11 waves, the most important ideas are speed, wavelength, frequency, superposition, standing waves, beats and Doppler effect.",
+    "points": [
+      {
+        "title": "Wave speed",
+        "text": "Wave speed depends on the medium. For a stretched string, it increases with tension and decreases with mass per unit length."
+      },
+      {
+        "title": "Frequency and wavelength",
+        "text": "Frequency is decided by the source, while wavelength changes when the wave enters a different medium because speed changes."
+      },
+      {
+        "title": "Superposition",
+        "text": "When waves overlap, the resultant displacement is the algebraic sum of individual displacements."
+      },
+      {
+        "title": "Standing waves",
+        "text": "Standing waves are formed by superposition of two identical waves travelling in opposite directions. They contain nodes and antinodes."
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "wave-basics",
+      "title": "What a wave carries",
+      "body": "A wave carries energy and momentum from one place to another, but the particles of the medium only oscillate about their mean positions. In a water wave, the water particles do not travel along with the wave crest over long distances."
+    },
+    {
+      "id": "transverse-longitudinal",
+      "title": "Transverse and longitudinal waves",
+      "body": "In transverse waves, particles vibrate perpendicular to the direction of wave travel. In longitudinal waves, particles vibrate parallel to the direction of wave travel, producing compressions and rarefactions."
+    },
+    {
+      "id": "string-wave",
+      "title": "Wave speed on a stretched string",
+      "body": "For a stretched string, wave speed is v = √(T/μ), where T is tension and μ is mass per unit length. Increasing tension makes waves travel faster; increasing linear density makes them slower."
+    },
+    {
+      "id": "sound-wave",
+      "title": "Sound as a longitudinal wave",
+      "body": "Sound in air travels through compressions and rarefactions. Its speed depends on properties of the medium and temperature. Sound cannot travel through vacuum because it needs material particles."
+    },
+    {
+      "id": "standing-waves",
+      "title": "Standing waves and harmonics",
+      "body": "A standing wave forms when two waves of the same frequency, amplitude and speed travel in opposite directions. Nodes are points of zero displacement and antinodes are points of maximum displacement."
+    },
+    {
+      "id": "beats-doppler",
+      "title": "Beats and Doppler effect",
+      "body": "Beats are periodic variations in loudness caused by two close frequencies. Doppler effect is the apparent change in frequency due to relative motion between source and observer."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "wave-speed",
+      "name": "Basic wave relation",
+      "expression": "v = fλ",
+      "meaning": "Wave speed equals frequency multiplied by wavelength.",
+      "units": "v: m s⁻¹, f: Hz, λ: m"
+    },
+    {
+      "id": "angular-wave",
+      "name": "Angular frequency and wave number",
+      "expression": "ω = 2πf, k = 2π/λ",
+      "meaning": "These describe time and space variation of a sinusoidal wave.",
+      "units": "ω: rad s⁻¹, k: rad m⁻¹"
+    },
+    {
+      "id": "string-speed",
+      "name": "Speed on stretched string",
+      "expression": "v = √(T/μ)",
+      "meaning": "Speed increases with tension and decreases with linear mass density.",
+      "units": "T: N, μ: kg m⁻¹, v: m s⁻¹"
+    },
+    {
+      "id": "beat-frequency",
+      "name": "Beat frequency",
+      "expression": "fb = |f1 - f2|",
+      "meaning": "Number of loudness maxima heard per second.",
+      "units": "fb, f1, f2: Hz"
+    },
+    {
+      "id": "closed-pipe",
+      "name": "Closed pipe fundamental",
+      "expression": "f = v / 4L",
+      "meaning": "A pipe closed at one end has a node at the closed end and an antinode at the open end.",
+      "units": "f: Hz, v: m s⁻¹, L: m"
+    },
+    {
+      "id": "open-pipe",
+      "name": "Open pipe fundamental",
+      "expression": "f = v / 2L",
+      "meaning": "A pipe open at both ends has antinodes at both open ends.",
+      "units": "f: Hz, v: m s⁻¹, L: m"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "waves-fc-1",
+      "front": "What does a wave transfer?",
+      "back": "A wave transfers energy without transporting matter as a whole."
+    },
+    {
+      "id": "waves-fc-2",
+      "front": "What is the relation between speed, frequency and wavelength?",
+      "back": "v = fλ."
+    },
+    {
+      "id": "waves-fc-3",
+      "front": "What are nodes?",
+      "back": "Nodes are points of zero displacement in a standing wave."
+    },
+    {
+      "id": "waves-fc-4",
+      "front": "What causes beats?",
+      "back": "Beats are caused by superposition of two waves with slightly different frequencies."
+    },
+    {
+      "id": "waves-fc-5",
+      "front": "Why can sound not travel in vacuum?",
+      "back": "Sound is a mechanical wave and needs a material medium."
+    }
+  ],
+  "questions": [
+    {
+      "id": "waves-q1",
+      "type": "mcq",
+      "question": "A wave transfers:",
+      "options": ["Only matter", "Only charge", "Energy without bulk transfer of matter", "Mass permanently from source to observer"],
+      "answer": 2,
+      "explanation": "A wave carries energy through oscillations of particles or fields, but matter is not transported as a whole."
+    },
+    {
+      "id": "waves-q2",
+      "type": "mcq",
+      "question": "If frequency is doubled while wave speed remains the same, wavelength becomes:",
+      "options": ["Double", "Half", "Four times", "Unchanged"],
+      "answer": 1,
+      "explanation": "Using v = fλ, if v is constant and f doubles, λ becomes half."
+    },
+    {
+      "id": "waves-q3",
+      "type": "mcq",
+      "question": "The speed of a wave on a stretched string increases when:",
+      "options": ["Tension increases", "Linear density increases", "Amplitude becomes zero", "Frequency becomes zero"],
+      "answer": 0,
+      "explanation": "v = √(T/μ), so increasing tension increases wave speed."
+    },
+    {
+      "id": "waves-q4",
+      "type": "mcq",
+      "question": "Beat frequency for two tuning forks of frequencies 256 Hz and 260 Hz is:",
+      "options": ["2 Hz", "4 Hz", "258 Hz", "516 Hz"],
+      "answer": 1,
+      "explanation": "Beat frequency is |f1 - f2| = |260 - 256| = 4 Hz."
+    },
+    {
+      "id": "waves-q5",
+      "type": "subjective",
+      "question": "Differentiate between a travelling wave and a standing wave.",
+      "modelAnswer": "A travelling wave moves through the medium and transfers energy from one point to another. A standing wave does not travel as a whole; it is formed by the superposition of two similar waves moving in opposite directions. Standing waves have fixed nodes and antinodes.",
+      "checklist": [
+        "Mentioned that travelling waves move through the medium",
+        "Mentioned energy transfer in travelling waves",
+        "Mentioned standing waves are formed by superposition",
+        "Mentioned nodes and antinodes"
+      ]
+    }
+  ]
+}
