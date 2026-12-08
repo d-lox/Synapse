@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "biology-12-inheritance",
+  "subject": "biology",
+  "class": "12",
+  "chapter": "Principles of Inheritance and Variation",
+  "exams": ["neet", "boards"],
+  "summary": {
+    "short": "This chapter explains how characters are passed from parents to offspring. It covers Mendel's laws, inheritance patterns, chromosomal theory, linkage, sex determination, mutation and genetic disorders.",
+    "points": [
+      { "title": "Mendel's laws", "text": "Laws of dominance, segregation and independent assortment explain inheritance of traits." },
+      { "title": "Chromosomal theory", "text": "Genes are located on chromosomes, which segregate during gamete formation." },
+      { "title": "Linkage", "text": "Genes on the same chromosome tend to be inherited together." },
+      { "title": "Disorders", "text": "Some disorders are Mendelian, such as sickle cell anaemia, and some are chromosomal, such as Down syndrome." }
+    ]
+  },
+  "topics": [
+    { "id": "mendel", "title": "Mendel's experiments and laws", "body": "Mendel worked on garden pea and proposed the law of dominance, the law of segregation and the law of independent assortment. A monohybrid cross gives a 3 to 1 phenotypic ratio, and a dihybrid cross gives a 9 to 3 to 3 to 1 ratio in the F2 generation." },
+    { "id": "incomplete-codominance", "title": "Incomplete dominance and codominance", "body": "In incomplete dominance, the hybrid shows an intermediate phenotype, as in the pink flowers of snapdragon. In codominance, both alleles express fully, as in the AB blood group where both A and B antigens appear." },
+    { "id": "linkage", "title": "Linkage and recombination", "body": "Genes located close together on the same chromosome are inherited together and are said to be linked. Recombination can separate them, and the frequency of recombination indicates the distance between genes." },
+    { "id": "sex-determination", "title": "Sex determination", "body": "In humans, females are XX and males are XY. The sperm decides the sex of the child because it may carry an X or a Y chromosome, while the egg always carries an X chromosome." },
+    { "id": "disorders", "title": "Mutations and genetic disorders", "body": "A mutation is a change in the genetic material. Sickle cell anaemia and colour blindness are examples of Mendelian disorders, while Down syndrome results from an extra copy of chromosome 21, a chromosomal disorder." }
+  ],
+  "formulas": [
+    { "id": "monohybrid", "name": "Monohybrid F2 ratio", "expression": "3 : 1 (phenotype), 1 : 2 : 1 (genotype)", "meaning": "Result of a cross between two heterozygotes for one trait.", "units": "—" },
+    { "id": "dihybrid", "name": "Dihybrid F2 ratio", "expression": "9 : 3 : 3 : 1", "meaning": "Phenotypic ratio for two traits assorting independently.", "units": "—" },
+    { "id": "sex", "name": "Human sex determination", "expression": "XX female, XY male", "meaning": "The sperm decides the sex of the offspring.", "units": "—" },
+    { "id": "down", "name": "Down syndrome", "expression": "Trisomy of chromosome 21", "meaning": "An extra copy of chromosome 21 causes Down syndrome.", "units": "—" }
+  ],
+  "flashcards": [
+    { "id": "inh-fc-1", "front": "What is the phenotypic ratio of a monohybrid cross in F2?", "back": "3 to 1, with a genotypic ratio of 1 to 2 to 1." },
+    { "id": "inh-fc-2", "front": "Give an example of codominance.", "back": "The AB blood group, where both A and B antigens are expressed fully." },
+    { "id": "inh-fc-3", "front": "Who determines the sex of a child in humans?", "back": "The father, because the sperm may carry an X or a Y chromosome." },
+    { "id": "inh-fc-4", "front": "What causes Down syndrome?", "back": "An extra copy of chromosome 21, that is trisomy 21." }
+  ],
+  "questions": [
+    { "id": "inh-q1", "type": "mcq", "question": "The phenotypic ratio of a monohybrid cross in the F2 generation is:", "options": ["1 : 1", "3 : 1", "9 : 3 : 3 : 1", "2 : 1"], "answer": 1, "explanation": "A monohybrid cross between two heterozygotes gives a 3 to 1 phenotypic ratio in F2." },
+    { "id": "inh-q2", "type": "mcq", "question": "The AB blood group is an example of:", "options": ["Incomplete dominance", "Codominance", "Complete dominance", "Epistasis"], "answer": 1, "explanation": "In the AB blood group, both alleles express fully, which is codominance." },
+    { "id": "inh-q3", "type": "mcq", "question": "Down syndrome is caused by trisomy of chromosome:", "options": ["18", "21", "13", "23"], "answer": 1, "explanation": "An extra copy of chromosome 21 causes Down syndrome." },
+    { "id": "inh-q4", "type": "subjective", "question": "State Mendel's law of segregation.", "modelAnswer": "Mendel's law of segregation states that the two alleles of a gene present in an individual separate during the formation of gametes, so that each gamete receives only one allele of the pair. The alleles come together again when gametes fuse at fertilisation. This explains why characters do not blend and can reappear in later generations.", "checklist": ["Stated the two alleles separate during gamete formation", "Mentioned each gamete receives only one allele", "Mentioned alleles reunite at fertilisation", "Overall meaning is correct"] }
+  ]
+}
