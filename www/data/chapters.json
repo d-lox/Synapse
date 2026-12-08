@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "subjects": [
+    {
+      "key": "physics",
+      "name": "Physics",
+      "icon": "⚛",
+      "classes": {
+        "11": [
+          { "id": "units-measurements", "title": "Units and Measurements" },
+          { "id": "motion-straight-line", "title": "Motion in a Straight Line" },
+          { "id": "motion-plane", "title": "Motion in a Plane" },
+          { "id": "laws-motion", "title": "Laws of Motion" },
+          { "id": "work-energy-power", "title": "Work, Energy and Power" },
+          { "id": "rotational-motion", "title": "System of Particles and Rotational Motion" },
+          { "id": "gravitation", "title": "Gravitation" },
+          { "id": "solids", "title": "Mechanical Properties of Solids" },
+          { "id": "fluids", "title": "Mechanical Properties of Fluids" },
+          { "id": "thermal", "title": "Thermal Properties of Matter" },
+          { "id": "thermodynamics", "title": "Thermodynamics" },
+          { "id": "kinetic-theory", "title": "Kinetic Theory" },
+          {
+            "id": "oscillations",
+            "title": "Oscillations",
+            "path": "data/topics/physics-11-oscillations.json"
+          },
+          { "id": "waves", "title": "Waves" }
+        ],
+        "12": [
+          { "id": "charges-fields", "title": "Electric Charges and Fields" },
+          { "id": "potential-capacitance", "title": "Electrostatic Potential and Capacitance" },
+          { "id": "current-electricity", "title": "Current Electricity" },
+          { "id": "moving-charges", "title": "Moving Charges and Magnetism" },
+          { "id": "magnetism-matter", "title": "Magnetism and Matter" },
+          { "id": "emi", "title": "Electromagnetic Induction" },
+          { "id": "ac", "title": "Alternating Current" },
+          { "id": "em-waves", "title": "Electromagnetic Waves" },
+          { "id": "ray-optics", "title": "Ray Optics and Optical Instruments" },
+          { "id": "wave-optics", "title": "Wave Optics" },
+          { "id": "dual-nature", "title": "Dual Nature of Radiation and Matter" },
+          { "id": "atoms", "title": "Atoms" },
+          { "id": "nuclei", "title": "Nuclei" },
+          { "id": "semiconductors", "title": "Semiconductor Electronics" }
+        ]
+      }
+    },
+    {
+      "key": "chemistry",
+      "name": "Chemistry",
+      "icon": "⚗",
+      "classes": {
+        "11": [
+          { "id": "mole-concept", "title": "Some Basic Concepts of Chemistry" },
+          { "id": "atomic-structure", "title": "Structure of Atom" },
+          { "id": "periodicity", "title": "Classification of Elements and Periodicity" },
+          { "id": "bonding", "title": "Chemical Bonding and Molecular Structure" },
+          { "id": "thermo-chem", "title": "Thermodynamics" },
+          { "id": "equilibrium", "title": "Equilibrium" },
+          { "id": "redox", "title": "Redox Reactions" },
+          { "id": "goc", "title": "Organic Chemistry: Basic Principles" },
+          { "id": "hydrocarbons", "title": "Hydrocarbons" }
+        ],
+        "12": [
+          { "id": "solutions", "title": "Solutions" },
+          { "id": "electrochemistry", "title": "Electrochemistry" },
+          { "id": "chemical-kinetics", "title": "Chemical Kinetics" },
+          { "id": "d-f-block", "title": "The d and f Block Elements" },
+          { "id": "coordination", "title": "Coordination Compounds" },
+          { "id": "haloalkanes", "title": "Haloalkanes and Haloarenes" },
+          { "id": "alcohols", "title": "Alcohols, Phenols and Ethers" },
+          { "id": "aldehydes", "title": "Aldehydes, Ketones and Carboxylic Acids" },
+          { "id": "amines", "title": "Amines" },
+          { "id": "biomolecules", "title": "Biomolecules" }
+        ]
+      }
+    },
+    {
+      "key": "biology",
+      "name": "Biology",
+      "icon": "🌿",
+      "classes": {
+        "11": [
+          { "id": "living-world", "title": "The Living World" },
+          { "id": "biological-classification", "title": "Biological Classification" },
+          { "id": "plant-kingdom", "title": "Plant Kingdom" },
+          { "id": "animal-kingdom", "title": "Animal Kingdom" },
+          { "id": "morphology", "title": "Morphology of Flowering Plants" },
+          { "id": "anatomy", "title": "Anatomy of Flowering Plants" },
+          { "id": "animal-structure", "title": "Structural Organisation in Animals" },
+          { "id": "cell", "title": "Cell: The Unit of Life" },
+          { "id": "biomolecules", "title": "Biomolecules" },
+          { "id": "cell-cycle", "title": "Cell Cycle and Cell Division" },
+          { "id": "photosynthesis", "title": "Photosynthesis in Higher Plants" },
+          { "id": "respiration-plants", "title": "Respiration in Plants" },
+          { "id": "plant-growth", "title": "Plant Growth and Development" },
+          { "id": "breathing", "title": "Breathing and Exchange of Gases" },
+          { "id": "circulation", "title": "Body Fluids and Circulation" },
+          { "id": "excretion", "title": "Excretory Products and their Elimination" },
+          { "id": "movement", "title": "Locomotion and Movement" },
+          { "id": "neural-control", "title": "Neural Control and Coordination" },
+          { "id": "chemical-control", "title": "Chemical Coordination and Integration" }
+        ],
+        "12": [
+          { "id": "flowering-reproduction", "title": "Sexual Reproduction in Flowering Plants" },
+          { "id": "human-reproduction", "title": "Human Reproduction" },
+          { "id": "reproductive-health", "title": "Reproductive Health" },
+          { "id": "inheritance", "title": "Principles of Inheritance and Variation" },
+          { "id": "molecular-inheritance", "title": "Molecular Basis of Inheritance" },
+          { "id": "evolution", "title": "Evolution" },
+          { "id": "health-disease", "title": "Human Health and Disease" },
+          { "id": "microbes", "title": "Microbes in Human Welfare" },
+          { "id": "biotech-principles", "title": "Biotechnology: Principles and Processes" },
+          { "id": "biotech-applications", "title": "Biotechnology and its Applications" },
+          { "id": "organisms-populations", "title": "Organisms and Populations" },
+          { "id": "ecosystem", "title": "Ecosystem" },
+          { "id": "biodiversity", "title": "Biodiversity and Conservation" }
+        ]
+      }
+    },
+    {
+      "key": "maths",
+      "name": "Mathematics",
+      "icon": "∞",
+      "classes": {
+        "11": [],
+        "12": []
+      }
+    }
+  ]
+}
