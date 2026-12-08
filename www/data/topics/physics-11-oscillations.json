@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "physics-11-oscillations",
+  "subject": "physics",
+  "class": "11",
+  "chapter": "Oscillations",
+  "exams": ["neet", "jee", "boards"],
+  "summary": {
+    "short": "Oscillation means repeated to-and-fro motion about a mean position. In simple harmonic motion, the restoring force is directly proportional to displacement and always acts towards the mean position.",
+    "points": [
+      {
+        "title": "Mean position",
+        "text": "The central position where net restoring force is zero. The object keeps crossing this point during oscillation."
+      },
+      {
+        "title": "Restoring force",
+        "text": "The force that tries to bring the body back towards the mean position. In SHM, it is proportional to displacement but opposite in direction."
+      },
+      {
+        "title": "Amplitude",
+        "text": "Maximum displacement from the mean position. It changes the energy of the oscillator, but for ideal spring SHM it does not change the time period."
+      },
+      {
+        "title": "Time period",
+        "text": "Time taken for one complete oscillation. For an ideal spring-mass system it depends on mass and spring constant."
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "basic-idea",
+      "title": "What counts as oscillation?",
+      "body": "A motion is oscillatory when it repeats around a stable mean position. A pendulum, a spring-mass system and vibration of a tuning fork are examples. The key idea is not just repetition, but repetition around an equilibrium point."
+    },
+    {
+      "id": "shm-condition",
+      "title": "Condition for simple harmonic motion",
+      "body": "Simple harmonic motion happens when acceleration is directly proportional to displacement and opposite in direction. This is written as a = -ω²x. The minus sign means acceleration always points back to the mean position."
+    },
+    {
+      "id": "spring-system",
+      "title": "Spring-mass oscillator",
+      "body": "When a mass attached to a spring is displaced and released, the spring pulls it back. Hooke's law gives F = -kx. Combining this with F = ma gives a = -(k/m)x, which matches the SHM condition."
+    },
+    {
+      "id": "energy",
+      "title": "Energy in SHM",
+      "body": "In ideal SHM, total mechanical energy remains constant. At extreme positions, potential energy is maximum and kinetic energy is zero. At the mean position, kinetic energy is maximum and potential energy is minimum."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "shm-acceleration",
+      "name": "SHM acceleration",
+      "expression": "a = -ω²x",
+      "meaning": "Acceleration is proportional to displacement and directed towards the mean position.",
+      "units": "a: m s⁻², ω: rad s⁻¹, x: m"
+    },
+    {
+      "id": "angular-frequency",
+      "name": "Angular frequency",
+      "expression": "ω = 2π / T",
+      "meaning": "Angular frequency tells how quickly phase changes during oscillation.",
+      "units": "ω: rad s⁻¹, T: s"
+    },
+    {
+      "id": "spring-period",
+      "name": "Spring-mass time period",
+      "expression": "T = 2π√(m / k)",
+      "meaning": "For an ideal spring-mass system, time period increases with mass and decreases with spring constant.",
+      "units": "T: s, m: kg, k: N m⁻¹"
+    },
+    {
+      "id": "spring-energy",
+      "name": "Total energy in spring SHM",
+      "expression": "E = 1/2 kA²",
+      "meaning": "Energy depends on spring constant and square of amplitude.",
+      "units": "E: J, k: N m⁻¹, A: m"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What is the condition for SHM?",
+      "back": "Acceleration must be directly proportional to displacement and opposite in direction: a = -ω²x."
+    },
+    {
+      "id": "fc-2",
+      "front": "Does amplitude change the time period of an ideal spring-mass SHM?",
+      "back": "No. For ideal spring SHM, T = 2π√(m/k), so amplitude is not present in the formula."
+    },
+    {
+      "id": "fc-3",
+      "front": "Where is speed maximum in SHM?",
+      "back": "At the mean position, because kinetic energy is maximum there."
+    },
+    {
+      "id": "fc-4",
+      "front": "Where is restoring force maximum?",
+      "back": "At the extreme positions, because displacement from the mean position is maximum."
+    }
+  ],
+  "questions": [
+    {
+      "id": "osc-q1",
+      "type": "mcq",
+      "question": "In simple harmonic motion, acceleration is always directed:",
+      "options": ["Away from the mean position", "Towards the mean position", "Along velocity", "Opposite to velocity only"],
+      "answer": 1,
+      "explanation": "In SHM, a = -ω²x. The negative sign shows that acceleration is directed opposite to displacement, towards the mean position."
+    },
+    {
+      "id": "osc-q2",
+      "type": "mcq",
+      "question": "For an ideal spring-mass system, if mass is increased, the time period:",
+      "options": ["Decreases", "Increases", "Becomes zero", "Does not depend on mass"],
+      "answer": 1,
+      "explanation": "T = 2π√(m/k). Since m is inside the square root, increasing mass increases the time period."
+    },
+    {
+      "id": "osc-q3",
+      "type": "mcq",
+      "question": "At the extreme position of ideal SHM:",
+      "options": ["Speed is maximum", "Kinetic energy is maximum", "Potential energy is maximum", "Acceleration is zero"],
+      "answer": 2,
+      "explanation": "At the extreme position, displacement is maximum, so potential energy is maximum and speed is zero."
+    },
+    {
+      "id": "osc-q4",
+      "type": "subjective",
+      "question": "Explain why the minus sign is important in a = -ω²x.",
+      "modelAnswer": "The minus sign shows that acceleration is opposite to displacement. If the particle is displaced to the right of the mean position, acceleration acts to the left. If it is displaced to the left, acceleration acts to the right. This direction towards the mean position is what makes the motion restoring and oscillatory.",
+      "checklist": [
+        "Mentioned that acceleration is opposite to displacement",
+        "Mentioned acceleration acts towards the mean position",
+        "Connected the minus sign with restoring nature",
+        "Explained using left/right or similar direction example"
+      ]
+    }
+  ]
+}
