@@ -126,9 +126,11 @@ function store(){
   localStorage.setItem(SAVE_KEY, JSON.stringify(S));
 }
 
-function buzz(ms){
-  if(S.prefs.haptics === "on" && navigator.vibrate){
-    navigator.vibrate(ms || 12);
+var lastHapticAt = 0;
+
+async function buzz(ms){
+  if(!S || !S.prefs || S.prefs.haptics !== "on"){
+    return;
   }
 }
 
