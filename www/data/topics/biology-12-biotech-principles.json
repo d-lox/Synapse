@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "biology-12-biotech-principles",
+  "subject": "biology",
+  "class": "12",
+  "chapter": "Biotechnology: Principles and Processes",
+  "exams": ["neet", "boards"],
+  "summary": {
+    "short": "Biotechnology uses living organisms or their parts to make useful products. The core of genetic engineering is recombinant DNA technology, which needs tools such as restriction enzymes, vectors and host cells, and processes such as cutting, joining, amplifying and transferring DNA.",
+    "points": [
+      { "title": "Recombinant DNA", "text": "DNA from two different sources is joined to create recombinant DNA that can be expressed in a host." },
+      { "title": "Restriction enzymes", "text": "Molecular scissors that cut DNA at specific recognition sequences, often giving sticky ends." },
+      { "title": "Vectors", "text": "Carriers such as plasmids deliver foreign DNA into host cells and allow its replication." },
+      { "title": "Bioreactors", "text": "Large vessels that provide optimum conditions for producing products from cultured cells." }
+    ]
+  },
+  "topics": [
+    { "id": "principles", "title": "Core principles", "body": "Genetic engineering changes the genetic material and introduces it into a host. Maintaining a sterile environment during chemical engineering processes allows only the desired microbe or cell to grow and produce the product." },
+    { "id": "tools", "title": "Tools of recombinant DNA technology", "body": "The key tools are restriction enzymes that cut DNA, DNA ligase that joins fragments, vectors such as plasmids that carry DNA, and host organisms. Restriction enzymes cut palindromic sequences and can produce sticky ends that pair easily." },
+    { "id": "vectors", "title": "Vectors and selectable markers", "body": "A good cloning vector has an origin of replication, selectable markers and recognition sites. Selectable markers help identify host cells that have taken up the recombinant DNA by distinguishing transformed from non transformed cells." },
+    { "id": "processes", "title": "Processes of rDNA technology", "body": "The main steps are isolation of DNA, cutting with restriction enzymes, amplification using PCR, ligation into a vector, insertion into a host, and obtaining the product. Gel electrophoresis separates DNA fragments by size." },
+    { "id": "bioreactor", "title": "Downstream processing and bioreactors", "body": "After the product is formed in a bioreactor, it must be separated and purified. These steps are called downstream processing and are followed by quality control before the product is ready for marketing." }
+  ],
+  "formulas": [
+    { "id": "rdna-steps", "name": "Steps of rDNA technology", "expression": "Isolate → Cut → Amplify → Ligate → Transfer → Obtain product", "meaning": "The standard sequence of recombinant DNA technology.", "units": "—" },
+    { "id": "restriction", "name": "Restriction enzyme action", "expression": "Recognises palindrome → cuts → sticky ends", "meaning": "Restriction endonucleases cut at specific palindromic sites.", "units": "—" },
+    { "id": "pcr", "name": "PCR cycle", "expression": "Denaturation → Annealing → Extension", "meaning": "Each PCR cycle roughly doubles the target DNA.", "units": "—" },
+    { "id": "gel", "name": "Gel electrophoresis", "expression": "DNA moves towards anode, separated by size", "meaning": "Negatively charged DNA moves to the positive electrode; smaller fragments move faster.", "units": "—" }
+  ],
+  "flashcards": [
+    { "id": "btp-fc-1", "front": "What do restriction enzymes do?", "back": "They cut DNA at specific palindromic recognition sequences, often producing sticky ends." },
+    { "id": "btp-fc-2", "front": "What is the role of DNA ligase?", "back": "It joins DNA fragments by sealing the sugar-phosphate backbone." },
+    { "id": "btp-fc-3", "front": "Why are selectable markers used in vectors?", "back": "They help identify and select host cells that have taken up the recombinant DNA." },
+    { "id": "btp-fc-4", "front": "What is downstream processing?", "back": "The separation and purification of the product after it is formed, followed by quality control." }
+  ],
+  "questions": [
+    { "id": "btp-q1", "type": "mcq", "question": "Restriction enzymes are also called:", "options": ["Molecular glue", "Molecular scissors", "Vectors", "Markers"], "answer": 1, "explanation": "Restriction enzymes cut DNA at specific sites, so they are called molecular scissors." },
+    { "id": "btp-q2", "type": "mcq", "question": "In gel electrophoresis, DNA fragments move towards the:", "options": ["Cathode", "Anode", "Centre", "They do not move"], "answer": 1, "explanation": "DNA is negatively charged, so it moves towards the positive electrode, the anode." },
+    { "id": "btp-q3", "type": "mcq", "question": "Which enzyme joins two DNA fragments?", "options": ["Restriction enzyme", "DNA ligase", "Helicase", "Amylase"], "answer": 1, "explanation": "DNA ligase seals the fragments together by forming bonds in the backbone." },
+    { "id": "btp-q4", "type": "subjective", "question": "List the main steps of recombinant DNA technology in order.", "modelAnswer": "The main steps are isolation of the DNA, cutting the DNA at specific sites using restriction enzymes, amplification of the gene of interest often using PCR, ligation of the DNA fragment into a suitable vector, transfer of the recombinant DNA into a host organism, and finally obtaining the desired product after downstream processing.", "checklist": ["Mentioned isolation of DNA", "Mentioned cutting with restriction enzymes", "Mentioned amplification or PCR", "Mentioned ligation into a vector and transfer into host"] }
+  ]
+}
