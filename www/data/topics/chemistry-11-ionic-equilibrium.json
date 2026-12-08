@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "chemistry-11-ionic-equilibrium",
+  "subject": "chemistry",
+  "class": "11",
+  "chapter": "Ionic Equilibrium",
+  "exams": ["neet", "jee", "boards"],
+  "summary": {
+    "short": "Ionic equilibrium deals with equilibria involving ions in solution, mainly acids, bases, salts and sparingly soluble compounds. Key ideas are the strength of acids and bases, pH, buffers, hydrolysis of salts and the solubility product.",
+    "points": [
+      { "title": "Acids and bases", "text": "Strong acids and bases ionise almost completely; weak ones ionise partly and have an equilibrium described by Ka or Kb." },
+      { "title": "pH scale", "text": "pH measures hydrogen ion concentration. pH + pOH = 14 at 25 degrees Celsius." },
+      { "title": "Buffers", "text": "Buffer solutions resist change in pH on adding small amounts of acid or base." },
+      { "title": "Solubility product", "text": "Ksp governs the equilibrium of a sparingly soluble salt with its ions in a saturated solution." }
+    ]
+  },
+  "topics": [
+    { "id": "acid-base", "title": "Acid and base strength", "body": "Strong acids such as HCl ionise almost completely, giving a high concentration of hydrogen ions. Weak acids such as acetic acid ionise only slightly, and their ionisation is described by the acid dissociation constant Ka. A larger Ka means a stronger acid." },
+    { "id": "ph", "title": "pH and the ionic product of water", "body": "Water ionises slightly, giving Kw = 1.0 × 10⁻¹⁴ at 25 degrees Celsius. pH is the negative logarithm of hydrogen ion concentration. Neutral solutions have pH 7, acidic less than 7 and basic more than 7 at this temperature." },
+    { "id": "buffer", "title": "Buffer solutions", "body": "A buffer usually contains a weak acid and its salt, or a weak base and its salt. It resists pH change because the components neutralise added acid or base. The Henderson equation gives the pH of an acidic buffer." },
+    { "id": "hydrolysis", "title": "Salt hydrolysis", "body": "Salts of a strong acid and weak base give acidic solutions, while salts of a weak acid and strong base give basic solutions. Salts of strong acid and strong base are neutral." },
+    { "id": "ksp", "title": "Solubility product", "body": "For a sparingly soluble salt, the product of ion concentrations at saturation is constant and called Ksp. If the ionic product exceeds Ksp, precipitation occurs. The common ion effect lowers solubility." }
+  ],
+  "formulas": [
+    { "id": "ph", "name": "pH definition", "expression": "pH = -log[H⁺]", "meaning": "Negative logarithm of hydrogen ion concentration.", "units": "[H⁺]: mol L⁻¹" },
+    { "id": "kw", "name": "Ionic product of water", "expression": "Kw = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴", "meaning": "At 25 degrees Celsius. Gives pH + pOH = 14.", "units": "mol² L⁻²" },
+    { "id": "ka", "name": "Acid dissociation constant", "expression": "Ka = [H⁺][A⁻]/[HA]", "meaning": "Larger Ka means a stronger weak acid.", "units": "mol L⁻¹" },
+    { "id": "henderson", "name": "Henderson equation", "expression": "pH = pKa + log([salt]/[acid])", "meaning": "Gives the pH of an acidic buffer.", "units": "—" },
+    { "id": "ksp", "name": "Solubility product", "expression": "Ksp = [A⁺]^x[B⁻]^y", "meaning": "Product of ion concentrations in a saturated solution of a sparingly soluble salt.", "units": "depends on salt" }
+  ],
+  "flashcards": [
+    { "id": "ieq-fc-1", "front": "What is the pH of a neutral solution at 25 degrees Celsius?", "back": "pH 7, because [H⁺] equals [OH⁻] equals 1.0 × 10⁻⁷ mol L⁻¹." },
+    { "id": "ieq-fc-2", "front": "What is a buffer solution?", "back": "A solution that resists change in pH on adding a small amount of acid or base, usually a weak acid with its salt." },
+    { "id": "ieq-fc-3", "front": "What is the common ion effect?", "back": "The suppression of ionisation or solubility of a weak electrolyte or salt by adding an ion common to it." },
+    { "id": "ieq-fc-4", "front": "When does precipitation occur using Ksp?", "back": "When the ionic product of the ions exceeds the solubility product Ksp." }
+  ],
+  "questions": [
+    { "id": "ieq-q1", "type": "mcq", "question": "The pH of a solution with [H⁺] = 1.0 × 10⁻³ mol L⁻¹ is:", "options": ["3", "7", "11", "1"], "answer": 0, "explanation": "pH = -log(10⁻³) = 3, so the solution is acidic." },
+    { "id": "ieq-q2", "type": "mcq", "question": "A salt of a strong base and a weak acid gives a solution that is:", "options": ["Acidic", "Basic", "Neutral", "Always pH 7"], "answer": 1, "explanation": "The anion of the weak acid undergoes hydrolysis, making the solution basic." },
+    { "id": "ieq-q3", "type": "mcq", "question": "Adding a common ion to a weak acid will:", "options": ["Increase its ionisation", "Decrease its ionisation", "Not affect it", "Make it a strong acid"], "answer": 1, "explanation": "The common ion effect suppresses ionisation of the weak acid, shifting equilibrium backward." },
+    { "id": "ieq-q4", "type": "subjective", "question": "Explain how a buffer solution resists a change in pH.", "modelAnswer": "A buffer contains a weak acid and its salt, so it has a reservoir of both the acid and its conjugate base. When a small amount of acid is added, the conjugate base neutralises it. When a small amount of base is added, the weak acid neutralises it. Because both components are present in large amounts compared to the added acid or base, the hydrogen ion concentration and therefore the pH change only slightly.", "checklist": ["Mentioned buffer has weak acid and its salt", "Explained conjugate base neutralises added acid", "Explained weak acid neutralises added base", "Concluded pH changes only slightly"] }
+  ]
+}
