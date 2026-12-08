@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "physics-12-ray-optics",
+  "subject": "physics",
+  "class": "12",
+  "chapter": "Ray Optics and Optical Instruments",
+  "exams": ["neet", "jee", "boards"],
+  "summary": {
+    "short": "Ray optics studies light using straight-line rays. Reflection, refraction, lenses, prisms and optical instruments are explained using geometry. The chapter is formula-heavy and depends strongly on sign convention and correct ray diagrams.",
+    "points": [
+      {
+        "title": "Reflection",
+        "text": "Reflection from spherical mirrors follows the mirror formula. Concave mirrors can form real or virtual images depending on object position."
+      },
+      {
+        "title": "Refraction",
+        "text": "Refraction occurs because light changes speed in different media. Snell's law connects angles and refractive indices."
+      },
+      {
+        "title": "Total internal reflection",
+        "text": "TIR occurs when light travels from denser to rarer medium and angle of incidence exceeds the critical angle."
+      },
+      {
+        "title": "Optical instruments",
+        "text": "Microscopes and telescopes use combinations of lenses to magnify objects by forming intermediate and final images."
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "reflection-mirrors",
+      "title": "Reflection by spherical mirrors",
+      "body": "A spherical mirror is a part of a sphere. Concave mirrors converge paraxial rays and convex mirrors diverge them. The mirror formula relates object distance, image distance and focal length."
+    },
+    {
+      "id": "refraction",
+      "title": "Refraction and Snell's law",
+      "body": "When light passes from one medium to another, its speed changes and the ray bends unless it enters normally. Snell's law is n1 sin i = n2 sin r."
+    },
+    {
+      "id": "tir",
+      "title": "Total internal reflection",
+      "body": "Total internal reflection is possible only when light goes from optically denser to rarer medium. If incidence angle is greater than critical angle, the ray reflects back completely."
+    },
+    {
+      "id": "thin-lens",
+      "title": "Thin lenses",
+      "body": "A convex lens converges paraxial rays and a concave lens diverges them. Lens formula and magnification formula are used to locate and describe images."
+    },
+    {
+      "id": "power-lens",
+      "title": "Power of a lens",
+      "body": "Power measures the ability of a lens to converge or diverge light. It is reciprocal of focal length in metres. Convex lenses have positive power and concave lenses have negative power."
+    },
+    {
+      "id": "prism",
+      "title": "Prism and dispersion",
+      "body": "A prism deviates light because refraction occurs at two surfaces. Different wavelengths bend by different amounts, causing dispersion."
+    },
+    {
+      "id": "instruments",
+      "title": "Microscope and telescope",
+      "body": "A microscope magnifies nearby tiny objects using objective and eyepiece lenses. A telescope helps view distant objects by forming an image with the objective and magnifying it with the eyepiece."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "mirror-formula",
+      "name": "Mirror formula",
+      "expression": "1/f = 1/v + 1/u",
+      "meaning": "Relates focal length, image distance and object distance for a spherical mirror.",
+      "units": "f, v, u: m or cm with same sign convention"
+    },
+    {
+      "id": "mirror-magnification",
+      "name": "Mirror magnification",
+      "expression": "m = h'/h = -v/u",
+      "meaning": "Ratio of image height to object height for a mirror.",
+      "units": "m: unitless"
+    },
+    {
+      "id": "snell-law",
+      "name": "Snell's law",
+      "expression": "n1 sin i = n2 sin r",
+      "meaning": "Connects angle of incidence and refraction.",
+      "units": "n: unitless, angles in degrees or radians"
+    },
+    {
+      "id": "critical-angle",
+      "name": "Critical angle",
+      "expression": "sin C = n2/n1",
+      "meaning": "For light going from denser medium n1 to rarer medium n2.",
+      "units": "C: angle, n: unitless"
+    },
+    {
+      "id": "lens-formula",
+      "name": "Lens formula",
+      "expression": "1/f = 1/v - 1/u",
+      "meaning": "Relates focal length, image distance and object distance for a thin lens using Cartesian sign convention.",
+      "units": "f, v, u: m or cm with same sign convention"
+    },
+    {
+      "id": "lens-power",
+      "name": "Power of lens",
+      "expression": "P = 1/f",
+      "meaning": "Power is reciprocal of focal length in metres.",
+      "units": "P: dioptre, f: m"
+    },
+    {
+      "id": "lens-maker",
+      "name": "Lens maker formula",
+      "expression": "1/f = (n - 1)(1/R1 - 1/R2)",
+      "meaning": "Focal length of a thin lens in air depends on refractive index and radii of curvature.",
+      "units": "f, R1, R2: m; n: unitless"
+    },
+    {
+      "id": "prism-min-dev",
+      "name": "Prism at minimum deviation",
+      "expression": "n = sin[(A + Dm)/2] / sin(A/2)",
+      "meaning": "Refractive index of prism material at minimum deviation.",
+      "units": "A, Dm: angles"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "ray-fc-1",
+      "front": "What is Snell's law?",
+      "back": "n1 sin i = n2 sin r."
+    },
+    {
+      "id": "ray-fc-2",
+      "front": "What are the conditions for total internal reflection?",
+      "back": "Light must travel from denser to rarer medium and angle of incidence must be greater than critical angle."
+    },
+    {
+      "id": "ray-fc-3",
+      "front": "What is the SI unit of power of a lens?",
+      "back": "Dioptre."
+    },
+    {
+      "id": "ray-fc-4",
+      "front": "Which lens has positive power?",
+      "back": "A convex lens has positive power."
+    },
+    {
+      "id": "ray-fc-5",
+      "front": "Why does a prism disperse white light?",
+      "back": "Different wavelengths have different refractive indices in the prism and deviate by different amounts."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ray-q1",
+      "type": "mcq",
+      "question": "Total internal reflection can occur when light travels:",
+      "options": ["From rarer to denser medium only", "From denser to rarer medium", "In vacuum only", "Normally through a surface only"],
+      "answer": 1,
+      "explanation": "TIR requires light to go from denser to rarer medium and the incidence angle to exceed the critical angle."
+    },
+    {
+      "id": "ray-q2",
+      "type": "mcq",
+      "question": "Power of a lens is measured in:",
+      "options": ["Tesla", "Dioptre", "Candela", "Joule"],
+      "answer": 1,
+      "explanation": "Power of a lens is P = 1/f where f is in metres. Its unit is dioptre."
+    },
+    {
+      "id": "ray-q3",
+      "type": "mcq",
+      "question": "A convex lens generally:",
+      "options": ["Diverges paraxial rays", "Converges paraxial rays", "Always forms virtual image only", "Has zero focal length"],
+      "answer": 1,
+      "explanation": "A convex lens is a converging lens for paraxial rays in ordinary conditions."
+    },
+    {
+      "id": "ray-q4",
+      "type": "mcq",
+      "question": "At minimum deviation in a prism, the path of light inside the prism is:",
+      "options": ["Asymmetric", "Symmetric", "Circular", "Impossible"],
+      "answer": 1,
+      "explanation": "At minimum deviation, angle of incidence equals angle of emergence, so the path is symmetric."
+    },
+    {
+      "id": "ray-q5",
+      "type": "subjective",
+      "question": "Explain total internal reflection with its conditions.",
+      "modelAnswer": "Total internal reflection is the complete reflection of light back into the denser medium when it tries to pass into a rarer medium. It occurs only when light travels from a denser to a rarer medium and the angle of incidence is greater than the critical angle. It is used in optical fibres and prisms.",
+      "checklist": [
+        "Defined total internal reflection",
+        "Mentioned denser to rarer medium condition",
+        "Mentioned incidence angle greater than critical angle",
+        "Gave at least one application"
+      ]
+    }
+  ]
+}
