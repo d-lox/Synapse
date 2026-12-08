@@ -31,8 +31,24 @@ jobs:
       - name: Install app tools
         run: npm install
 
+      - name: Prepare logo and icon files
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y imagemagick
+          IM="convert"; command -v magick >/dev/null && IM="magick"
+          mkdir -p www/img resources
+          cp wbg.png www/img/logo.png
+          $IM bg.png -background none -resize 1024x1024 -gravity center -extent 1024x1024 resources/icon.png
+          $IM wbg.png -background none -resize 1100x1100 -gravity center -extent 2732x2732 \
+             -background "#0B0D12" -flatten resources/splash.png
+          cp resources/splash.png resources/splash-dark.png
+          ls -l resources www/img
+
       - name: Create Android project
         run: npx cap add android
+
+      - name: Generate app icon and splash
+        run: npx capacitor-assets generate --android || npx @capacitor/assets generate --android
 
       - name: Copy app into Android project
         run: npx cap sync android
