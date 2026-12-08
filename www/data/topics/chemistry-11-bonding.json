@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "chemistry-11-bonding",
+  "subject": "chemistry",
+  "class": "11",
+  "chapter": "Chemical Bonding and Molecular Structure",
+  "exams": ["neet", "jee", "boards"],
+  "summary": {
+    "short": "Atoms combine to achieve lower energy and greater stability, usually by moving towards a noble gas configuration. The main bond types are ionic, covalent and coordinate. Shapes of molecules are predicted by VSEPR theory, and bonding is explained more deeply by valence bond theory, hybridisation and molecular orbital theory.",
+    "points": [
+      { "title": "Octet rule", "text": "Atoms tend to gain, lose or share electrons to attain eight electrons in the valence shell, though there are exceptions." },
+      { "title": "Ionic bond", "text": "Formed by transfer of electrons between a metal and a non-metal, giving oppositely charged ions held by electrostatic force." },
+      { "title": "Covalent bond", "text": "Formed by sharing of electron pairs between atoms of similar electronegativity." },
+      { "title": "VSEPR", "text": "Electron pairs around a central atom arrange to minimise repulsion, deciding molecular shape." }
+    ]
+  },
+  "topics": [
+    { "id": "ionic-bond", "title": "Ionic bonding", "body": "An ionic bond forms when one atom transfers electrons to another, producing cations and anions. Lattice energy, released when gaseous ions form a solid lattice, measures the strength of the ionic bond. Higher charge and smaller size give higher lattice energy." },
+    { "id": "covalent-bond", "title": "Covalent bonding and Lewis structures", "body": "In a covalent bond, atoms share electron pairs. Lewis structures show bonding and lone pairs using dots and lines. Formal charge helps choose the most reasonable structure among possibilities." },
+    { "id": "vsepr", "title": "VSEPR theory and shape", "body": "VSEPR theory predicts shape by minimising repulsion between electron pairs. Lone pair repulsion is stronger than bond pair repulsion, so lone pairs reduce bond angles, as seen in water and ammonia." },
+    { "id": "hybridisation", "title": "Hybridisation", "body": "Hybridisation mixes atomic orbitals to form equivalent hybrid orbitals. sp gives linear shape, sp² gives trigonal planar and sp³ gives tetrahedral. It explains geometry and equivalent bonds." },
+    { "id": "mot", "title": "Molecular orbital idea and bond order", "body": "Molecular orbital theory combines atomic orbitals into bonding and antibonding molecular orbitals. Bond order is half the difference between bonding and antibonding electrons, and it predicts stability and magnetic behaviour." }
+  ],
+  "formulas": [
+    { "id": "formal-charge", "name": "Formal charge", "expression": "FC = V - N - B/2", "meaning": "V is valence electrons, N is non-bonding electrons, B is bonding electrons. Helps pick the best Lewis structure.", "units": "unitless" },
+    { "id": "bond-order", "name": "Bond order", "expression": "BO = (Nb - Na)/2", "meaning": "Nb is bonding electrons, Na is antibonding electrons. Higher bond order means stronger, shorter bond.", "units": "unitless" },
+    { "id": "dipole", "name": "Dipole moment", "expression": "μ = q × d", "meaning": "Product of charge magnitude and separation. A measure of bond polarity.", "units": "μ: debye, q: C, d: m" },
+    { "id": "sp-shapes", "name": "Hybridisation and shape", "expression": "sp → linear, sp² → trigonal planar, sp³ → tetrahedral", "meaning": "Relates hybridisation to common molecular geometry.", "units": "—" }
+  ],
+  "flashcards": [
+    { "id": "bond-fc-1", "front": "What is lattice energy?", "back": "The energy released when gaseous ions combine to form one mole of a solid ionic lattice. Higher charge and smaller size increase it." },
+    { "id": "bond-fc-2", "front": "Why is the water molecule bent?", "back": "Oxygen has two lone pairs. Lone pair repulsion pushes the bonds closer, giving a bent shape with about 104.5 degrees." },
+    { "id": "bond-fc-3", "front": "What does bond order tell us?", "back": "Bond order indicates stability and bond strength. Zero bond order means the molecule does not exist." },
+    { "id": "bond-fc-4", "front": "What hybridisation gives a tetrahedral shape?", "back": "sp³ hybridisation gives a tetrahedral shape, as in methane." }
+  ],
+  "questions": [
+    { "id": "bond-q1", "type": "mcq", "question": "The shape of a water molecule is:", "options": ["Linear", "Bent", "Trigonal planar", "Tetrahedral"], "answer": 1, "explanation": "Oxygen has two lone pairs. Their repulsion makes the molecule bent, not linear." },
+    { "id": "bond-q2", "type": "mcq", "question": "Which hybridisation is present in methane (CH4)?", "options": ["sp", "sp²", "sp³", "sp³d"], "answer": 2, "explanation": "Carbon in methane uses sp³ hybridisation, giving a tetrahedral shape with 109.5 degree angles." },
+    { "id": "bond-q3", "type": "mcq", "question": "Bond order of a stable diatomic molecule cannot be:", "options": ["1", "2", "3", "0"], "answer": 3, "explanation": "A bond order of zero means equal bonding and antibonding electrons, so the molecule does not form." },
+    { "id": "bond-q4", "type": "subjective", "question": "Explain why lone pairs affect molecular shape using ammonia as an example.", "modelAnswer": "In ammonia, nitrogen has three bond pairs and one lone pair. The lone pair repels the bonding pairs more strongly than they repel each other. This pushes the three N-H bonds closer together, reducing the bond angle from the ideal tetrahedral 109.5 degrees to about 107 degrees and giving a pyramidal shape.", "checklist": ["Mentioned nitrogen has one lone pair", "Stated lone pair repulsion is stronger", "Mentioned reduced bond angle to about 107 degrees", "Stated the pyramidal shape"] }
+  ]
+}
