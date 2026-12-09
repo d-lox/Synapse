@@ -322,7 +322,16 @@ function renderTopics(t){
   $("modeBody").innerHTML=(t.topics||[]).map(function(x,i){return '<div class="card"><p class="eyebrow">Topic '+(i+1)+'</p><h2>'+esc(x.title)+'</h2><p>'+esc(x.body)+'</p></div>';}).join("");
 }
 function renderFormulas(t){
-  $("modeBody").innerHTML=(t.formulas||[]).map(function(f){return '<div class="card"><p class="eyebrow">'+esc(f.name)+'</p><div class="formula">'+esc(f.expression)+'</div><p>'+esc(f.meaning)+'</p>'<p class="muted small">Units: '+esc(f.units)+'</p></div>';}).join("");
+  $("modeBody").innerHTML = (t.formulas || []).map(function(f){
+    return (
+      '<div class="card">' +
+        '<p class="eyebrow">' + esc(f.name) + '</p>' +
+        '<div class="formula">' + esc(f.expression) + '</div>' +
+        '<p>' + esc(f.meaning) + '</p>' +
+        '<p class="muted small">Units: ' + esc(f.units) + '</p>' +
+      '</div>'
+    );
+  }).join("");
 }
 function renderFlashcards(t){cardState={cards:t.flashcards||[],i:0,show:false};drawFlashcard();}
 function drawFlashcard(){
