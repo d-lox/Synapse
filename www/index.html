@@ -1,79 +1,70 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="liquid" data-bright="dark" data-motion="on" data-perf="off">
+<html lang="en" data-bright="dark" data-accent="teal" data-glass="on" data-motion="on">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-  <title>Synapse</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0E1116">
+<title>Synapse</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <div id="splash" class="splash">
   <img id="splashLogo" src="img/logo.png" alt="Synapse">
-  <p>Learn it. Link it. Lock it in.</p>
 </div>
 
 <div id="shade" class="shade" onclick="closeMenu()"></div>
 
-<aside id="menu" class="drawer">
-  <div class="drawerTop">
+<aside id="menu" class="drawer" aria-hidden="true">
+  <button class="drawerClose iconBtn" onclick="closeMenu()" aria-label="Close"><span data-icon="close"></span></button>
+
+  <div class="drawerHero">
     <img src="img/logo.png" alt="" onerror="this.style.display='none'">
     <div>
-      <b id="menuName">Student</b>
-      <span id="menuGoal">Target not set</span>
+      <h2 id="menuName">Student</h2>
+      <p id="menuGoal">Target not set</p>
     </div>
   </div>
 
-  <div class="card">
-    <div class="label">Target</div>
-    <div class="targetRow">
-      <div>
-        <div class="bigNum" id="menuDays">0</div>
-        <p id="menuDaysText">days left</p>
-      </div>
-      <span class="chip" id="menuDate">-</span>
+  <div class="card countdown">
+    <p class="eyebrow">Days to target</p>
+    <div class="countRow">
+      <div class="bigNum" id="menuDays">0</div>
+      <span class="chip" id="menuDate">Not set</span>
     </div>
     <div class="bar"><i id="menuBar"></i></div>
   </div>
 
-  <div class="miniGrid">
-    <div class="card smallCard">
-      <div class="label">Streak</div>
+  <div class="stats2">
+    <div class="stat">
+      <p class="eyebrow">Streak</p>
       <b id="menuStreak">0</b>
       <span>days</span>
     </div>
-    <div class="card smallCard">
-      <div class="label">Opened</div>
+    <div class="stat">
+      <p class="eyebrow">Opened</p>
       <b id="menuOpened">0</b>
       <span>chapters</span>
     </div>
   </div>
 
-  <div class="card">
-    <div class="label">Daily goal</div>
+  <div class="card goal">
+    <p class="eyebrow">Daily goal</p>
     <div class="row" id="goalTypeRow"></div>
     <div class="stepper">
-      <button onclick="changeDailyGoal(-1)">−</button>
+      <button class="iconBtn" onclick="changeDailyGoal(-1)">−</button>
       <b id="dailyGoalNum">3</b>
-      <button onclick="changeDailyGoal(1)">+</button>
+      <button class="iconBtn" onclick="changeDailyGoal(1)">+</button>
     </div>
     <div class="bar"><i id="dailyGoalBar"></i></div>
     <p class="muted" id="dailyGoalText">0 / 3 today</p>
   </div>
 
-  <div class="card">
-    <div class="label">Planner</div>
-    <div id="plannerList"></div>
-    <input id="planTitle" placeholder="Next test or plan">
-    <input id="planDate" type="date">
-    <button class="primary small" onclick="addPlan()">Add plan</button>
-  </div>
-
-  <div class="quick">
-    <button onclick="go('settings');closeMenu()">Settings</button>
-    <button onclick="openRevisit();closeMenu()">Revisit</button>
-    <button onclick="openFormulaVault();closeMenu()">Formula vault</button>
-    <button onclick="startPracticeMix();closeMenu()">Practice mix</button>
+  <div class="drawerLinks">
+    <button onclick="go('settings');closeMenu()"><span data-icon="sliders"></span><b>Settings</b></button>
+    <button onclick="openRevisit();closeMenu()"><span data-icon="refresh"></span><b>Revisit</b></button>
+    <button onclick="openFormulaVault();closeMenu()"><span data-icon="formula"></span><b>Formula vault</b></button>
+    <button onclick="openAbout();closeMenu()"><span data-icon="info"></span><b>About</b></button>
   </div>
 </aside>
 
@@ -82,208 +73,209 @@
 
   <div id="ob1" class="obStep">
     <h1>What are you preparing for?</h1>
-    <p class="sub">Synapse will show subjects and depth according to your goal.</p>
-
-    <div class="card tap" onclick="pickGoal('neet')">
-      <h2>NEET</h2>
-      <p>Physics, Chemistry and Biology. Fast recall, MCQs and weak-topic repair.</p>
-    </div>
-
-    <div class="card tap" onclick="pickGoal('jee')">
-      <h2>JEE</h2>
-      <p>Physics and Chemistry for now. Deeper concepts, formulas and numericals.</p>
-    </div>
-
-    <div class="card tap" onclick="pickGoal('boards')">
-      <h2>Boards</h2>
-      <p>Class 11 or 12. NCERT-aligned understanding, written answers and revision.</p>
-    </div>
+    <p class="sub">Synapse will show the right subjects and depth for your goal.</p>
+    <button class="card tap bigChoice" onclick="pickGoal('neet')"><h2>NEET</h2><p>Physics, Chemistry and Biology</p></button>
+    <button class="card tap bigChoice" onclick="pickGoal('jee')"><h2>JEE</h2><p>Physics and Chemistry</p></button>
+    <button class="card tap bigChoice" onclick="pickGoal('boards')"><h2>Boards</h2><p>Class 11 or 12 NCERT</p></button>
   </div>
 
   <div id="ob2" class="obStep hidden">
-    <h1>Your class and stream</h1>
-    <p class="sub">Boards students only see the subjects they actually study.</p>
-
-    <div class="card">
-      <div class="label">Class</div>
-      <div class="row" id="classPick"></div>
-    </div>
-
-    <div class="card">
-      <div class="label">Stream</div>
-      <div class="row" id="streamPick"></div>
-    </div>
-
+    <h1>Class and stream</h1>
+    <p class="sub">Only for Boards students.</p>
+    <div class="card"><p class="eyebrow">Class</p><div class="row" id="classPick"></div></div>
+    <div class="card"><p class="eyebrow">Stream</p><div class="row" id="streamPick"></div></div>
     <button class="primary" onclick="step(3)">Continue</button>
     <button class="ghost" onclick="step(1)">Back</button>
   </div>
 
   <div id="ob3" class="obStep hidden">
     <h1>What should we call you?</h1>
-    <p class="sub">This stays offline on your phone.</p>
-
-    <div class="card">
-      <input id="nameInput" maxlength="20" placeholder="Your name">
-    </div>
-
+    <p class="sub">Stays offline on this phone.</p>
+    <div class="card"><input id="nameInput" maxlength="20" placeholder="Your name"></div>
     <button class="primary" onclick="saveName()">Continue</button>
     <button class="ghost" onclick="step(backFromName())">Back</button>
   </div>
 
   <div id="ob4" class="obStep hidden">
-    <h1>Choose your target date</h1>
-    <p class="sub">Synapse will show days left inside the main menu.</p>
-
+    <h1>Pick your target date</h1>
+    <p class="sub">Synapse will count down inside the menu.</p>
+    <div class="card"><p class="eyebrow">Quick pick</p><div class="row" id="presetDates"></div></div>
     <div class="card">
-      <div class="label">Quick pick</div>
-      <div class="row" id="presetDates"></div>
-    </div>
-
-    <div class="card">
-      <div class="label">Calendar</div>
-      <input id="examDateInput" type="date">
+      <p class="eyebrow">Calendar</p>
+      <button class="dateField" id="examDateField" onclick="openCalendar('examDateField','exam')">Choose date</button>
       <p class="muted" id="datePreview">No date chosen yet.</p>
     </div>
-
     <button class="primary" onclick="finishOnboarding()">Start Synapse</button>
     <button class="ghost" onclick="step(3)">Back</button>
   </div>
 </section>
 
 <section id="home" class="page">
-  <header class="homeTop">
-    <button class="logoBtn" onclick="openMenu()">
-      <img src="img/logo.png" alt="Menu" onerror="this.style.display='none'">
+  <header class="topBar">
+    <button class="iconBtn logoBtn" onclick="openMenu()" aria-label="Menu">
+      <img src="img/logo.png" alt="" onerror="this.style.display='none'">
     </button>
-
     <div class="greet">
       <p id="greeting">Good morning</p>
       <h1 id="homeName">Student</h1>
     </div>
-
-    <button class="roundBtn" onclick="go('settings')">⚙</button>
+    <button class="iconBtn" onclick="pushNav('settings')" aria-label="Settings"><span data-icon="sliders"></span></button>
   </header>
 
-  <div class="sectionTitle">Subjects</div>
+  <button class="card mentor tap" onclick="openMentor()">
+    <div class="orb"><span class="orbGlow"></span><span data-icon="sparkle"></span></div>
+    <div class="mentorText">
+      <p class="eyebrow">Offline AI</p>
+      <h2>Synapse Mentor</h2>
+      <p>Ask doubts, generate quizzes, check answers.</p>
+    </div>
+    <span class="chev" data-icon="arrowRight"></span>
+  </button>
+
+  <p class="eyebrow pad">Subjects</p>
   <div id="subjectList"></div>
 
-  <div class="sectionTitle">Practice Mix</div>
+  <p class="eyebrow pad">Practice mix</p>
   <div class="card practice">
     <div>
       <h2>Mixed revision</h2>
-      <p id="practiceText">Open a chapter first to unlock mixed practice.</p>
+      <p id="practiceText" class="muted">Open a chapter first.</p>
     </div>
     <button class="primary small" onclick="startPracticeMix()">Start</button>
   </div>
 
-  <p class="footer">Build <span id="buildNum">-</span> · Synapse schema v3</p>
+  <p class="footer">Build <span id="buildNum">-</span></p>
 </section>
 
 <section id="chapters" class="page">
-  <header class="top">
-    <button class="roundBtn" onclick="go('home')">←</button>
-    <div>
-      <h1 id="subjectTitle">Subject</h1>
-      <p id="subjectMeta">Chapters</p>
-    </div>
-    <button class="roundBtn" onclick="go('settings')">⚙</button>
+  <header class="topBar">
+    <button class="iconBtn" onclick="back()" aria-label="Back"><span data-icon="back"></span></button>
+    <div class="headTitle"><h1 id="subjectTitle">Subject</h1><p id="subjectMeta">Chapters</p></div>
+    <button class="iconBtn" onclick="pushNav('settings')" aria-label="Settings"><span data-icon="sliders"></span></button>
   </header>
-
-  <div class="card" id="classTabsCard">
-    <div class="label">Class</div>
-    <div class="row" id="classTabs"></div>
-  </div>
-
+  <div class="card" id="classTabsCard"><p class="eyebrow">Class</p><div class="row" id="classTabs"></div></div>
   <div id="chapterList"></div>
 </section>
 
 <section id="hub" class="page">
-  <header class="top">
-    <button class="roundBtn" onclick="go('chapters')">←</button>
-    <div>
-      <h1 id="chapterTitle">Chapter</h1>
-      <p id="chapterMeta">Choose a mode</p>
-    </div>
-    <button class="roundBtn" onclick="toggleBookmark()">☆</button>
+  <header class="topBar">
+    <button class="iconBtn" onclick="back()" aria-label="Back"><span data-icon="back"></span></button>
+    <div class="headTitle"><h1 id="chapterTitle">Chapter</h1><p id="chapterMeta">Choose a mode</p></div>
+    <button class="iconBtn" onclick="toggleBookmark()" aria-label="Bookmark"><span data-icon="star" id="bmIcon"></span></button>
   </header>
-
   <div class="grid2" id="modeList"></div>
 </section>
 
 <section id="mode" class="page">
-  <header class="top">
-    <button class="roundBtn" onclick="go('hub')">←</button>
-    <div>
-      <h1 id="modeTitle">Mode</h1>
-      <p id="modeMeta">Chapter</p>
-    </div>
-    <button class="roundBtn" onclick="go('settings')">⚙</button>
+  <header class="topBar">
+    <button class="iconBtn" onclick="back()" aria-label="Back"><span data-icon="back"></span></button>
+    <div class="headTitle"><h1 id="modeTitle">Mode</h1><p id="modeMeta">Chapter</p></div>
+    <button class="iconBtn" onclick="pushNav('settings')" aria-label="Settings"><span data-icon="sliders"></span></button>
   </header>
-
   <div id="modeBody"></div>
 </section>
 
 <section id="settings" class="page">
-  <header class="top">
-    <button class="roundBtn" onclick="go(lastPage || 'home')">←</button>
-    <div>
-      <h1>Settings</h1>
-      <p>Personalise Synapse</p>
-    </div>
+  <header class="topBar">
+    <button class="iconBtn" onclick="back()" aria-label="Back"><span data-icon="back"></span></button>
+    <div class="headTitle"><h1>Settings</h1><p>Make Synapse yours</p></div>
+    <span class="iconBtn hidden"></span>
   </header>
 
-  <div class="card">
-    <div class="label">Theme</div>
-    <div class="row" id="themeRow"></div>
-  </div>
-
-  <div class="card">
-    <div class="label">Brightness</div>
-    <div class="row" id="brightRow"></div>
-  </div>
-
-  <div class="card">
-    <div class="label">Font size</div>
-    <div class="row" id="fontRow"></div>
-  </div>
-
-  <div class="card">
-    <div class="label">Motion and performance</div>
-    <div class="row" id="motionRow"></div>
-    <div class="row gapTop" id="perfRow"></div>
-    <div class="row gapTop" id="hapticRow"></div>
-  </div>
-
-  <div class="card">
-    <div class="label">Profile</div>
-    <input id="setName" placeholder="Your name">
-    <div class="row" id="setGoal"></div>
-    <div id="boardSettings" class="gapTop hidden">
-      <div class="row" id="setClass"></div>
-      <div class="row gapTop" id="setStream"></div>
-    </div>
-    <input id="setExam" type="date">
-    <button class="primary small" onclick="saveProfile()">Save profile</button>
-  </div>
-
-  <div class="card">
-    <div class="label">Backup</div>
-    <p class="muted">Copy this text before risky updates. Paste it back to restore.</p>
-    <textarea id="backupText" readonly></textarea>
-    <button class="primary small" onclick="copyBackup()">Copy backup</button>
-    <button class="ghost" onclick="toggleRestore()">Restore from backup</button>
-    <div id="restoreBox" class="hidden">
-      <textarea id="restoreText" placeholder="Paste backup here"></textarea>
-      <button class="primary small" onclick="restoreBackup()">Restore now</button>
+  <div class="accordion" data-key="profile">
+    <button class="accHead" onclick="toggleAcc('profile')"><b>Profile</b><span class="chev" data-icon="chevron"></span></button>
+    <div class="accBody">
+      <input id="setName" placeholder="Your name">
+      <p class="eyebrow">Goal</p><div class="row" id="setGoal"></div>
+      <div id="boardSettings" class="hidden">
+        <p class="eyebrow pad">Class</p><div class="row" id="setClass"></div>
+        <p class="eyebrow pad">Stream</p><div class="row" id="setStream"></div>
+      </div>
+      <p class="eyebrow pad">Target date</p>
+      <button class="dateField" id="setExamField" onclick="openCalendar('setExamField','exam2')">Choose date</button>
+      <button class="primary small" onclick="saveProfile()">Save profile</button>
     </div>
   </div>
 
-  <div class="card danger">
-    <div class="label">Danger zone</div>
-    <p class="muted">Only use this if you copied a backup first.</p>
-    <button class="ghost" onclick="resetApp()">Reset everything</button>
+  <div class="accordion" data-key="appearance">
+    <button class="accHead" onclick="toggleAcc('appearance')"><b>Appearance</b><span class="chev" data-icon="chevron"></span></button>
+    <div class="accBody">
+      <p class="eyebrow">Mode</p><div class="row" id="brightRow"></div>
+      <p class="eyebrow pad">Accent colour</p><div class="swatches" id="accentRow"></div>
+      <p class="eyebrow pad">Glass effect</p><div class="row" id="glassRow"></div>
+      <div id="glassBox">
+        <p class="eyebrow pad">Transparency</p>
+        <input type="range" min="3" max="18" id="glassOp">
+        <p class="muted small" id="glassOpText">—</p>
+      </div>
+      <p class="eyebrow pad">Font size</p>
+      <input type="range" min="13" max="22" id="fontSlider">
+      <p class="muted small" id="fontText">—</p>
+    </div>
+  </div>
+
+  <div class="accordion" data-key="motion">
+    <button class="accHead" onclick="toggleAcc('motion')"><b>Motion and feedback</b><span class="chev" data-icon="chevron"></span></button>
+    <div class="accBody">
+      <p class="eyebrow">Animations</p><div class="row" id="motionRow"></div>
+      <p class="eyebrow pad">Haptics</p><div class="row" id="hapticRow"></div>
+    </div>
+  </div>
+
+  <div class="accordion" data-key="backup">
+    <button class="accHead" onclick="toggleAcc('backup')"><b>Backup</b><span class="chev" data-icon="chevron"></span></button>
+    <div class="accBody">
+      <p class="muted small">Copy this text before updates. Paste it back to restore.</p>
+      <textarea id="backupText" readonly></textarea>
+      <button class="primary small" onclick="copyBackup()">Copy backup</button>
+      <button class="ghost" onclick="toggleRestore()">Restore from backup</button>
+      <div id="restoreBox" class="hidden">
+        <textarea id="restoreText" placeholder="Paste backup here"></textarea>
+        <button class="primary small" onclick="askRestore()">Restore now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" data-key="about">
+    <button class="accHead" onclick="toggleAcc('about')"><b>About</b><span class="chev" data-icon="chevron"></span></button>
+    <div class="accBody">
+      <p>Synapse is a private, offline revision app for NEET, JEE and Class 11–12 Boards.</p>
+      <p class="muted small">No ads, no accounts, no analytics. Your data stays on this phone.</p>
+      <p class="muted small">Build <span id="aboutBuild">-</span></p>
+    </div>
+  </div>
+
+  <div class="accordion danger" data-key="danger">
+    <button class="accHead" onclick="toggleAcc('danger')"><b>Danger zone</b><span class="chev" data-icon="chevron"></span></button>
+    <div class="accBody">
+      <p class="muted small">Copy a backup first.</p>
+      <button class="ghost" onclick="askReset()">Reset everything</button>
+    </div>
   </div>
 </section>
+
+<div id="confirmSheet" class="sheet"><div class="sheetInner">
+  <h2 id="confirmTitle">Are you sure?</h2>
+  <p id="confirmBody" class="muted"></p>
+  <div class="grid2">
+    <button onclick="closeConfirm()">Cancel</button>
+    <button class="primary small" id="confirmOk">Confirm</button>
+  </div>
+</div></div>
+
+<div id="calSheet" class="sheet"><div class="sheetInner">
+  <div class="calHead">
+    <button class="iconBtn" onclick="calMove(-1)"><span data-icon="back"></span></button>
+    <h2 id="calTitle">Month</h2>
+    <button class="iconBtn" onclick="calMove(1)"><span data-icon="arrowRight"></span></button>
+  </div>
+  <div class="calWeek"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+  <div id="calGrid" class="calGrid"></div>
+  <div class="grid2">
+    <button onclick="closeCal()">Cancel</button>
+    <button class="primary small" onclick="calToday()">Today</button>
+  </div>
+</div></div>
 
 <div id="toast" class="toast"></div>
 
