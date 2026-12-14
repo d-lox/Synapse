@@ -1,0 +1,2135 @@
+{
+  "schemaVersion": 1,
+  "id": "physics-12-wave-optics",
+  "subject": "physics",
+  "class": "12",
+  "chapter": "Wave Optics",
+  "exams": ["neet", "jee", "boards"],
+  "summary": {
+    "short": "Wave optics treats light as a wave. Wavefronts and Huygens' principle explain reflection and refraction; superposition of coherent waves gives interference (Young's double slit, fringe width β = λD/d); bending around slits and edges gives diffraction (single slit: a sin θ = nλ); and the transverse nature of light shows up in polarisation (Brewster's law tan θp = μ, Malus's law I = I0 cos²θ). The chapter is formula-driven, with many ratio and shift problems that NEET repeats in different forms.",
+    "points": [
+      {
+        "title": "Wavefronts and Huygens' principle",
+        "text": "Every point on a wavefront is a source of secondary wavelets. The idea gives the laws of reflection and refraction, and shows that light is slower in a denser medium with unchanged frequency."
+      },
+      {
+        "title": "Interference",
+        "text": "Coherent waves give I = I1 + I2 + 2√(I1I2) cos φ. Bright points need path difference nλ, dark points (2n − 1)λ/2. Imax/Imin = ((a1 + a2)/(a1 − a2))²."
+      },
+      {
+        "title": "Young's double slit experiment",
+        "text": "Fringe width β = λD/d, angular width λ/d. Immersing in a liquid divides β by μ. A slab of thickness t shifts the pattern by (μ − 1)tD/d toward its slit without changing β."
+      },
+      {
+        "title": "Diffraction",
+        "text": "Noticeable when slit size is comparable to λ. Single-slit minima: a sin θ = nλ, central width 2λD/a. Ray optics holds only up to the Fresnel distance a²/λ."
+      },
+      {
+        "title": "Polarisation",
+        "text": "Proves light is transverse. Brewster's law tan θp = μ, with reflected and refracted rays at 90°. Malus's law I = I0 cos²θ; unpolarised light halves through a polaroid."
+      },
+      {
+        "title": "Exam focus",
+        "text": "Practise ratio problems (width, intensity, amplitude), fringe shift with slabs, wavelength change in media, single-slit widths and polaroid chains. Questions repeat across NEET years with changed numbers."
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "nature-of-light",
+      "title": "Nature of light: corpuscular vs wave theory",
+      "body": "Two old pictures of light compete here. Newton's corpuscular theory treats light as a stream of tiny, massless particles moving in straight lines at about 3 × 10^8 m/s in vacuum, with colour linked to particle size. It handles reflection, refraction, straight-line travel and the fact that light carries energy. It fails on interference, diffraction, polarisation and double refraction, and it wrongly predicts that light moves faster in a denser medium. Huygens' wave theory pictures light as a disturbance spreading through a hypothetical medium called ether (the ether idea was later dropped). It explains reflection, refraction, interference, diffraction and the correct result that light is slower in a denser medium. Its one big failure is the photoelectric effect, which needs the photon (particle) picture. The modern view keeps both: light shows wave behaviour in propagation and particle behaviour in emission and absorption."
+    },
+    {
+      "id": "huygens-principle",
+      "title": "Wavefront and Huygens' principle",
+      "body": "A wavefront is the locus of all points vibrating in the same phase. Huygens' principle says every point on a wavefront acts as a fresh source of secondary wavelets that spread in all directions with the speed of the wave. After a time t, the common forward tangent (envelope) of these wavelets is the new wavefront. Key properties: every point on a wavefront has zero phase difference with the others; the normal to a wavefront is a ray of light; wavefronts move forward only; in an isotropic medium the speed is the same in all directions, while in an anisotropic medium it depends on direction. The principle holds for all kinds of waves, not just light. It is the tool for constructing wavefronts geometrically and for deriving the laws of reflection and refraction."
+    },
+    {
+      "id": "huygens-refraction",
+      "title": "Reflection and refraction by Huygens' construction",
+      "body": "Applying Huygens' construction at a plane boundary gives both laws. For reflection, the angle of incidence equals the angle of reflection. For refraction, in the time the wavefront moves v1 t in medium 1 it moves v2 t in medium 2, which gives sin i / sin r = v1/v2 = λ1/λ2 = μ2/μ1 (Snell's law). The frequency is fixed by the source and never changes at a boundary, so speed and wavelength change by the same factor: v = c/μ and λ' = λ/μ. In a denser medium (μ > 1) light is slower, its wavelength is shorter and the ray bends towards the normal. This is the result that settled the old debate in favour of the wave theory: light is slower in water than in air. (This topic goes slightly beyond the coaching notes but is part of the NCERT syllabus.)"
+    },
+    {
+      "id": "wavefronts",
+      "title": "Types of wavefront",
+      "body": "The shape of the wavefront depends on the source. A point source gives a spherical wavefront: amplitude falls as 1/r and intensity as 1/r². A line source or a slit gives a cylindrical wavefront: amplitude falls as 1/√r and intensity as 1/r. A very distant source, or a large extended source, gives a plane wavefront: amplitude and intensity stay constant along the beam. A small patch of a spherical wavefront very far from its source is practically plane, which is why sunlight and parallel beams are drawn as plane waves. Quick use: for a point source, I1/I2 = (r2/r1)²."
+    },
+    {
+      "id": "superposition-interference",
+      "title": "Superposition and interference of light",
+      "body": "When two light waves of the same frequency and a steady phase difference overlap, the resultant intensity is not simply the sum of the two intensities. This redistribution of energy in the overlap region is called interference. If the resultant intensity exceeds I1 + I2 the interference is constructive; if it is less than I1 + I2 it is destructive. Energy is conserved: the energy missing at the dark fringes shows up at the bright fringes, and the average intensity over the whole pattern equals I1 + I2. Interference proves that light is a wave but does not tell whether the wave is transverse or longitudinal; polarisation settles that. Interference is shown by all types of waves."
+    },
+    {
+      "id": "coherent-sources",
+      "title": "Coherent sources and conditions for sustained interference",
+      "body": "Two sources are coherent if they emit waves of the same frequency with a constant phase difference. Two independent bulbs are never coherent, because atoms emit light in short random bursts, so the phase relation keeps changing and no stable pattern forms. In practice coherent sources are made from a single source in two ways. Division of wavefront splits one wavefront into two parts using slits, mirrors, lenses or prisms (Young's double slit experiment). Division of amplitude splits one beam by partial reflection and refraction, as in thin films such as soap bubbles and oil slicks. A laser is highly coherent and monochromatic. For a clear, steady pattern you need: coherent sources, the same wavelength, a small slit separation d, a large screen distance D, nearly equal amplitudes for good contrast, and narrow slits with monochromatic light for many fringes."
+    },
+    {
+      "id": "interference-analysis",
+      "title": "Analysis of interference: amplitude and intensity",
+      "body": "Take two waves y1 = a1 sin ωt and y2 = a2 sin(ωt + φ). Their sum is a wave of the same frequency, y = A sin(ωt + θ), found by adding phasors. The resultant amplitude is A = √(a1² + a2² + 2a1a2 cos φ) and the phase angle satisfies tan θ = a2 sin φ / (a1 + a2 cos φ). Since intensity is proportional to amplitude squared (I = KA²), the resultant intensity is I = I1 + I2 + 2√(I1I2) cos φ. The last term is the interference term: positive when cos φ > 0, negative when cos φ < 0, and zero on average over all phases, which is why the average intensity is I1 + I2. For two equal waves of intensity I0 each, I = 2I0(1 + cos φ) = 4I0 cos²(φ/2)."
+    },
+    {
+      "id": "phase-path-time",
+      "title": "Phase difference, path difference and time difference",
+      "body": "Phase difference, path difference and time difference are linked by one proportion: φ/2π = δ/λ = Δt/T. So φ = (2π/λ)δ and φ = (2π/T)Δt. A path difference of one wavelength is a phase difference of 2π. Constructive interference needs φ = 2nπ, which means δ = nλ (n = 0, 1, 2, ...) or Δt = nT. Destructive interference needs φ = (2n − 1)π, which means δ = (2n − 1)λ/2 (n = 1, 2, 3, ...) or Δt = (2n − 1)T/2. Quick test: write the path difference as a multiple of λ/2. An even multiple means bright, an odd multiple means dark. If the sources have an initial phase difference, add it to the path-based phase difference before applying the rule."
+    },
+    {
+      "id": "max-min-intensity",
+      "title": "Maximum and minimum intensity",
+      "body": "At constructive points the amplitudes add: Amax = a1 + a2 and Imax = (√I1 + √I2)². At destructive points they subtract: Amin = |a1 − a2| and Imin = (√I1 − √I2)². The ratio is Imax/Imin = ((a1 + a2)/(a1 − a2))² = ((√I1 + √I2)/(√I1 − √I2))². The average intensity is (Imax + Imin)/2 = I1 + I2. Working backwards: take the square root of Imax/Imin to get (a1 + a2)/(a1 − a2), use componendo-dividendo to get a1/a2, then square to get I1/I2. Example: Imax/Imin = 9 gives an amplitude ratio of 2:1 and an intensity ratio of 4:1. For two equal sources Imin = 0 and Imax = 4I0."
+    },
+    {
+      "id": "slit-width-visibility",
+      "title": "Slit width, intensity and fringe visibility",
+      "body": "The light passing through a slit is proportional to its width, so the intensity of each beam is proportional to slit width and to amplitude squared: I1/I2 = w1/w2 = a1²/a2². Fringe visibility (contrast) is V = (Imax − Imin)/(Imax + Imin), often quoted as a percentage. It is 100% when Imin = 0, which needs the two beams to have equal amplitudes (equal slit widths). Unequal slits leave fringe positions and fringe width unchanged, but the dark fringes are no longer fully dark and the contrast falls. Blocking one slit removes interference completely; for two identical slits the intensity at the old central maximum drops to one quarter."
+    },
+    {
+      "id": "ydse-setup",
+      "title": "Young's double slit experiment: set-up and observations",
+      "body": "In Young's double slit experiment a narrow slit S, lit by a monochromatic source, illuminates two close slits S1 and S2. Because both slits are fed by the same wavefront, they act as coherent sources that are in phase. Their light overlaps on a distant screen and forms alternating bright and dark bands called fringes. The centre of the screen is equidistant from S1 and S2, so the path difference there is zero and the central fringe is bright (the central maximum). Closing one slit destroys the fringes, which shows that two coherent sources are needed. With white light the central fringe is white and the other fringes are coloured; after a few orders the colours overlap and the pattern fades. YDSE works by division of wavefront."
+    },
+    {
+      "id": "ydse-fringes",
+      "title": "Fringe positions, fringe width and angular width",
+      "body": "Let d be the slit separation, D the slit-to-screen distance and y the distance of a point P on the screen from the central maximum. The path difference at P is δ = d sin θ, and for small angles sin θ ≈ tan θ ≈ y/D, so δ ≈ yd/D. Bright fringes need δ = nλ, so y_n = nλD/d (n = 0, 1, 2, ...). Dark fringes need δ = (2m − 1)λ/2, so y_m = (2m − 1)λD/(2d) (m = 1, 2, 3, ...). The distance between neighbouring bright (or dark) fringes is the fringe width β = λD/d, and the angular fringe width is α = β/D = λ/d. Handy forms: y_n = nβ, y_m = (2m − 1)β/2, and the separation of two bright fringes on the same side = (n2 − n1)β. The first dark fringe lies β/2 from the centre. In the ideal pattern, all bright fringes are equally bright and equally wide."
+    },
+    {
+      "id": "ydse-changes",
+      "title": "What happens when YDSE conditions change",
+      "body": "Use β = λD/d to predict every change. Increasing λ or D, or decreasing d, spreads the fringes out. Immersing the whole set-up in a liquid of refractive index μ shrinks the wavelength to λ/μ, so β' = β/μ and α' = α/μ. Moving the screen away raises β in proportion to D, but the angular width λ/d stays the same and the fringes get dimmer. Using blue instead of red light narrows the fringes because λ is smaller. For two wavelengths, a bright fringe of order n1 at λ1 coincides with order n2 at λ2 when n1λ1 = n2λ2. For a fixed region of the screen the number of fringes is inversely proportional to β, so N1λ1 = N2λ2. An extra phase difference of π in one beam turns the central fringe dark. In space the fringes are hyperbolas with the slits as foci; on a distant screen they look straight."
+    },
+    {
+      "id": "optical-path",
+      "title": "Optical path length",
+      "body": "Optical path length (OPL) is the distance light would cover in vacuum in the same time it takes to cross a medium. For a geometric path x in a medium of refractive index μ, the time taken is μx/c, and the distance covered in vacuum in that time is c × (μx/c) = μx. So OPL = μx. Two paths give the same phase change when their optical path lengths are equal. Whenever different media are involved, path differences in interference problems must be measured as optical path differences. The extra optical path introduced by a slab of thickness t and index μ, compared with the same thickness of air, is μt − t = (μ − 1)t."
+    },
+    {
+      "id": "ydse-slab",
+      "title": "Thin sheet in front of a slit (fringe shift)",
+      "body": "Place a thin transparent sheet of thickness t and refractive index μ in front of one slit. Light through that slit now travels an extra optical path (μ − 1)t. The whole fringe pattern shifts towards the slit that carries the sheet, because the central maximum moves to where the two optical paths are equal. The shift is Δy = (μ − 1)tD/d = β(μ − 1)t/λ, and the number of fringes shifted is N = (μ − 1)t/λ. The fringe width is unchanged, since β = λD/d does not involve the sheet. With sheets in front of both slits, the net extra path is (μ1 − 1)t1 − (μ2 − 1)t2 (for equal thickness t it is (μ1 − μ2)t). The central fringe stays in place only if (μ1 − 1)t1 = (μ2 − 1)t2."
+    },
+    {
+      "id": "diffraction-basics",
+      "title": "Diffraction of light",
+      "body": "Diffraction is the bending of waves around the edges of an obstacle or through an aperture, so that they spread into the geometrical shadow. It was first observed by Grimaldi and explained by Fresnel. All waves diffract, mechanical or electromagnetic. It is noticeable only when the size a of the obstacle or slit is comparable to the wavelength; if a is more than about 50λ, light seems to travel in straight lines. Light has λ of the order of 10^-7 m, so everyday objects hardly diffract it. Sound (λ roughly 16 mm to 16 m) bends easily around doors and corners, and radio waves bend around buildings. X-rays are diffracted by crystals (Laue). There are two types: Fresnel diffraction (source or screen at finite distance) and Fraunhofer diffraction (both effectively at infinity, plane wavefronts, obtained using lenses)."
+    },
+    {
+      "id": "single-slit",
+      "title": "Fraunhofer diffraction at a single slit",
+      "body": "For a slit of width a lit by a plane wavefront, wavelets from all parts of the slit reach the central point in phase, giving a bright central maximum of the highest intensity. The nth minimum (n = 1, 2, 3, ...) satisfies a sin θn = nλ, and for small angles θn ≈ nλ/a, with position x_n = nλD/a (nλf/a if a lens of focal length f is used). Secondary maxima lie roughly midway between minima: a sin θ ≈ (2n + 1)λ/2, the first being at 3λ/2a. The central maximum has linear width 2λD/a (2λf/a with a lens) and angular width 2λ/a. Every other maximum has width λD/a, which is half the central width. Intensities fall quickly: the first secondary maximum is about I0/22 (4.5%) and the next about I0/61. A narrower slit, longer wavelength or larger D gives a broader pattern. At a = λ the central maximum spreads to ±90°. Red light spreads more than blue."
+    },
+    {
+      "id": "interference-vs-diffraction",
+      "title": "Interference versus diffraction",
+      "body": "Interference in a double slit comes from two separate coherent sources; single-slit diffraction comes from different parts of the same wavefront. In an ideal YDSE all bright fringes are equally bright and equally wide, the dark fringes are fully dark and there are many fringes. In single-slit diffraction the central maximum is the widest and brightest (twice the width of the others), the secondary maxima fade quickly and only a few bands are visible. Both prove the wave nature of light. In a real double-slit pattern both effects occur together: the interference fringes sit under the intensity envelope of the single-slit pattern."
+    },
+    {
+      "id": "fresnel-distance",
+      "title": "Fresnel distance and validity of ray optics",
+      "body": "Ray optics treats light as straight rays and ignores diffraction. That is valid only up to a distance Z beyond which diffraction spreading becomes as large as the beam itself. For a beam of width a, Z = a²/λ; this is the Fresnel distance. At distances much smaller than Z the beam stays almost the same width and ray optics works. At distances much greater than Z, diffraction dominates and ray optics fails. As λ tends to zero, Z tends to infinity, which is why light usually appears to travel in straight lines. Example: a = 1 mm and λ = 500 nm give Z = 2 m."
+    },
+    {
+      "id": "double-slit-diffraction",
+      "title": "Diffraction in a double slit set-up",
+      "body": "In a real double-slit set-up each slit is itself a diffracting aperture of width a, and the slits are separated by d. The screen pattern is the interference fringes (fringe width λD/d) under the single-slit diffraction envelope (central width 2λD/a). The ratio of the central diffraction width to the interference fringe width is 2d/a, independent of the screen distance and the wavelength, so about 2d/a interference fringes fit under the central maximum. (Strictly, the orders at the two edges of the central maximum are missing when d/a is a whole number, because an interference maximum then falls on a diffraction minimum. Use 2d/a as the ratio of widths.) If a becomes very small the envelope flattens, many fringes appear, and the pattern becomes pure interference."
+    },
+    {
+      "id": "polarisation-basics",
+      "title": "Polarisation of light: basics",
+      "body": "Interference and diffraction show that light is a wave; polarisation shows that it is transverse. In ordinary (unpolarised) light the electric vector vibrates in every direction in the plane perpendicular to the propagation direction. In plane polarised light it vibrates along one fixed direction only. The plane containing the vibration and the direction of travel is the plane of vibration; the plane perpendicular to it is the plane of polarisation. Devices: a tourmaline crystal cut parallel to its optic axis, a Nicol prism (calcite) and a Polaroid sheet (selective absorption). The first crystal (polariser) polarises the light and the second (analyser) tests it. With parallel axes light passes; with crossed axes (90°) none passes. Rotating the analyser through 360° gives two maxima and two zeros. Longitudinal waves such as sound cannot be polarised."
+    },
+    {
+      "id": "polarisation-methods",
+      "title": "Methods of producing plane polarised light",
+      "body": "There are five standard methods. (1) Reflection: reflected light is partially polarised, and completely polarised at the Brewster angle. (2) Refraction through a pile of 20 to 30 glass plates at the polarising angle (about 57° for glass): each surface reflects away part of one vibration component, so the transmitted light becomes nearly plane polarised. (3) Dichroism: tourmaline and Polaroid sheets strongly absorb vibrations perpendicular to the transmission axis and pass the parallel component. (4) Scattering: light scattered by tiny particles at 90° to the incident beam is plane polarised, which is why skylight is partly polarised. (5) Double refraction: in calcite or quartz an unpolarised beam splits into an ordinary (O) ray that obeys Snell's law and an extraordinary (E) ray that does not. Both are plane polarised with perpendicular vibrations and equal intensity. A Nicol prism removes the O-ray by total internal reflection at a Canada balsam layer and absorbs it on a blackened face, passing only the E-ray."
+    },
+    {
+      "id": "brewster-law",
+      "title": "Brewster's law and the polarising angle",
+      "body": "When unpolarised light strikes an interface at the polarising (Brewster) angle θp, the reflected light is completely plane polarised, with vibrations perpendicular to the plane of incidence, and the reflected and refracted rays are at right angles. Using Snell's law with r = 90° − θp gives μ1 sin θp = μ2 cos θp, so tan θp = μ2/μ1. From air into a medium of index μ this is tan θp = μ (Brewster's law), and θp lies between 45° and 90° (about 56° for glass and 53° for water). The refracted ray is only partially polarised. At other angles both reflected and refracted beams are partially polarised; at 0° and 90° incidence the reflected beam is unpolarised. For light going from a denser to a rarer medium θp is less than 45°. Link with the critical angle: if μ = tan θp then sin C = 1/μ = cot θp."
+    },
+    {
+      "id": "malus-law",
+      "title": "Malus's law and polaroid problems",
+      "body": "When plane polarised light of intensity I0 meets an analyser whose axis makes an angle θ with the polarisation direction, the transmitted amplitude is A cos θ, so I = I0 cos²θ (Malus's law). Parallel (θ = 0°) gives full intensity; crossed (θ = 90°) gives zero. Unpolarised light passing through one polaroid loses half its intensity: I0/2. Through two polaroids at angle θ, I = (I0/2)cos²θ. Insert a third polaroid at 45° between two crossed ones and light reappears: I = (I0/2)cos²45° cos²45° = I0/8. In general, for a middle polaroid at angle θ from the first and a crossed last one, I = (I0/2)cos²θ sin²θ = (I0/8)sin²2θ, with a maximum of I0/8 at 45°. Polarised sunglasses cut glare because light reflected from roads and water is mostly horizontally polarised."
+    },
+    {
+      "id": "exam-traps",
+      "title": "Common NEET traps in Wave Optics",
+      "body": "(1) Frequency never changes on entering a medium; speed and wavelength both divide by μ. (2) Fringe width depends on λ, D and d, not on the intensity or the slit width. (3) Angular fringe width λ/d does not depend on D. (4) A slab shifts the pattern towards the slit it covers by (μ − 1)tD/d and does not change β. (5) Use (μ − 1), not μ, for the extra path from a slab; use μ only for the total optical path. (6) For Imax/Imin go through the amplitude ratio, not the intensity ratio. (7) Slit width ratio equals intensity ratio, so the amplitude ratio is its square root. (8) Single-slit minima use a sin θ = nλ, and the central width is 2λD/a. (9) At Brewster's angle tan θp = μ and the reflected and refracted rays are perpendicular. (10) Unpolarised light loses half at the first polaroid; Malus's law applies only to light that is already polarised. (11) The first dark fringe is at β/2, not β. (12) In white-light YDSE the central fringe is white, coloured fringes follow, and the pattern washes out after a few orders."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f-wave-speed-in-medium",
+      "name": "Speed and wavelength in a medium",
+      "expression": "v = c/μ ; λ' = λ/μ ; f unchanged",
+      "meaning": "On entering a medium of index μ, speed and wavelength both fall by the factor μ while frequency stays the same.",
+      "units": "v: m/s, λ: m, f: Hz, μ: unitless"
+    },
+    {
+      "id": "f-snell-wavefront",
+      "name": "Snell's law from Huygens' construction",
+      "expression": "sin i / sin r = v1/v2 = λ1/λ2 = μ2/μ1",
+      "meaning": "The ratio of the sines equals the ratio of the speeds in the two media.",
+      "units": "angles in degrees or radians, ratios unitless"
+    },
+    {
+      "id": "f-spherical-wave",
+      "name": "Spherical wavefront (point source)",
+      "expression": "A ∝ 1/r ; I ∝ 1/r²",
+      "meaning": "Amplitude falls as 1/r and intensity as 1/r².",
+      "units": "A: amplitude unit, I: W/m², r: m"
+    },
+    {
+      "id": "f-cylindrical-wave",
+      "name": "Cylindrical wavefront (line source or slit)",
+      "expression": "A ∝ 1/√r ; I ∝ 1/r",
+      "meaning": "Amplitude falls as 1/√r and intensity as 1/r.",
+      "units": "A: amplitude unit, I: W/m², r: m"
+    },
+    {
+      "id": "f-plane-wave",
+      "name": "Plane wavefront",
+      "expression": "A = constant ; I = constant",
+      "meaning": "A plane wave does not weaken with distance.",
+      "units": "A: amplitude unit, I: W/m²"
+    },
+    {
+      "id": "f-resultant-amplitude",
+      "name": "Resultant amplitude",
+      "expression": "A = √(a1² + a2² + 2a1a2 cos φ)",
+      "meaning": "Amplitude of the sum of two waves with phase difference φ.",
+      "units": "a1, a2, A: same amplitude unit; φ: radian"
+    },
+    {
+      "id": "f-resultant-phase",
+      "name": "Phase angle of the resultant",
+      "expression": "tan θ = a2 sin φ / (a1 + a2 cos φ)",
+      "meaning": "Initial phase of the resultant wave measured from the first wave.",
+      "units": "θ, φ: radian or degree"
+    },
+    {
+      "id": "f-resultant-intensity",
+      "name": "Resultant intensity",
+      "expression": "I = I1 + I2 + 2√(I1I2) cos φ",
+      "meaning": "Intensity of the superposition of two coherent waves.",
+      "units": "I: W/m² or any consistent unit; φ: radian"
+    },
+    {
+      "id": "f-equal-intensity",
+      "name": "Two equal waves",
+      "expression": "I = 2I0(1 + cos φ) = 4I0 cos²(φ/2)",
+      "meaning": "Resultant intensity when both waves have intensity I0.",
+      "units": "I, I0: same unit; φ: radian"
+    },
+    {
+      "id": "f-phase-path",
+      "name": "Phase difference from path difference",
+      "expression": "φ = (2π/λ) δ",
+      "meaning": "A path difference of λ corresponds to a phase difference of 2π.",
+      "units": "φ: radian, δ and λ: m"
+    },
+    {
+      "id": "f-phase-time",
+      "name": "Phase difference from time difference",
+      "expression": "φ = (2π/T) Δt",
+      "meaning": "A time lag of T corresponds to a phase difference of 2π.",
+      "units": "φ: radian, Δt and T: s"
+    },
+    {
+      "id": "f-phase-path-time",
+      "name": "Link between phase, path and time",
+      "expression": "φ/2π = δ/λ = Δt/T",
+      "meaning": "One proportion connecting all three differences.",
+      "units": "unitless ratios"
+    },
+    {
+      "id": "f-constructive-condition",
+      "name": "Constructive interference",
+      "expression": "φ = 2nπ ; δ = nλ ; Δt = nT (n = 0, 1, 2, ...)",
+      "meaning": "Bright fringe conditions.",
+      "units": "φ: radian, δ: m, Δt: s"
+    },
+    {
+      "id": "f-destructive-condition",
+      "name": "Destructive interference",
+      "expression": "φ = (2n − 1)π ; δ = (2n − 1)λ/2 ; Δt = (2n − 1)T/2 (n = 1, 2, 3, ...)",
+      "meaning": "Dark fringe conditions.",
+      "units": "φ: radian, δ: m, Δt: s"
+    },
+    {
+      "id": "f-i-max",
+      "name": "Maximum amplitude and intensity",
+      "expression": "Amax = a1 + a2 ; Imax = (√I1 + √I2)²",
+      "meaning": "Values at constructive points.",
+      "units": "same unit as amplitude or intensity"
+    },
+    {
+      "id": "f-i-min",
+      "name": "Minimum amplitude and intensity",
+      "expression": "Amin = |a1 − a2| ; Imin = (√I1 − √I2)²",
+      "meaning": "Values at destructive points.",
+      "units": "same unit as amplitude or intensity"
+    },
+    {
+      "id": "f-i-ratio",
+      "name": "Ratio of maximum to minimum intensity",
+      "expression": "Imax/Imin = ((a1 + a2)/(a1 − a2))² = ((√I1 + √I2)/(√I1 − √I2))²",
+      "meaning": "Use it to move between intensity ratio, amplitude ratio and Imax/Imin.",
+      "units": "unitless"
+    },
+    {
+      "id": "f-i-average",
+      "name": "Average intensity",
+      "expression": "Iav = (Imax + Imin)/2 = I1 + I2",
+      "meaning": "Energy is conserved: the average equals the sum of the individual intensities.",
+      "units": "same unit as intensity"
+    },
+    {
+      "id": "f-slit-width-intensity",
+      "name": "Slit width, amplitude and intensity",
+      "expression": "I1/I2 = w1/w2 = a1²/a2²",
+      "meaning": "Intensity is proportional to slit width and to amplitude squared.",
+      "units": "unitless ratio"
+    },
+    {
+      "id": "f-visibility",
+      "name": "Fringe visibility",
+      "expression": "V = (Imax − Imin)/(Imax + Imin) (× 100 %)",
+      "meaning": "Contrast of the fringes; 100% when Imin = 0.",
+      "units": "unitless or %"
+    },
+    {
+      "id": "f-path-difference-ydse",
+      "name": "Path difference in YDSE",
+      "expression": "δ = d sin θ ≈ yd/D",
+      "meaning": "Path difference at a point y from the centre for small angles.",
+      "units": "δ, d, y, D: m"
+    },
+    {
+      "id": "f-bright-fringe",
+      "name": "Position of the nth bright fringe",
+      "expression": "y_n = nλD/d = nβ (n = 0, 1, 2, ...)",
+      "meaning": "Distance of the nth bright fringe from the central maximum.",
+      "units": "m"
+    },
+    {
+      "id": "f-dark-fringe",
+      "name": "Position of the mth dark fringe",
+      "expression": "y_m = (2m − 1)λD/(2d) = (2m − 1)β/2 (m = 1, 2, 3, ...)",
+      "meaning": "Distance of the mth dark fringe from the central maximum.",
+      "units": "m"
+    },
+    {
+      "id": "f-fringe-width",
+      "name": "Fringe width",
+      "expression": "β = λD/d",
+      "meaning": "Distance between two successive bright (or dark) fringes.",
+      "units": "β, λ, D, d: m"
+    },
+    {
+      "id": "f-angular-fringe-width",
+      "name": "Angular fringe width",
+      "expression": "α = β/D = λ/d",
+      "meaning": "Independent of the screen distance D.",
+      "units": "radian"
+    },
+    {
+      "id": "f-fringe-separation",
+      "name": "Separation of two fringes of the same kind",
+      "expression": "Δy = (n2 − n1)β",
+      "meaning": "Distance between the n1th and n2th bright (or dark) fringes on the same side.",
+      "units": "m"
+    },
+    {
+      "id": "f-bright-dark-separation",
+      "name": "Separation of the nth bright and mth dark fringe (same side)",
+      "expression": "|y_n − y_m| = |n − (2m − 1)/2| β",
+      "meaning": "Distance between a bright and a dark fringe on the same side of the centre.",
+      "units": "m"
+    },
+    {
+      "id": "f-immersed-ydse",
+      "name": "YDSE immersed in a liquid",
+      "expression": "λ' = λ/μ ; β' = β/μ ; α' = α/μ",
+      "meaning": "Fringes shrink by the factor μ.",
+      "units": "μ: unitless"
+    },
+    {
+      "id": "f-coincidence",
+      "name": "Coincidence of bright fringes of two wavelengths",
+      "expression": "n1λ1 = n2λ2",
+      "meaning": "Orders that overlap at the same point of the screen.",
+      "units": "unitless orders"
+    },
+    {
+      "id": "f-fringe-count",
+      "name": "Fringes in a fixed region of the screen",
+      "expression": "N1λ1 = N2λ2 (same d and D)",
+      "meaning": "Number of fringes in a given region is inversely proportional to λ.",
+      "units": "unitless"
+    },
+    {
+      "id": "f-optical-path",
+      "name": "Optical path length",
+      "expression": "OPL = μx",
+      "meaning": "Equivalent vacuum distance for a geometric path x in a medium of index μ.",
+      "units": "m"
+    },
+    {
+      "id": "f-slab-path-difference",
+      "name": "Extra path introduced by a slab",
+      "expression": "Δx = (μ − 1)t",
+      "meaning": "Extra optical path compared with the same thickness of air.",
+      "units": "m"
+    },
+    {
+      "id": "f-slab-two",
+      "name": "Two slabs, one in front of each slit",
+      "expression": "Δx = (μ1 − 1)t1 − (μ2 − 1)t2 ; equal thickness: (μ1 − μ2)t",
+      "meaning": "Net path difference caused by both slabs.",
+      "units": "m"
+    },
+    {
+      "id": "f-slab-shift",
+      "name": "Fringe shift due to a slab",
+      "expression": "Δy = (μ − 1)tD/d = β(μ − 1)t/λ",
+      "meaning": "Shift of the pattern towards the covered slit.",
+      "units": "m"
+    },
+    {
+      "id": "f-slab-fringes-shifted",
+      "name": "Number of fringes shifted",
+      "expression": "N = (μ − 1)t/λ",
+      "meaning": "Shift expressed in fringe widths.",
+      "units": "unitless"
+    },
+    {
+      "id": "f-single-slit-minima",
+      "name": "Single-slit minima",
+      "expression": "a sin θn = nλ (n = 1, 2, 3, ...)",
+      "meaning": "Direction of the nth dark band.",
+      "units": "a, λ: m"
+    },
+    {
+      "id": "f-single-slit-maxima",
+      "name": "Single-slit secondary maxima (approximate)",
+      "expression": "a sin θ ≈ (2n + 1)λ/2 (n = 1, 2, 3, ...)",
+      "meaning": "Directions of the secondary bright bands.",
+      "units": "a, λ: m"
+    },
+    {
+      "id": "f-single-slit-position",
+      "name": "Position of the nth minimum",
+      "expression": "x_n = nλD/a (with lens: nλf/a)",
+      "meaning": "Distance of the nth dark band from the centre.",
+      "units": "m"
+    },
+    {
+      "id": "f-central-max-width",
+      "name": "Central maximum width",
+      "expression": "w = 2λD/a (with lens: 2λf/a) ; angular width 2λ/a",
+      "meaning": "Width of the central bright band.",
+      "units": "m; angular width in radian"
+    },
+    {
+      "id": "f-secondary-width",
+      "name": "Width of a secondary maximum",
+      "expression": "β = λD/a",
+      "meaning": "Half of the central maximum width.",
+      "units": "m"
+    },
+    {
+      "id": "f-secondary-intensity",
+      "name": "Intensity of secondary maxima",
+      "expression": "first ≈ I0/22 (4.5%) ; second ≈ I0/61 (1.6%)",
+      "meaning": "Secondary maxima are very faint compared with the central one.",
+      "units": "fraction of I0"
+    },
+    {
+      "id": "f-fresnel-distance",
+      "name": "Fresnel distance",
+      "expression": "Z = a²/λ",
+      "meaning": "Distance up to which ray optics can be used for a beam of width a.",
+      "units": "Z, a, λ: m"
+    },
+    {
+      "id": "f-double-slit-envelope",
+      "name": "Fringes under the central diffraction maximum",
+      "expression": "N = (2λD/a)/(λD/d) = 2d/a",
+      "meaning": "Ratio of central diffraction width to interference fringe width.",
+      "units": "unitless"
+    },
+    {
+      "id": "f-brewster-law",
+      "name": "Brewster's law",
+      "expression": "tan θp = μ2/μ1 (from air: tan θp = μ)",
+      "meaning": "Polarising angle for an interface.",
+      "units": "θp: degree, μ: unitless"
+    },
+    {
+      "id": "f-brewster-angles",
+      "name": "Angles at the polarising angle",
+      "expression": "θp + r = 90° ; reflected ray ⟂ refracted ray",
+      "meaning": "Reflected and refracted rays are at 90° to each other.",
+      "units": "degree"
+    },
+    {
+      "id": "f-brewster-critical",
+      "name": "Link with the critical angle",
+      "expression": "sin C = 1/μ = cot θp",
+      "meaning": "Combines Brewster's law with total internal reflection.",
+      "units": "degree"
+    },
+    {
+      "id": "f-malus-law",
+      "name": "Malus's law",
+      "expression": "I = I0 cos²θ",
+      "meaning": "Transmission of plane polarised light through an analyser.",
+      "units": "I, I0: same unit; θ: degree"
+    },
+    {
+      "id": "f-polaroid-unpolarised",
+      "name": "Unpolarised light through a polaroid",
+      "expression": "I = I0/2",
+      "meaning": "Half the intensity passes, whatever the orientation.",
+      "units": "same unit as intensity"
+    },
+    {
+      "id": "f-two-polaroids",
+      "name": "Unpolarised light through two polaroids",
+      "expression": "I = (I0/2) cos²θ",
+      "meaning": "θ is the angle between the two transmission axes.",
+      "units": "same unit as intensity"
+    },
+    {
+      "id": "f-three-polaroids",
+      "name": "Three polaroids, middle one at θ from the first, last one crossed",
+      "expression": "I = (I0/2) cos²θ sin²θ = (I0/8) sin²2θ",
+      "meaning": "Maximum I0/8 at θ = 45°.",
+      "units": "same unit as intensity"
+    },
+    {
+      "id": "f-analyser-amplitude",
+      "name": "Amplitude through an analyser",
+      "expression": "A' = A cos θ",
+      "meaning": "Component of the vibration along the transmission axis.",
+      "units": "amplitude unit"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "wo-fc-1",
+      "front": "What does Newton's corpuscular theory fail to explain?",
+      "back": "Interference, diffraction, polarisation and double refraction. It also wrongly predicts a higher speed of light in a denser medium."
+    },
+    {
+      "id": "wo-fc-2",
+      "front": "What is the one major phenomenon Huygens' wave theory cannot explain?",
+      "back": "The photoelectric effect, which needs photons."
+    },
+    {
+      "id": "wo-fc-3",
+      "front": "Define a wavefront.",
+      "back": "The locus of all points vibrating in the same phase."
+    },
+    {
+      "id": "wo-fc-4",
+      "front": "State Huygens' principle.",
+      "back": "Every point on a wavefront is a source of secondary wavelets; their forward envelope is the new wavefront."
+    },
+    {
+      "id": "wo-fc-5",
+      "front": "What does the normal to a wavefront represent?",
+      "back": "A ray of light."
+    },
+    {
+      "id": "wo-fc-6",
+      "front": "Wavefront from a point source: shape and fall-off?",
+      "back": "Spherical; amplitude ∝ 1/r, intensity ∝ 1/r²."
+    },
+    {
+      "id": "wo-fc-7",
+      "front": "Wavefront from a line source or slit: shape and fall-off?",
+      "back": "Cylindrical; amplitude ∝ 1/√r, intensity ∝ 1/r."
+    },
+    {
+      "id": "wo-fc-8",
+      "front": "When is a wavefront plane?",
+      "back": "When the source is very far away or very large; amplitude and intensity stay constant."
+    },
+    {
+      "id": "wo-fc-9",
+      "front": "What stays the same when light enters a new medium?",
+      "back": "Frequency. Speed and wavelength both change by the factor μ."
+    },
+    {
+      "id": "wo-fc-10",
+      "front": "Write v and λ in a medium of index μ.",
+      "back": "v = c/μ and λ' = λ/μ."
+    },
+    {
+      "id": "wo-fc-11",
+      "front": "Snell's law in terms of wave speeds?",
+      "back": "sin i / sin r = v1/v2 = μ2/μ1."
+    },
+    {
+      "id": "wo-fc-12",
+      "front": "Define interference.",
+      "back": "Redistribution of intensity when two coherent waves superpose."
+    },
+    {
+      "id": "wo-fc-13",
+      "front": "Condition for constructive interference?",
+      "back": "φ = 2nπ, δ = nλ (n = 0, 1, 2, ...)."
+    },
+    {
+      "id": "wo-fc-14",
+      "front": "Condition for destructive interference?",
+      "back": "φ = (2n − 1)π, δ = (2n − 1)λ/2 (n = 1, 2, 3, ...)."
+    },
+    {
+      "id": "wo-fc-15",
+      "front": "Is energy conserved in interference?",
+      "back": "Yes. Energy is redistributed from dark to bright regions; average intensity = I1 + I2."
+    },
+    {
+      "id": "wo-fc-16",
+      "front": "What are coherent sources?",
+      "back": "Sources emitting waves of the same frequency with a constant phase difference."
+    },
+    {
+      "id": "wo-fc-17",
+      "front": "Why can two independent bulbs not interfere?",
+      "back": "Their phase relation changes randomly, so there is no constant phase difference."
+    },
+    {
+      "id": "wo-fc-18",
+      "front": "Two ways to obtain coherent sources?",
+      "back": "Division of wavefront (YDSE) and division of amplitude (thin films)."
+    },
+    {
+      "id": "wo-fc-19",
+      "front": "Conditions for sustained interference?",
+      "back": "Coherent, same wavelength, small d, large D, nearly equal amplitudes, narrow monochromatic slits."
+    },
+    {
+      "id": "wo-fc-20",
+      "front": "Resultant amplitude of two waves with phase difference φ?",
+      "back": "A = √(a1² + a2² + 2a1a2 cos φ)."
+    },
+    {
+      "id": "wo-fc-21",
+      "front": "Resultant intensity formula?",
+      "back": "I = I1 + I2 + 2√(I1I2) cos φ."
+    },
+    {
+      "id": "wo-fc-22",
+      "front": "Intensity of two equal waves (each I0)?",
+      "back": "I = 4I0 cos²(φ/2) = 2I0(1 + cos φ)."
+    },
+    {
+      "id": "wo-fc-23",
+      "front": "Relation between phase and path difference?",
+      "back": "φ = 2πδ/λ."
+    },
+    {
+      "id": "wo-fc-24",
+      "front": "Imax and Imin in terms of amplitudes?",
+      "back": "Imax ∝ (a1 + a2)², Imin ∝ (a1 − a2)²; Imax/Imin = ((a1 + a2)/(a1 − a2))²."
+    },
+    {
+      "id": "wo-fc-25",
+      "front": "Average intensity of an interference pattern?",
+      "back": "(Imax + Imin)/2 = I1 + I2."
+    },
+    {
+      "id": "wo-fc-26",
+      "front": "If Imax/Imin = 9, what are the amplitude and intensity ratios?",
+      "back": "Amplitude ratio 2:1, intensity ratio 4:1."
+    },
+    {
+      "id": "wo-fc-27",
+      "front": "How are intensity and slit width related?",
+      "back": "I1/I2 = w1/w2 = a1²/a2²."
+    },
+    {
+      "id": "wo-fc-28",
+      "front": "Write the fringe visibility formula.",
+      "back": "V = (Imax − Imin)/(Imax + Imin); 100% when the two waves have equal amplitude."
+    },
+    {
+      "id": "wo-fc-29",
+      "front": "Why is the central fringe in YDSE bright?",
+      "back": "Path difference is zero at the centre, so the waves arrive in phase."
+    },
+    {
+      "id": "wo-fc-30",
+      "front": "What happens if one slit of YDSE is closed?",
+      "back": "Interference fringes disappear; only a single-slit diffraction pattern remains."
+    },
+    {
+      "id": "wo-fc-31",
+      "front": "Which method gives coherent sources in YDSE?",
+      "back": "Division of wavefront."
+    },
+    {
+      "id": "wo-fc-32",
+      "front": "What is seen in YDSE with white light?",
+      "back": "White central fringe, coloured fringes after it, and no clear pattern after a few orders."
+    },
+    {
+      "id": "wo-fc-33",
+      "front": "Write the fringe width in YDSE.",
+      "back": "β = λD/d."
+    },
+    {
+      "id": "wo-fc-34",
+      "front": "Write the angular fringe width.",
+      "back": "α = λ/d (independent of D)."
+    },
+    {
+      "id": "wo-fc-35",
+      "front": "Position of the nth bright fringe?",
+      "back": "y_n = nλD/d = nβ."
+    },
+    {
+      "id": "wo-fc-36",
+      "front": "Position of the mth dark fringe?",
+      "back": "y_m = (2m − 1)λD/(2d) = (2m − 1)β/2."
+    },
+    {
+      "id": "wo-fc-37",
+      "front": "Where is the first dark fringe?",
+      "back": "At β/2 from the central maximum."
+    },
+    {
+      "id": "wo-fc-38",
+      "front": "YDSE is immersed in a liquid of index μ. What happens to β?",
+      "back": "β' = β/μ; angular width also divides by μ."
+    },
+    {
+      "id": "wo-fc-39",
+      "front": "Screen moved away in YDSE: what changes and what does not?",
+      "back": "Linear fringe width increases; angular width stays the same; fringes get dimmer."
+    },
+    {
+      "id": "wo-fc-40",
+      "front": "Which colour gives the narrowest fringes in YDSE?",
+      "back": "Violet (smallest wavelength)."
+    },
+    {
+      "id": "wo-fc-41",
+      "front": "Bright fringes of two wavelengths coincide when?",
+      "back": "n1λ1 = n2λ2."
+    },
+    {
+      "id": "wo-fc-42",
+      "front": "What does an extra π phase in one beam do to the YDSE pattern?",
+      "back": "The central fringe becomes dark."
+    },
+    {
+      "id": "wo-fc-43",
+      "front": "Shape of interference fringes in space?",
+      "back": "Hyperbolas with the two slits at the foci."
+    },
+    {
+      "id": "wo-fc-44",
+      "front": "Define optical path length.",
+      "back": "OPL = μx, the equivalent distance in vacuum."
+    },
+    {
+      "id": "wo-fc-45",
+      "front": "Extra path from a slab of thickness t and index μ?",
+      "back": "(μ − 1)t."
+    },
+    {
+      "id": "wo-fc-46",
+      "front": "Which way does a slab shift the YDSE pattern?",
+      "back": "Towards the slit covered by the slab."
+    },
+    {
+      "id": "wo-fc-47",
+      "front": "Formula for fringe shift caused by a slab?",
+      "back": "Δy = (μ − 1)tD/d = β(μ − 1)t/λ."
+    },
+    {
+      "id": "wo-fc-48",
+      "front": "Does a slab change the fringe width?",
+      "back": "No, only the position of the pattern changes."
+    },
+    {
+      "id": "wo-fc-49",
+      "front": "Number of fringes shifted by a slab?",
+      "back": "N = (μ − 1)t/λ."
+    },
+    {
+      "id": "wo-fc-50",
+      "front": "Define diffraction and name who found and explained it.",
+      "back": "Bending of waves around obstacles or apertures; discovered by Grimaldi, explained by Fresnel."
+    },
+    {
+      "id": "wo-fc-51",
+      "front": "Condition for noticeable diffraction?",
+      "back": "Size of obstacle or slit comparable to the wavelength."
+    },
+    {
+      "id": "wo-fc-52",
+      "front": "Why does sound diffract more than light in daily life?",
+      "back": "Its wavelength (mm to m) is far larger than that of light (about 10^-7 m)."
+    },
+    {
+      "id": "wo-fc-53",
+      "front": "Fresnel versus Fraunhofer diffraction?",
+      "back": "Fresnel: source or screen at finite distance. Fraunhofer: both effectively at infinity (plane wavefronts)."
+    },
+    {
+      "id": "wo-fc-54",
+      "front": "Single-slit minima condition?",
+      "back": "a sin θ = nλ (n = 1, 2, 3, ...)."
+    },
+    {
+      "id": "wo-fc-55",
+      "front": "Single-slit secondary maxima condition?",
+      "back": "a sin θ ≈ (2n + 1)λ/2."
+    },
+    {
+      "id": "wo-fc-56",
+      "front": "Width of the central maximum in a single slit?",
+      "back": "2λD/a (with a lens, 2λf/a); angular width 2λ/a."
+    },
+    {
+      "id": "wo-fc-57",
+      "front": "How wide are the other maxima compared with the central one?",
+      "back": "Half: λD/a."
+    },
+    {
+      "id": "wo-fc-58",
+      "front": "Intensity of the first two secondary maxima?",
+      "back": "About I0/22 and I0/61 of the central maximum."
+    },
+    {
+      "id": "wo-fc-59",
+      "front": "Effect of narrowing the slit?",
+      "back": "The central maximum widens and the pattern spreads out."
+    },
+    {
+      "id": "wo-fc-60",
+      "front": "Which spreads more in single-slit diffraction, red or blue?",
+      "back": "Red, since the width is proportional to λ."
+    },
+    {
+      "id": "wo-fc-61",
+      "front": "Fresnel distance formula?",
+      "back": "Z = a²/λ."
+    },
+    {
+      "id": "wo-fc-62",
+      "front": "Name two differences between interference and diffraction.",
+      "back": "Interference fringes are equally bright and equally wide with many bands; diffraction bands fade, differ in width and are few."
+    },
+    {
+      "id": "wo-fc-63",
+      "front": "Ratio of central diffraction width to interference fringe width in a double slit?",
+      "back": "2d/a."
+    },
+    {
+      "id": "wo-fc-64",
+      "front": "What does polarisation prove about light?",
+      "back": "That light waves are transverse."
+    },
+    {
+      "id": "wo-fc-65",
+      "front": "Unpolarised versus plane polarised light?",
+      "back": "Unpolarised vibrates in all directions; plane polarised vibrates in one direction only."
+    },
+    {
+      "id": "wo-fc-66",
+      "front": "Plane of vibration versus plane of polarisation?",
+      "back": "Plane of vibration holds the vibrations and the ray; the plane of polarisation is perpendicular to it."
+    },
+    {
+      "id": "wo-fc-67",
+      "front": "What are a polariser and an analyser?",
+      "back": "The first crystal or sheet that polarises the light, and the second that tests it."
+    },
+    {
+      "id": "wo-fc-68",
+      "front": "Name five ways to polarise light.",
+      "back": "Reflection, refraction through a pile of plates, dichroism, scattering and double refraction."
+    },
+    {
+      "id": "wo-fc-69",
+      "front": "State Brewster's law.",
+      "back": "tan θp = μ: at the polarising angle the reflected light is completely plane polarised."
+    },
+    {
+      "id": "wo-fc-70",
+      "front": "Angle between reflected and refracted rays at the Brewster angle?",
+      "back": "90°."
+    },
+    {
+      "id": "wo-fc-71",
+      "front": "Approximate Brewster angles for glass and water?",
+      "back": "Glass about 56° to 57°, water about 53°."
+    },
+    {
+      "id": "wo-fc-72",
+      "front": "State Malus's law.",
+      "back": "I = I0 cos²θ."
+    },
+    {
+      "id": "wo-fc-73",
+      "front": "What fraction of unpolarised light passes through one polaroid?",
+      "back": "One half."
+    },
+    {
+      "id": "wo-fc-74",
+      "front": "Intensity after crossed polaroids with a 45° polaroid between (unpolarised I0 in)?",
+      "back": "I0/8."
+    },
+    {
+      "id": "wo-fc-75",
+      "front": "Which waves cannot be polarised?",
+      "back": "Longitudinal waves, such as sound in air."
+    },
+    {
+      "id": "wo-fc-76",
+      "front": "What does a Nicol prism do?",
+      "back": "Gives plane polarised light by removing the O-ray with total internal reflection at the Canada balsam layer."
+    },
+    {
+      "id": "wo-fc-77",
+      "front": "How is light scattered at 90° polarised?",
+      "back": "Completely plane polarised."
+    },
+    {
+      "id": "wo-fc-78",
+      "front": "What is dichroism?",
+      "back": "Selective absorption of one vibration direction; Polaroid sheets work on this principle."
+    }
+  ],
+  "questions": [
+    {
+      "id": "wo-q1",
+      "type": "mcq",
+      "question": "Which phenomenon cannot be explained by Huygens' wave theory?",
+      "options": ["Light being slower in a denser medium", "Interference", "Photoelectric effect", "Diffraction"],
+      "answer": 2,
+      "explanation": "The wave theory explains reflection, refraction, interference, diffraction and the lower speed of light in a denser medium. The photoelectric effect needs light to arrive as photons.",
+      "topic": "nature-of-light",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q2",
+      "type": "mcq",
+      "question": "According to Newton's corpuscular theory, the speed of light in water compared with air should be:",
+      "options": ["Equal", "Zero", "Smaller", "Greater"],
+      "answer": 3,
+      "explanation": "The corpuscular model predicts a higher speed in a denser medium. Measurements show light is slower in water, which supports the wave theory.",
+      "topic": "nature-of-light",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q3",
+      "type": "mcq",
+      "question": "According to Huygens' principle, every point on a wavefront acts as a source of:",
+      "options": ["Rays that never interfere", "Standing waves of double frequency", "New photons of larger energy", "Secondary wavelets spreading with the speed of the wave"],
+      "answer": 3,
+      "explanation": "Each point emits secondary wavelets; their forward envelope is the next wavefront.",
+      "topic": "huygens-principle",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q4",
+      "type": "mcq",
+      "question": "The normal drawn to a wavefront at any point represents:",
+      "options": ["A line of constant phase", "The direction of the magnetic field only", "The direction of a ray of light", "The amplitude of the wave"],
+      "answer": 2,
+      "explanation": "A ray is perpendicular to the wavefront in an isotropic medium.",
+      "topic": "huygens-principle",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q5",
+      "type": "mcq",
+      "question": "A long narrow slit acting as a light source produces a wavefront that is:",
+      "options": ["Cylindrical", "Spherical", "Elliptical", "Plane"],
+      "answer": 0,
+      "explanation": "A line source or slit gives a cylindrical wavefront, with intensity falling as 1/r.",
+      "topic": "wavefronts",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q6",
+      "type": "mcq",
+      "question": "The intensity of a point source at a distance of 2 m is 90 units. Its intensity at 6 m is:",
+      "options": ["30 units", "15 units", "45 units", "10 units"],
+      "answer": 3,
+      "explanation": "For a point source I ∝ 1/r². I = 90 × (2/6)² = 10 units.",
+      "topic": "wavefronts",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q7",
+      "type": "mcq",
+      "question": "Light of wavelength 600 nm in vacuum enters glass of refractive index 1.5. Its wavelength in glass is:",
+      "options": ["900 nm", "300 nm", "600 nm", "400 nm"],
+      "answer": 3,
+      "explanation": "λ' = λ/μ = 600/1.5 = 400 nm.",
+      "topic": "huygens-refraction",
+      "difficulty": "easy",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q8",
+      "type": "mcq",
+      "question": "When light passes from air into water, which quantity stays unchanged?",
+      "options": ["Wavelength", "Speed", "Frequency", "Both speed and wavelength"],
+      "answer": 2,
+      "explanation": "Frequency is set by the source. Speed and wavelength both decrease by the factor μ.",
+      "topic": "huygens-refraction",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q9",
+      "type": "mcq",
+      "question": "In Huygens' construction for refraction, sin i / sin r is equal to:",
+      "options": ["v2/v1", "1", "μ1/μ2", "v1/v2"],
+      "answer": 3,
+      "explanation": "sin i / sin r = v1/v2 = μ2/μ1. The ratio is not 1 because the speeds differ.",
+      "topic": "huygens-refraction",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q10",
+      "type": "mcq",
+      "question": "Light of frequency 5 × 10^14 Hz passes from air into a medium of refractive index 1.25. Its speed in the medium is:",
+      "options": ["3.0 × 10^8 m/s", "1.5 × 10^8 m/s", "3.75 × 10^8 m/s", "2.4 × 10^8 m/s"],
+      "answer": 3,
+      "explanation": "v = c/μ = 3 × 10^8 / 1.25 = 2.4 × 10^8 m/s. The frequency does not matter here.",
+      "topic": "huygens-refraction",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q11",
+      "type": "mcq",
+      "question": "In an interference pattern, the energy missing from the dark fringes:",
+      "options": ["Is destroyed", "Is redistributed to the bright fringes", "Is converted into heat", "Is created again at the slits"],
+      "answer": 1,
+      "explanation": "Interference redistributes energy and obeys conservation of energy.",
+      "topic": "superposition-interference",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q12",
+      "type": "mcq",
+      "question": "The average intensity of an interference pattern formed by waves of intensities I1 and I2 is:",
+      "options": ["(I1 + I2)/2", "I1 + I2", "(√I1 + √I2)²", "2√(I1I2)"],
+      "answer": 1,
+      "explanation": "Average = (Imax + Imin)/2 = I1 + I2, since the interference term averages to zero.",
+      "topic": "max-min-intensity",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q13",
+      "type": "mcq",
+      "question": "Which pair of sources would give a stable interference pattern?",
+      "options": ["Two sodium lamps of equal power", "Two identical torch bulbs", "Two LEDs of the same colour", "Two slits illuminated by the same narrow slit"],
+      "answer": 3,
+      "explanation": "Independent sources have random phase differences. Two slits fed by one wavefront keep a constant phase relation.",
+      "topic": "coherent-sources",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q14",
+      "type": "mcq",
+      "question": "The colours seen in a soap film are produced by coherent waves obtained through:",
+      "options": ["Diffraction at a slit", "Division of amplitude", "Division of wavefront", "Scattering by air molecules"],
+      "answer": 1,
+      "explanation": "Partial reflection and refraction at the film surfaces split the amplitude of one beam.",
+      "topic": "coherent-sources",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q15",
+      "type": "mcq",
+      "question": "For a sharp, stable fringe pattern in YDSE, the slit separation d and the screen distance D should be:",
+      "options": ["d small and D small", "d small and D large", "d large and D large", "d large and D small"],
+      "answer": 1,
+      "explanation": "Fringe width λD/d should be large enough to see, so d is small and D is large.",
+      "topic": "coherent-sources",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q16",
+      "type": "mcq",
+      "question": "Two waves of amplitudes 3 and 4 units meet with a phase difference of 90°. The resultant amplitude is:",
+      "options": ["3.5 units", "5 units", "1 unit", "7 units"],
+      "answer": 1,
+      "explanation": "A = √(9 + 16 + 0) = 5.",
+      "topic": "interference-analysis",
+      "difficulty": "easy",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q17",
+      "type": "mcq",
+      "question": "Two beams of intensities I and 9I meet with a phase difference of π. The resultant intensity is:",
+      "options": ["8I", "4I", "10I", "16I"],
+      "answer": 1,
+      "explanation": "I' = (√9I − √I)² = (3 − 1)²I = 4I.",
+      "topic": "interference-analysis",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q18",
+      "type": "mcq",
+      "question": "Two identical waves, each of intensity I, meet with a phase difference of 60°. The resultant intensity is:",
+      "options": ["3I", "4I", "2I", "I"],
+      "answer": 0,
+      "explanation": "I' = 4I cos²(30°) = 4I × 3/4 = 3I.",
+      "topic": "interference-analysis",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q19",
+      "type": "mcq",
+      "question": "Waves y1 = a sin ωt and y2 = a cos ωt superpose. The resultant amplitude is:",
+      "options": ["a", "2a", "Zero", "√2 a"],
+      "answer": 3,
+      "explanation": "cos ωt = sin(ωt + π/2), so φ = 90°. A = √(a² + a²) = √2 a.",
+      "topic": "interference-analysis",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q20",
+      "type": "mcq",
+      "question": "Waves y1 = a sin ωt and y2 = a sin(ωt + 2π/3) superpose. The resultant amplitude is:",
+      "options": ["2a", "a", "√3 a", "√2 a"],
+      "answer": 1,
+      "explanation": "A = 2a cos(φ/2) = 2a cos 60° = a.",
+      "topic": "interference-analysis",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q21",
+      "type": "mcq",
+      "question": "A path difference of 3λ/4 corresponds to a phase difference of:",
+      "options": ["3π/2", "3π/8", "3π/4", "3π"],
+      "answer": 0,
+      "explanation": "φ = 2π/λ × 3λ/4 = 3π/2.",
+      "topic": "phase-path-time",
+      "difficulty": "easy",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q22",
+      "type": "mcq",
+      "question": "Two waves arrive at a point with a time lag of T/6. The phase difference is:",
+      "options": ["2π/3", "π/2", "π/3", "π/6"],
+      "answer": 2,
+      "explanation": "φ = 2π × (1/6) = π/3.",
+      "topic": "phase-path-time",
+      "difficulty": "easy",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q23",
+      "type": "mcq",
+      "question": "At a point where the path difference is 7λ/2, the fringe is:",
+      "options": ["Dark", "Half as bright as the maximum", "Bright", "Coloured"],
+      "answer": 0,
+      "explanation": "7λ/2 is an odd multiple of λ/2, so the interference is destructive.",
+      "topic": "phase-path-time",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q24",
+      "type": "mcq",
+      "question": "Constructive interference occurs when the phase difference is:",
+      "options": ["2nπ", "(2n − 1)π", "nπ/2", "(2n + 1)π/2"],
+      "answer": 0,
+      "explanation": "Even multiples of π (path difference nλ) give maxima.",
+      "topic": "phase-path-time",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q25",
+      "type": "mcq",
+      "question": "Two coherent sources have an intensity ratio 16 : 1. The ratio Imax : Imin is:",
+      "options": ["25 : 9", "5 : 3", "17 : 15", "16 : 1"],
+      "answer": 0,
+      "explanation": "Amplitude ratio 4:1. Imax/Imin = ((4+1)/(4−1))² = 25/9.",
+      "topic": "max-min-intensity",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q26",
+      "type": "mcq",
+      "question": "In an interference pattern Imax : Imin = 49 : 9. The ratio of the source intensities is:",
+      "options": ["25 : 4", "5 : 2", "7 : 3", "49 : 9"],
+      "answer": 0,
+      "explanation": "(a1+a2)/(a1−a2) = 7/3, so a1/a2 = 10/4 = 5/2, and I1/I2 = 25/4.",
+      "topic": "max-min-intensity",
+      "difficulty": "hard",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q27",
+      "type": "mcq",
+      "question": "In an interference pattern Imax : Imin = 9 : 1. The ratio of the amplitudes of the two waves is:",
+      "options": ["3 : 1", "9 : 1", "4 : 1", "2 : 1"],
+      "answer": 3,
+      "explanation": "(a1+a2)/(a1−a2) = 3, so a1 = 2a2.",
+      "topic": "max-min-intensity",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q28",
+      "type": "mcq",
+      "question": "Sources of intensity 4 and 9 units interfere. The average intensity of the pattern is:",
+      "options": ["12 units", "25 units", "6.5 units", "13 units"],
+      "answer": 3,
+      "explanation": "Average = I1 + I2 = 13. (Imax = 25, Imin = 1, and (25 + 1)/2 = 13.)",
+      "topic": "max-min-intensity",
+      "difficulty": "easy",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q29",
+      "type": "mcq",
+      "question": "The slit widths in a double slit are in the ratio 9 : 25. The ratio Imax/Imin in the pattern is:",
+      "options": ["4 : 1", "5 : 3", "25 : 9", "16 : 1"],
+      "answer": 3,
+      "explanation": "Intensity ratio 9:25 gives amplitude ratio 3:5. Imax/Imin = (8/2)² = 16.",
+      "topic": "slit-width-visibility",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q30",
+      "type": "mcq",
+      "question": "Imax = 9 units and Imin = 1 unit. The fringe visibility is:",
+      "options": ["90%", "80%", "100%", "60%"],
+      "answer": 1,
+      "explanation": "V = (9 − 1)/(9 + 1) = 0.8.",
+      "topic": "slit-width-visibility",
+      "difficulty": "easy",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q31",
+      "type": "mcq",
+      "question": "Fringe visibility is 100% only when:",
+      "options": ["The two waves have equal amplitudes", "The waves have different wavelengths", "The slits are far apart", "The screen is very close"],
+      "answer": 0,
+      "explanation": "Equal amplitudes give Imin = 0, so V = 1.",
+      "topic": "slit-width-visibility",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q32",
+      "type": "mcq",
+      "question": "Two identical slits give intensity I0 at the central maximum. If one slit is closed, the intensity at that point becomes:",
+      "options": ["I0/√2", "I0/2", "I0", "I0/4"],
+      "answer": 3,
+      "explanation": "Amplitude halves, so intensity becomes one quarter.",
+      "topic": "slit-width-visibility",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q33",
+      "type": "mcq",
+      "question": "Two slits have widths in the ratio 1 : 9. The fringe visibility is:",
+      "options": ["40%", "80%", "60%", "90%"],
+      "answer": 2,
+      "explanation": "Amplitude ratio 1:3. Imax = 16, Imin = 4. V = 12/20 = 60%.",
+      "topic": "slit-width-visibility",
+      "difficulty": "hard",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q34",
+      "type": "mcq",
+      "question": "In a double slit experiment the intensity at a point with path difference λ is K. The intensity at a point with path difference λ/6 is:",
+      "options": ["K/2", "√3 K/2", "3K/4", "K/4"],
+      "answer": 2,
+      "explanation": "At path difference λ the intensity is the maximum K. At λ/6, φ = π/3, so I = K cos²(π/6) = 3K/4.",
+      "topic": "max-min-intensity",
+      "difficulty": "hard",
+      "tag": "pyq",
+      "pyqRef": "AIPMT 2014 pattern"
+    },
+    {
+      "id": "wo-q35",
+      "type": "mcq",
+      "question": "Two coherent sources have an intensity ratio n. The ratio (Imax − Imin)/(Imax + Imin) is:",
+      "options": ["2√n/(n + 1)", "√n/(n + 1)²", "√n/(n + 1)", "2√n/(n + 1)²"],
+      "answer": 0,
+      "explanation": "Imax − Imin = 4√(I1I2) and Imax + Imin = 2(I1 + I2). With I1/I2 = n the ratio is 2√n/(n + 1).",
+      "topic": "max-min-intensity",
+      "difficulty": "hard",
+      "tag": "pyq",
+      "pyqRef": "NEET-II 2016 pattern"
+    },
+    {
+      "id": "wo-q36",
+      "type": "mcq",
+      "question": "In YDSE, λ = 600 nm, d = 0.3 mm and D = 1.5 m. The fringe width is:",
+      "options": ["0.3 mm", "1.5 mm", "3 mm", "6 mm"],
+      "answer": 2,
+      "explanation": "β = λD/d = 600 × 10^-9 × 1.5 / 3 × 10^-4 = 3 × 10^-3 m.",
+      "topic": "ydse-fringes",
+      "difficulty": "easy",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q37",
+      "type": "mcq",
+      "question": "Fringes of width 2 mm are formed by light of 500 nm on a screen 2 m from the slits. The slit separation is:",
+      "options": ["1 mm", "0.5 mm", "2 mm", "0.25 mm"],
+      "answer": 1,
+      "explanation": "d = λD/β = 500 × 10^-9 × 2 / 2 × 10^-3 = 5 × 10^-4 m.",
+      "topic": "ydse-fringes",
+      "difficulty": "easy",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q38",
+      "type": "mcq",
+      "question": "In YDSE with d = 1 mm and D = 1 m, the fringe width is 0.5 mm. The wavelength of the light is:",
+      "options": ["500 nm", "400 nm", "1000 nm", "250 nm"],
+      "answer": 0,
+      "explanation": "λ = βd/D = 0.5 × 10^-3 × 10^-3 / 1 = 5 × 10^-7 m.",
+      "topic": "ydse-fringes",
+      "difficulty": "easy",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q39",
+      "type": "mcq",
+      "question": "In YDSE, λ = 500 nm, D = 1.2 m and d = 0.2 mm. The distance of the 4th bright fringe from the centre is:",
+      "options": ["12 mm", "9 mm", "10.5 mm", "6 mm"],
+      "answer": 0,
+      "explanation": "β = 500 × 10^-9 × 1.2 / 2 × 10^-4 = 3 mm. y4 = 4β = 12 mm.",
+      "topic": "ydse-fringes",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q40",
+      "type": "mcq",
+      "question": "In a YDSE the fringe width is 3 mm. The third dark fringe is at what distance from the centre?",
+      "options": ["4.5 mm", "7.5 mm", "9 mm", "10.5 mm"],
+      "answer": 1,
+      "explanation": "y = (2m − 1)β/2 = 5 × 3/2 = 7.5 mm.",
+      "topic": "ydse-fringes",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q41",
+      "type": "mcq",
+      "question": "In a YDSE with fringe width 2 mm, the distance between the 5th bright fringe and the 2nd dark fringe on the same side is:",
+      "options": ["7 mm", "8 mm", "13 mm", "6 mm"],
+      "answer": 0,
+      "explanation": "y(5 bright) = 10 mm. y(2nd dark) = 1.5β = 3 mm. Difference = 7 mm.",
+      "topic": "ydse-fringes",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q42",
+      "type": "mcq",
+      "question": "In YDSE the first dark fringe lies at what distance from the central maximum, in terms of the fringe width β?",
+      "options": ["2β", "β", "β/2", "β/4"],
+      "answer": 2,
+      "explanation": "First dark fringe: y = λD/2d = β/2.",
+      "topic": "ydse-fringes",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q43",
+      "type": "mcq",
+      "question": "In YDSE with λ = 600 nm, d = 0.6 mm and D = 1 m, about how many bright fringes lie in 1 cm of the screen?",
+      "options": ["6", "10", "5", "20"],
+      "answer": 1,
+      "explanation": "β = 600 × 10^-9 × 1 / 6 × 10^-4 = 1 mm, so 1 cm holds about 10 fringes.",
+      "topic": "ydse-fringes",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q44",
+      "type": "mcq",
+      "question": "The path difference for the third dark fringe is:",
+      "options": ["5λ/2", "3λ/2", "7λ/2", "3λ"],
+      "answer": 0,
+      "explanation": "Dark fringe m: (2m − 1)λ/2. For m = 3 this is 5λ/2.",
+      "topic": "ydse-fringes",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q45",
+      "type": "mcq",
+      "question": "A bright fringe of order 5 for 630 nm light coincides with a bright fringe of order 7 for another wavelength. The second wavelength is:",
+      "options": ["360 nm", "450 nm", "882 nm", "540 nm"],
+      "answer": 1,
+      "explanation": "n1λ1 = n2λ2, so λ2 = 5 × 630 / 7 = 450 nm.",
+      "topic": "ydse-changes",
+      "difficulty": "hard",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q46",
+      "type": "mcq",
+      "question": "If the screen in YDSE is moved away from the slits, which quantity stays the same?",
+      "options": ["The angular fringe width", "The brightness of the fringes", "The position of the first dark fringe", "The linear fringe width"],
+      "answer": 0,
+      "explanation": "α = λ/d does not depend on D. The linear width β = λD/d grows with D.",
+      "topic": "ydse-changes",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q47",
+      "type": "mcq",
+      "question": "In a YDSE the fringe width is 0.3 mm. The slit separation is reduced to one third and the screen distance is doubled. The new fringe width is:",
+      "options": ["0.9 mm", "0.2 mm", "0.6 mm", "1.8 mm"],
+      "answer": 3,
+      "explanation": "β ∝ D/d, so it changes by 2 × 3 = 6. New β = 1.8 mm.",
+      "topic": "ydse-changes",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q48",
+      "type": "mcq",
+      "question": "In YDSE the wavelength is increased by 20% and the slit separation is decreased by 20%. A fringe width of 0.4 mm becomes:",
+      "options": ["0.8 mm", "0.48 mm", "0.4 mm", "0.6 mm"],
+      "answer": 3,
+      "explanation": "β' = 0.4 × 1.2 / 0.8 = 0.6 mm.",
+      "topic": "ydse-changes",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q49",
+      "type": "mcq",
+      "question": "A YDSE set-up has a fringe width of 1.2 mm in air. Completely immersed in water (μ = 4/3), the fringe width becomes:",
+      "options": ["1.2 mm", "0.675 mm", "0.9 mm", "1.6 mm"],
+      "answer": 2,
+      "explanation": "β' = β/μ = 1.2 × 3/4 = 0.9 mm.",
+      "topic": "ydse-changes",
+      "difficulty": "easy",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q50",
+      "type": "mcq",
+      "question": "In a YDSE with 400 nm light the angular width of the fringes is 0.32°. The whole set-up is put in water (μ = 4/3). The angular width becomes:",
+      "options": ["0.18°", "0.32°", "0.24°", "0.43°"],
+      "answer": 2,
+      "explanation": "α' = α/μ = 0.32 × 3/4 = 0.24°.",
+      "topic": "ydse-changes",
+      "difficulty": "medium",
+      "tag": "pyq",
+      "pyqRef": "NEET 2019 pattern"
+    },
+    {
+      "id": "wo-q51",
+      "type": "mcq",
+      "question": "A student counts 6 fringes in a fixed region of the screen with 600 nm light. With 400 nm light the number of fringes in the same region is:",
+      "options": ["4", "12", "6", "9"],
+      "answer": 3,
+      "explanation": "N ∝ 1/λ, so N' = 6 × 600/400 = 9.",
+      "topic": "ydse-changes",
+      "difficulty": "medium",
+      "tag": "pyq",
+      "pyqRef": "NEET 2022 pattern"
+    },
+    {
+      "id": "wo-q52",
+      "type": "mcq",
+      "question": "The fringe width in Young's double slit experiment increases when:",
+      "options": ["The wavelength increases", "The slit separation increases", "The screen is brought closer", "The frequency of the light increases"],
+      "answer": 0,
+      "explanation": "β = λD/d increases with λ and D, and decreases with d. Higher frequency means smaller λ.",
+      "topic": "ydse-changes",
+      "difficulty": "easy",
+      "tag": "pyq",
+      "pyqRef": "NEET pattern"
+    },
+    {
+      "id": "wo-q53",
+      "type": "mcq",
+      "question": "In YDSE, for which colour is the fringe width the smallest?",
+      "options": ["Red", "Yellow", "Green", "Violet"],
+      "answer": 3,
+      "explanation": "β ∝ λ, and violet has the shortest wavelength of the visible colours.",
+      "topic": "ydse-changes",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q54",
+      "type": "mcq",
+      "question": "In YDSE an extra phase difference of π is introduced in the light from one slit. The central fringe:",
+      "options": ["Becomes dark", "Moves but stays bright", "Stays bright", "Disappears along with all other fringes"],
+      "answer": 0,
+      "explanation": "The path difference zero now corresponds to a phase difference of π, which is destructive.",
+      "topic": "ydse-changes",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q55",
+      "type": "mcq",
+      "question": "The fringe width of a YDSE does not depend on:",
+      "options": ["The slit separation", "The wavelength", "The screen distance", "The intensity of the source"],
+      "answer": 3,
+      "explanation": "β = λD/d has no intensity term.",
+      "topic": "ydse-changes",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q56",
+      "type": "mcq",
+      "question": "In YDSE with white light, the central fringe is:",
+      "options": ["Red", "Dark", "White", "Violet"],
+      "answer": 2,
+      "explanation": "At the centre the path difference is zero for every colour, so all colours are bright there.",
+      "topic": "ydse-changes",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q57",
+      "type": "mcq",
+      "question": "Interference fringes in the whole region beyond the slits are in the shape of:",
+      "options": ["Ellipses with a slit at one focus", "Hyperbolas with the slits at the foci", "Circles around the central point", "Parabolas"],
+      "answer": 1,
+      "explanation": "Points of constant path difference between two fixed points lie on hyperbolas.",
+      "topic": "ydse-changes",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q58",
+      "type": "mcq",
+      "question": "A mica sheet of thickness 4 μm and refractive index 1.5 is placed over one slit. With light of 500 nm the central fringe shifts by:",
+      "options": ["2 fringes", "8 fringes", "6 fringes", "4 fringes"],
+      "answer": 3,
+      "explanation": "N = (μ − 1)t/λ = 0.5 × 4 × 10^-6 / 5 × 10^-7 = 4.",
+      "topic": "ydse-slab",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q59",
+      "type": "mcq",
+      "question": "The central fringe shifts by 9 fringes when a glass sheet of refractive index 1.6 is placed over one slit. If λ = 500 nm, the sheet's thickness is:",
+      "options": ["2.8 μm", "7.5 μm", "15 μm", "4.5 μm"],
+      "answer": 1,
+      "explanation": "t = Nλ/(μ − 1) = 9 × 0.5 μm / 0.6 = 7.5 μm.",
+      "topic": "ydse-slab",
+      "difficulty": "hard",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q60",
+      "type": "mcq",
+      "question": "A glass slab (μ = 1.5, t = 20 μm) is placed over one slit of a YDSE with d = 1 mm and D = 1.5 m. The fringe pattern shifts by:",
+      "options": ["1.5 cm", "0.75 cm", "4.5 cm", "3 cm"],
+      "answer": 0,
+      "explanation": "Δy = (μ − 1)tD/d = 0.5 × 20 × 10^-6 × 1.5 / 10^-3 = 1.5 × 10^-2 m.",
+      "topic": "ydse-slab",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q61",
+      "type": "mcq",
+      "question": "A thin glass plate is placed in front of one slit in YDSE. The fringe pattern:",
+      "options": ["Shifts away from the covered slit, with unchanged fringe width", "Stays in place and the fringe width increases", "Shifts toward the covered slit, with unchanged fringe width", "Stays in place and the fringe width decreases"],
+      "answer": 2,
+      "explanation": "The central maximum moves to where the optical paths are equal. β = λD/d does not change.",
+      "topic": "ydse-slab",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q62",
+      "type": "mcq",
+      "question": "Sheet 1 (μ = 1.6, t = 3.0 μm) covers one slit and sheet 2 (μ = 1.9) covers the other. The central fringe stays in place. The thickness of sheet 2 is:",
+      "options": ["3.0 μm", "5.3 μm", "2.0 μm", "2.5 μm"],
+      "answer": 2,
+      "explanation": "(μ1 − 1)t1 = (μ2 − 1)t2, so 0.6 × 3.0 = 0.9 × t2, giving t2 = 2.0 μm.",
+      "topic": "ydse-slab",
+      "difficulty": "hard",
+      "tag": "pyq",
+      "pyqRef": "NEET pattern"
+    },
+    {
+      "id": "wo-q63",
+      "type": "mcq",
+      "question": "Light travels 3 cm in glass (μ = 1.5) and 6 cm in water (μ = 4/3). The total optical path length is:",
+      "options": ["12.5 cm", "9 cm", "10 cm", "14 cm"],
+      "answer": 0,
+      "explanation": "OPL = 1.5 × 3 + (4/3) × 6 = 4.5 + 8 = 12.5 cm.",
+      "topic": "optical-path",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q64",
+      "type": "mcq",
+      "question": "A slab of thickness 1.2 μm and μ = 1.5 sits in one path. For light of 600 nm the phase difference it introduces is:",
+      "options": ["π", "4π", "2π", "π/2"],
+      "answer": 2,
+      "explanation": "Extra path = 0.5 × 1.2 = 0.6 μm = λ, so φ = 2π.",
+      "topic": "optical-path",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q65",
+      "type": "mcq",
+      "question": "Diffraction of light by a slit is most noticeable when the slit width is:",
+      "options": ["Much larger than the wavelength", "Much larger than the screen distance", "More than 50 times the wavelength", "Comparable to the wavelength"],
+      "answer": 3,
+      "explanation": "Diffraction needs the aperture size to be of the order of λ.",
+      "topic": "diffraction-basics",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q66",
+      "type": "mcq",
+      "question": "Sound is diffracted at a doorway much more than light because:",
+      "options": ["It is a longitudinal wave", "It travels slower", "Its wavelength is much larger", "It has a higher frequency"],
+      "answer": 2,
+      "explanation": "Sound wavelengths (mm to m) are close to door sizes; light wavelengths are about 10^-7 m.",
+      "topic": "diffraction-basics",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q67",
+      "type": "mcq",
+      "question": "Which of these shows the strongest diffraction around a building?",
+      "options": ["X-rays", "Gamma rays", "Radio waves", "Visible light"],
+      "answer": 2,
+      "explanation": "Radio waves have wavelengths of metres, comparable to building size.",
+      "topic": "diffraction-basics",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q68",
+      "type": "mcq",
+      "question": "In single-slit diffraction the slit width is doubled and the wavelength is halved. The width of the central maximum becomes:",
+      "options": ["One-half", "Four times", "Unchanged", "One-fourth"],
+      "answer": 3,
+      "explanation": "Width ∝ λ/a, so it changes by (1/2)/2 = 1/4.",
+      "topic": "single-slit",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q69",
+      "type": "mcq",
+      "question": "Light of 500 nm falls on a slit 0.2 mm wide. The screen is 1.6 m away. The width of the central maximum is:",
+      "options": ["4 mm", "2 mm", "16 mm", "8 mm"],
+      "answer": 3,
+      "explanation": "w = 2λD/a = 2 × 500 × 10^-9 × 1.6 / 2 × 10^-4 = 8 × 10^-3 m.",
+      "topic": "single-slit",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q70",
+      "type": "mcq",
+      "question": "A beam of 500 nm light falls on a slit 0.5 mm wide and the pattern is seen on a screen 3 m away. The distance between the first dark fringes on either side of the centre is:",
+      "options": ["3 mm", "12 mm", "6 mm", "1.5 mm"],
+      "answer": 2,
+      "explanation": "Distance = 2λD/a = 2 × 500 × 10^-9 × 3 / 5 × 10^-4 = 6 × 10^-3 m.",
+      "topic": "single-slit",
+      "difficulty": "medium",
+      "tag": "pyq",
+      "pyqRef": "AIPMT 2014 pattern"
+    },
+    {
+      "id": "wo-q71",
+      "type": "mcq",
+      "question": "Light of 500 nm falls on a slit 2 μm wide. The angle of the second minimum is:",
+      "options": ["15°", "45°", "30°", "60°"],
+      "answer": 2,
+      "explanation": "sin θ = 2λ/a = 2 × 0.5/2 = 0.5, so θ = 30°.",
+      "topic": "single-slit",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q72",
+      "type": "mcq",
+      "question": "In single-slit diffraction the first minimum occurs where sin θ = 0.2. The first secondary maximum occurs approximately where sin θ is:",
+      "options": ["0.4", "0.1", "0.3", "0.6"],
+      "answer": 2,
+      "explanation": "First minimum: a sin θ = λ, so λ/a = 0.2. First secondary maximum: a sin θ = 3λ/2, so sin θ = 0.3.",
+      "topic": "single-slit",
+      "difficulty": "hard",
+      "tag": "pyq",
+      "pyqRef": "NEET 2016 pattern"
+    },
+    {
+      "id": "wo-q73",
+      "type": "mcq",
+      "question": "At the first minimum of a single slit, the phase difference between wavelets from the two edges of the slit is:",
+      "options": ["4π", "π", "π/2", "2π"],
+      "answer": 3,
+      "explanation": "The path difference between the edges is λ, which gives a phase difference of 2π.",
+      "topic": "single-slit",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q74",
+      "type": "mcq",
+      "question": "If the slit in a single-slit experiment is made narrower, the central maximum:",
+      "options": ["Becomes narrower", "Stays the same", "Disappears", "Becomes wider"],
+      "answer": 3,
+      "explanation": "Width ∝ λ/a, so a smaller a gives a larger width.",
+      "topic": "single-slit",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q75",
+      "type": "mcq",
+      "question": "In single-slit diffraction the central maximum is wider than each secondary maximum by a factor of:",
+      "options": ["3", "1.5", "4", "2"],
+      "answer": 3,
+      "explanation": "Central width 2λD/a; secondary width λD/a.",
+      "topic": "single-slit",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q76",
+      "type": "mcq",
+      "question": "The intensity of the first secondary maximum in single-slit diffraction, relative to the central maximum I0, is about:",
+      "options": ["I0/61", "I0/2", "I0/4", "I0/22"],
+      "answer": 3,
+      "explanation": "The first secondary maximum is about 4.5% of the central one. I0/61 is the second secondary maximum.",
+      "topic": "single-slit",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q77",
+      "type": "mcq",
+      "question": "A slit 0.12 mm wide sits just before a lens of focal length 0.6 m and is lit by 600 nm light. The central maximum width in the focal plane is:",
+      "options": ["3 mm", "6 mm", "12 mm", "1.2 mm"],
+      "answer": 1,
+      "explanation": "w = 2λf/a = 2 × 600 × 10^-9 × 0.6 / 1.2 × 10^-4 = 6 × 10^-3 m.",
+      "topic": "single-slit",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q78",
+      "type": "mcq",
+      "question": "For a beam of width 3 mm and wavelength 600 nm, the Fresnel distance is:",
+      "options": ["30 m", "15 m", "5 m", "7.5 m"],
+      "answer": 1,
+      "explanation": "Z = a²/λ = (3 × 10^-3)² / 6 × 10^-7 = 15 m.",
+      "topic": "fresnel-distance",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q79",
+      "type": "mcq",
+      "question": "At distances much larger than the Fresnel distance, ray optics:",
+      "options": ["Is no longer valid because diffraction spreading is large", "Always agrees with wave optics", "Is valid only for sound", "Is valid with greater accuracy"],
+      "answer": 0,
+      "explanation": "Beyond Z the beam spreads by diffraction and straight-ray treatment fails.",
+      "topic": "fresnel-distance",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q80",
+      "type": "mcq",
+      "question": "In a double slit experiment d = 0.6 mm and each slit is 0.05 mm wide. The central diffraction maximum is how many times as wide as the interference fringe?",
+      "options": ["24", "48", "6", "12"],
+      "answer": 0,
+      "explanation": "Ratio = 2d/a = 1.2/0.05 = 24.",
+      "topic": "double-slit-diffraction",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q81",
+      "type": "mcq",
+      "question": "In a double slit experiment the slit separation is 1.2 mm. What slit width fits eight interference maxima in the central diffraction maximum (count taken as 2d/a)?",
+      "options": ["0.3 mm", "0.15 mm", "0.2 mm", "0.6 mm"],
+      "answer": 0,
+      "explanation": "2d/a = 8, so a = 2 × 1.2 / 8 = 0.3 mm.",
+      "topic": "double-slit-diffraction",
+      "difficulty": "hard",
+      "tag": "pyq",
+      "pyqRef": "AIPMT 2015 pattern"
+    },
+    {
+      "id": "wo-q82",
+      "type": "mcq",
+      "question": "In a double slit experiment, if the slit width a is reduced and d is kept constant, the number of interference fringes in the central diffraction maximum:",
+      "options": ["Increases", "Becomes zero", "Stays the same", "Decreases"],
+      "answer": 0,
+      "explanation": "N ≈ 2d/a grows as a decreases.",
+      "topic": "double-slit-diffraction",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q83",
+      "type": "mcq",
+      "question": "Which pattern has all bright fringes of equal intensity and width (ideal case)?",
+      "options": ["Both of them", "Neither of them", "Double slit interference", "Single slit diffraction"],
+      "answer": 2,
+      "explanation": "Single-slit bands fade and differ in width; ideal YDSE fringes are equal.",
+      "topic": "interference-vs-diffraction",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q84",
+      "type": "mcq",
+      "question": "Which phenomenon establishes that light waves are transverse?",
+      "options": ["Polarisation", "Interference", "Diffraction", "Reflection"],
+      "answer": 0,
+      "explanation": "Only transverse waves can be polarised.",
+      "topic": "polarisation-basics",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q85",
+      "type": "mcq",
+      "question": "Which of these waves cannot be polarised?",
+      "options": ["Microwaves", "Sound waves in air", "Radio waves", "X-rays"],
+      "answer": 1,
+      "explanation": "Sound in air is longitudinal.",
+      "topic": "polarisation-basics",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q86",
+      "type": "mcq",
+      "question": "Unpolarised light of intensity I0 passes through an ideal polaroid. The transmitted intensity is:",
+      "options": ["I0/4", "I0", "Zero", "I0/2"],
+      "answer": 3,
+      "explanation": "A polaroid passes half of unpolarised light.",
+      "topic": "malus-law",
+      "difficulty": "easy",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q87",
+      "type": "mcq",
+      "question": "Plane polarised light of intensity I0 falls on an analyser at 60° to its polarisation direction. The transmitted intensity is:",
+      "options": ["I0/8", "I0/4", "3I0/4", "I0/2"],
+      "answer": 1,
+      "explanation": "I = I0 cos²60° = I0/4.",
+      "topic": "malus-law",
+      "difficulty": "easy",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q88",
+      "type": "mcq",
+      "question": "Unpolarised light of intensity I0 passes through a polariser and then an analyser at 30° to it. The final intensity is:",
+      "options": ["I0/4", "3I0/4", "I0/2", "3I0/8"],
+      "answer": 3,
+      "explanation": "I = (I0/2) cos²30° = (I0/2)(3/4) = 3I0/8.",
+      "topic": "malus-law",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q89",
+      "type": "mcq",
+      "question": "Two crossed polaroids block all light. A third polaroid is inserted between them at 30° to the first. Unpolarised light of intensity I0 enters. The final intensity is:",
+      "options": ["I0/16", "I0/8", "3I0/16", "3I0/32"],
+      "answer": 3,
+      "explanation": "I = (I0/2) cos²30° cos²60° = (I0/2)(3/4)(1/4) = 3I0/32.",
+      "topic": "malus-law",
+      "difficulty": "hard",
+      "tag": "pyq",
+      "pyqRef": "NEET 2017 pattern"
+    },
+    {
+      "id": "wo-q90",
+      "type": "mcq",
+      "question": "While an analyser is rotated through 360° in a beam of plane polarised light, the transmitted intensity falls to zero:",
+      "options": ["Four times", "Once", "Never", "Twice"],
+      "answer": 3,
+      "explanation": "Zero at 90° and 270° from the parallel position.",
+      "topic": "malus-law",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q91",
+      "type": "mcq",
+      "question": "Plane polarised light of 10 W/m² passes through an analyser and emerges with 7.5 W/m². The angle between the polarisation direction and the analyser axis is:",
+      "options": ["30°", "60°", "45°", "15°"],
+      "answer": 0,
+      "explanation": "cos²θ = 0.75, so cos θ = √3/2 and θ = 30°.",
+      "topic": "malus-law",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q92",
+      "type": "mcq",
+      "question": "The Brewster angle for light going from air into water (μ = 4/3) is:",
+      "options": ["About 53°", "About 49°", "60°", "About 37°"],
+      "answer": 0,
+      "explanation": "tan θp = 4/3, so θp ≈ 53°.",
+      "topic": "brewster-law",
+      "difficulty": "medium",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q93",
+      "type": "mcq",
+      "question": "At the Brewster angle, the angle between the reflected and refracted rays is:",
+      "options": ["45°", "90°", "0°", "180°"],
+      "answer": 1,
+      "explanation": "θp + r = 90° means the reflected and refracted rays are perpendicular.",
+      "topic": "brewster-law",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q94",
+      "type": "mcq",
+      "question": "Light is incident at the polarising angle of 60° on a glass surface. The angle of refraction is:",
+      "options": ["30°", "90°", "45°", "60°"],
+      "answer": 0,
+      "explanation": "r = 90° − θp = 30°.",
+      "topic": "brewster-law",
+      "difficulty": "easy",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q95",
+      "type": "mcq",
+      "question": "A ray inside glass (μ = √3) meets the glass-air surface at the polarising angle. This angle is:",
+      "options": ["45°", "60°", "30°", "35°"],
+      "answer": 2,
+      "explanation": "For light going from glass to air, tan θp = μ2/μ1 = 1/√3, so θp = 30°.",
+      "topic": "brewster-law",
+      "difficulty": "hard",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q96",
+      "type": "mcq",
+      "question": "For light going from air onto a transparent medium, the Brewster angle always lies between:",
+      "options": ["80° and 100°", "0° and 30°", "30° and 45°", "45° and 90°"],
+      "answer": 3,
+      "explanation": "tan θp = μ > 1, so θp > 45° and less than 90°.",
+      "topic": "brewster-law",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q97",
+      "type": "mcq",
+      "question": "A medium has a polarising angle tan⁻¹(2) for light from air. Its critical angle (for light going to air) is:",
+      "options": ["30°", "60°", "27°", "45°"],
+      "answer": 0,
+      "explanation": "μ = tan θp = 2. sin C = 1/μ = 1/2, so C = 30°.",
+      "topic": "brewster-law",
+      "difficulty": "hard",
+      "tag": "numerical"
+    },
+    {
+      "id": "wo-q98",
+      "type": "mcq",
+      "question": "Light scattered at 90° to the incident beam by tiny particles is:",
+      "options": ["Unchanged in polarisation", "Plane polarised", "Unpolarised", "Partially polarised in all directions"],
+      "answer": 1,
+      "explanation": "Scattering at right angles gives plane polarised light, which is why skylight is partly polarised.",
+      "topic": "polarisation-methods",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q99",
+      "type": "mcq",
+      "question": "When unpolarised light enters a calcite crystal, the two emerging beams are:",
+      "options": ["Plane polarised, with perpendicular vibration directions", "One polarised and one unpolarised", "Both unpolarised", "Plane polarised, with parallel vibration directions"],
+      "answer": 0,
+      "explanation": "The O-ray and E-ray are both plane polarised with perpendicular vibrations and equal intensity.",
+      "topic": "polarisation-methods",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q100",
+      "type": "mcq",
+      "question": "In a Nicol prism the ordinary ray is removed by:",
+      "options": ["Total internal reflection at the Canada balsam layer", "Absorption in the calcite itself", "Diffraction at the edge", "Refraction at the first face"],
+      "answer": 0,
+      "explanation": "The O-ray undergoes total internal reflection and is absorbed by the blackened face.",
+      "topic": "polarisation-methods",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q101",
+      "type": "mcq",
+      "question": "A Polaroid sheet produces polarised light by:",
+      "options": ["Scattering", "Diffraction", "Selective absorption (dichroism)", "Reflection"],
+      "answer": 2,
+      "explanation": "A Polaroid absorbs vibrations perpendicular to its transmission axis.",
+      "topic": "polarisation-methods",
+      "difficulty": "easy",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q102",
+      "type": "subjective",
+      "question": "Describe Young's double slit experiment and derive the expression for fringe width.",
+      "modelAnswer": "A narrow slit S lit by monochromatic light illuminates two close slits S1 and S2 separated by d. The two slits act as coherent sources, and their waves overlap on a screen at distance D. At a point P at distance y from the centre, the path difference is δ = d sin θ ≈ yd/D for small angles. Bright fringes need δ = nλ, so y_n = nλD/d. Dark fringes need δ = (2m − 1)λ/2, so y_m = (2m − 1)λD/(2d). The distance between successive bright (or dark) fringes is β = y_(n+1) − y_n = λD/d. The central fringe at O is bright because the path difference there is zero. Angular fringe width is α = β/D = λ/d.",
+      "checklist": ["Described the set-up with coherent slits S1 and S2", "Wrote the path difference δ = yd/D", "Gave the bright fringe condition and position", "Gave the dark fringe condition and position", "Derived β = λD/d", "Stated that the central fringe is bright"],
+      "topic": "ydse-fringes",
+      "difficulty": "hard",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q103",
+      "type": "subjective",
+      "question": "State Brewster's law and derive the relation between the polarising angle and the refractive index.",
+      "modelAnswer": "Brewster's law says that when unpolarised light is incident on a transparent surface at the polarising angle θp, the reflected light is completely plane polarised and the reflected and refracted rays are perpendicular to each other. At that angle, r = 90° − θp. Applying Snell's law, sin θp = μ sin r = μ sin(90° − θp) = μ cos θp. Therefore tan θp = μ. For glass of μ = 1.5 this gives θp ≈ 56°. The reflected light is plane polarised with vibrations perpendicular to the plane of incidence; the refracted light is only partially polarised.",
+      "checklist": ["Stated that reflected light is completely polarised at θp", "Stated that reflected and refracted rays are at 90°", "Used r = 90° − θp", "Applied Snell's law correctly", "Derived tan θp = μ"],
+      "topic": "brewster-law",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q104",
+      "type": "subjective",
+      "question": "Explain Fraunhofer diffraction at a single slit and obtain the positions of minima and the width of the central maximum.",
+      "modelAnswer": "A plane wavefront falls on a slit of width a. Wavelets from all parts of the slit reach the centre in phase, giving the central maximum. In a direction θ the path difference between the two edges is a sin θ. When a sin θ = nλ (n = 1, 2, 3, ...) the slit can be divided into pairs of points whose wavelets cancel, giving the nth minimum. For small angles, x_n = nλD/a on a screen at distance D. The first minima lie at ±λD/a, so the width of the central maximum is 2λD/a, and the angular width is 2λ/a. Secondary maxima lie near a sin θ = (2n + 1)λ/2 and are much fainter. A narrower slit gives a wider pattern.",
+      "checklist": ["Described the plane wavefront and central maximum", "Stated the minima condition a sin θ = nλ", "Gave x_n = nλD/a", "Gave the central maximum width 2λD/a", "Mentioned the faint secondary maxima", "Stated the effect of changing slit width"],
+      "topic": "single-slit",
+      "difficulty": "hard",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q105",
+      "type": "subjective",
+      "question": "Distinguish between interference and diffraction (for a single slit).",
+      "modelAnswer": "Interference is the superposition of waves from two separate coherent sources, while diffraction is the superposition of wavelets from different parts of the same wavefront. In an interference pattern all bright fringes are equally bright and equally spaced, and the dark fringes are fully dark. In a diffraction pattern the central maximum is brightest and twice as wide as the others, and the intensity and width of the secondary bands fall off with angle. Interference patterns have many fringes, diffraction patterns only a few. Both show the wave nature of light.",
+      "checklist": ["Compared the origin of the two patterns", "Compared brightness and width of the bands", "Compared the number of fringes", "Stated that both show wave nature"],
+      "topic": "interference-vs-diffraction",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q106",
+      "type": "subjective",
+      "question": "State Malus's law and explain what happens when a third polaroid is placed between two crossed polaroids.",
+      "modelAnswer": "Malus's law: when plane polarised light of intensity I0 falls on an analyser whose axis makes an angle θ with the polarisation direction, the transmitted intensity is I = I0 cos²θ, because only the amplitude component A cos θ passes. Two crossed polaroids block all light. If a third polaroid is inserted between them at 45° to the first, the light leaving it is polarised along its own axis and now makes 45° with the last polaroid, so some light passes. For unpolarised light I0, the intensity after the first polaroid is I0/2, after the second (I0/2)cos²45° = I0/4, and after the last (I0/4)cos²45° = I0/8.",
+      "checklist": ["Stated I = I0 cos²θ", "Explained the amplitude component A cos θ", "Said crossed polaroids transmit nothing", "Applied Malus's law to the middle polaroid", "Obtained the final intensity I0/8"],
+      "topic": "malus-law",
+      "difficulty": "medium",
+      "tag": "concept"
+    },
+    {
+      "id": "wo-q107",
+      "type": "subjective",
+      "question": "A thin transparent sheet is placed in front of one slit of a YDSE. Obtain the shift of the fringe pattern.",
+      "modelAnswer": "Let the sheet have thickness t and refractive index μ. The light through that slit travels t in the sheet, taking time μt/c instead of t/c, so the extra optical path is (μ − 1)t. The central maximum now forms where the geometric path from the other slit is longer by this amount, that is, where S2P − S1P = (μ − 1)t. Since the path difference at height y is yd/D, y = (μ − 1)tD/d. The pattern therefore shifts towards the covered slit by Δy = (μ − 1)tD/d = β(μ − 1)t/λ. The number of fringes shifted is (μ − 1)t/λ and the fringe width is unchanged.",
+      "checklist": ["Identified the extra optical path (μ − 1)t", "Set the path difference at the new central fringe equal to (μ − 1)t", "Obtained Δy = (μ − 1)tD/d", "Stated the direction of the shift", "Stated that fringe width does not change"],
+      "topic": "ydse-slab",
+      "difficulty": "hard",
+      "tag": "concept"
+    }
+  ],
+  "synapseLinks": [
+    {
+      "id": "link-waves",
+      "withChapter": "Waves (Class 11 Physics)",
+      "idea": "Superposition and diffraction of waves",
+      "same": "Same superposition principle and the same conditions for maxima and minima (path difference nλ and (2n − 1)λ/2). Sound diffracts at doorways just as light does at a slit of width near λ.",
+      "different": "Sound is longitudinal and cannot be polarised; light is transverse and can."
+    },
+    {
+      "id": "link-dual-nature",
+      "withChapter": "Dual Nature of Radiation and Matter",
+      "idea": "Electron diffraction",
+      "same": "A fast electron beam through a narrow slit gives a single-slit diffraction pattern with angular width about 2λ/a, where λ = h/p is the de Broglie wavelength.",
+      "different": "Increasing the electron speed shortens λ, so the central maximum becomes narrower."
+    },
+    {
+      "id": "link-ray-optics",
+      "withChapter": "Ray Optics and Optical Instruments",
+      "idea": "Snell's law, critical angle and Brewster angle",
+      "same": "Snell's law follows from Huygens' construction; sin C = 1/μ and tan θp = μ both come from the refractive index.",
+      "different": "Ray optics ignores diffraction and is valid only up to the Fresnel distance a²/λ."
+    },
+    {
+      "id": "link-em-waves",
+      "withChapter": "Electromagnetic Waves",
+      "idea": "Direction of the electric vector",
+      "same": "The electric field vector of the EM wave is the vibration that is polarised, and it is perpendicular to the direction of travel.",
+      "different": "Polarisation direction is the E-vector direction, not the B-vector direction."
+    },
+    {
+      "id": "link-oscillations",
+      "withChapter": "Oscillations (SHM)",
+      "idea": "Adding two same-frequency oscillations",
+      "same": "Adding two waves y1 and y2 of the same frequency is the same phasor addition used for SHM, giving A = √(a1² + a2² + 2a1a2 cos φ).",
+      "different": "In SHM the phase difference comes from time; in YDSE it comes from the path difference."
+    }
+  ]
+}
