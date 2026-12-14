@@ -1,7 +1,7 @@
-<div align="center">
+<div align="centre">
 
-  <!-- App Header & Title -->
-  <img src="https://img.icons8.com/fluency/144/brain.png" alt="SYNAPSE Logo" width="110" height="110" />
+  <!-- App Header & Custom Logo -->
+  <img src="bg.png" alt="SYNAPSE Logo" width="120" height="120" />
   
   <h1>⚡ SYNAPSE</h1>
   <p><b>A Next-Gen NEET & JEE Study Companion Built for Focus, Speed & Clarity</b></p>
@@ -11,7 +11,7 @@
     <img src="https://img.shields.io/badge/Platform-Android%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
     <img src="https://img.shields.io/badge/Engine-Capacitor-119EFF?style=for-the-badge&logo=capacitor&logoColor=white" alt="Capacitor" />
     <img src="https://img.shields.io/badge/Status-Active%20Build-FF6B6B?style=for-the-badge" alt="Status" />
-    <img src="https://img.shields.io/github/last-commit/<your-username>/<repo-name>?style=for-the-badge&color=8A2BE2" alt="Last Commit" />
+    <img src="https://img.shields.io/github/last-commit/<your-username>/<repo-name>?style=for-the-badge&colour=8A2BE2" alt="Last Commit" />
   </p>
 
 </div>
@@ -20,7 +20,7 @@
 
 ## 🛠️ Tech Stack & Architecture
 
-<div align="center">
+<div align="centre">
   <a href="https://skillicons.dev">
     <img src="https://skillicons.dev/icons?i=html,css,js,nodejs,androidstudio,github,githubactions,linux&perline=8" alt="Tech Stack Icons" />
   </a>
@@ -46,7 +46,7 @@
 
 ## 📸 App Preview
 
-> * currently under development:*
+> The app is currently under development. :*
 
 <div align="center">
   <img src="screenshots/home.png" alt="Home Screen" width="250" />
@@ -60,4 +60,10 @@
 
 1. Go to the **Actions** tab or **Releases** section of this repository.
 2. Download the latest compiled `app-debug.apk` artifact.
-3. Install on your Android device and start
+3. Install on your Android device and start studying.
+
+---
+
+<div align="center">
+  <sub>Crafted with focus by <b>dead lox</b> • Built on mobile, for mobile.</sub>
+</div>
