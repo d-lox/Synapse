@@ -3,7 +3,7 @@
 
 const $ = id => document.getElementById(id);
 const KEY = 'synapse.save';
-const SCHEMA = 5;
+const SCHEMA = 6;
 let BUILD = '1.0.0';
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const ACCENTS = ['teal','blue','purple','green','coral','yellow'];
@@ -52,6 +52,7 @@ chemistry:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 biology:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c6-2 10-6 16-16"/><path d="M4 20c0-6 2-10 8-12"/><path d="M12 8c6 0 8 2 8 8"/></svg>',
 maths:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l4-4 4 4M4 8v12M12 4h8M20 4v16h-8"/></svg>'
 };
+const SUBJ_TINT = {physics:'125,167,255',chemistry:'255,170,96',biology:'94,226,160',maths:'195,155,255'};
 
 let INDEX=null, CACHE={}, S=null;
 let V='home', stack=[{v:'home'}];
@@ -74,7 +75,7 @@ function mmss(s){s=Math.max(0,s|0);return String(Math.floor(s/60)).padStart(2,'0
 function blank(){return {
  schema:SCHEMA, done:false,
  profile:{name:'',goal:'',cls:'12',stream:'pcb',exam:''},
- prefs:{theme:'dark',accent:'teal',glass:'on',glassOp:40,font:16,motion:'on',haptics:'on',sound:'on'},
+ prefs:{theme:'dark',accent:'teal',glass:'on',glassOp:65,font:16,motion:'on',haptics:'on',sound:'on'},
  daily:{type:'chapters',target:3},
  today:{date:'',chapters:0,questions:0,cards:0,minutes:0,opened:[]},
  streak:{last:'',count:0,best:0},
@@ -101,6 +102,10 @@ function migrate(o){
  if(!['dark','light'].includes(n.prefs.theme))n.prefs.theme='dark';
  if(!ACCENTS.includes(n.prefs.accent))n.prefs.accent='teal';
  if((o.schema||0)<5&&n.prefs.glassOp<=12)n.prefs.glassOp=40;
+ if((o.schema||0)<6&&o.prefs){
+  const oldGlass=o.prefs.glassOp!=null?+o.prefs.glassOp:40;
+  n.prefs.glassOp=Math.max(0,Math.min(100,100-oldGlass));
+ }
  if(o.daily)n.daily=Object.assign(n.daily,o.daily);
  if(o.today)n.today=Object.assign(n.today,o.today);
  if(o.streak)n.streak=Object.assign(n.streak,o.streak);
@@ -129,9 +134,11 @@ function paint(){
  h.setAttribute('data-glass',S.prefs.glass);
  h.setAttribute('data-motion',S.prefs.motion);
  h.style.setProperty('--font',S.prefs.font+'px');
- h.style.setProperty('--glass-alpha',(S.prefs.glassOp/100*0.55).toFixed(3));
+ const t=Math.max(0,Math.min(100,+S.prefs.glassOp||0));
+ h.style.setProperty('--glass-alpha',((100-t)/100*.72).toFixed(3));
+ h.style.setProperty('--glass-blur',(4+(100-t)/100*26).toFixed(0)+'px');
  const m=document.querySelector('meta[name="theme-color"]');
- if(m)m.setAttribute('content',S.prefs.theme==='light'?'#EEF2F8':'#070A10');
+ if(m)m.setAttribute('content',S.prefs.theme==='light'?'#F7F3EA':'#070A10');
 }
 function bootDay(){
  const t=today();
@@ -212,6 +219,7 @@ function show(v){
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===v));
  document.body.classList.toggle('hideDock',v==='onboard'||v==='hub'||v==='mode');
  document.querySelectorAll('#dock button').forEach(b=>b.classList.toggle('active',b.getAttribute('data-tab')===v));
+ if(typeof syncDock==='function')syncDock();
  window.scrollTo(0,0);
 }
 function goTab(t){
@@ -250,16 +258,18 @@ function exitApp(){
  try{if(navigator.app&&navigator.app.exitApp)navigator.app.exitApp();}catch(e){}
 }
 
-function topBar(backBtn,title,sub){
- return '<div class="topBar glass">'+
+function topBar(backBtn,title,sub,right){
+ return '<div class="topBar">'+
   (backBtn?'<button class="iconBtn" onclick="back()">'+I.back+'</button>':'')+
   '<div class="headTitle"><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>'+
+  (right||'')+
  '</div>';
 }
-function logoBar(title,sub,right){
- return '<div class="topBar glass">'+
-  '<button class="brandBtn" onclick="openMenu()"><img src="img/logo.png" alt="" onerror="this.style.display=\'none\'"></button>'+
-  '<div class="headTitle"><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>'+
+function pageHead(title,sub,right){return topBar(false,title,sub,right);}
+function homeHead(name,right){
+ return '<div class="topBar homeHead">'+
+  '<button class="brandBtn" onclick="openMenu()" aria-label="Open menu"><img src="img/logo.png" alt="" onerror="this.style.display=\'none\'"></button>'+
+  '<div class="headTitle"><p class="greetLine">'+esc(greet())+'</p><h1>'+esc(name)+'</h1></div>'+
   (right||'')+
  '</div>';
 }
@@ -378,7 +388,7 @@ function obFinish(){
 /* ---------- home ---------- */
 function drawHome(){
  const n=daysLeft(),name=S.profile.name||'Student';
- $('homeTop').innerHTML=logoBar(name,greet(),
+ $('homeTop').innerHTML=homeHead(name,
   '<button class="streakChip" onclick="openMenu()">'+I.flame+' '+(S.streak.count||1)+'</button>');
  let html='';
  html+='<div class="card countdown">';
@@ -402,7 +412,8 @@ function drawHome(){
   let total=0;
   classList().forEach(c=>{total+=chapters(k,c).length;});
   const pct=subjectPct(k);
-  html+='<button class="subjectRow" onclick="pickSubject(\''+k+'\')"><div class="subjIcon">'+(SUBJ_ICON[k]||'')+'</div>';
+  const tint=SUBJ_TINT[k]||'var(--accent-rgb)';
+  html+='<button class="subjectRow" onclick="pickSubject(\''+k+'\')"><div class="subjIcon" style="background:linear-gradient(145deg,rgba('+tint+',.34),rgba('+tint+',.08));border-color:rgba('+tint+',.34);color:rgb('+tint+')">'+(SUBJ_ICON[k]||'')+'</div>';
   html+='<div class="grow"><b>'+esc(subjectName(k))+'</b><span>'+(total?total+' chapters · '+pct+'% complete':'Coming soon')+'</span><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
   html+='<div class="chev">'+I.arrow+'</div></button>';
  });
@@ -413,7 +424,7 @@ function drawHome(){
  $('homeBody').innerHTML=html;
 }
 function quickCard(icon,title,sub,fn){
- return '<button class="quickCard" onclick="'+fn+'"><span class="mi" style="width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.1);color:var(--accent)">'+I[icon]+'</span><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></button>';
+ return '<button class="quickCard" onclick="'+fn+'"><span class="mi">'+I[icon]+'</span><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></button>';
 }
 function pickSubject(k){
  let total=0;classList().forEach(c=>{total+=chapters(k,c).length;});
@@ -432,7 +443,7 @@ function continueLast(){
 function drawChapters(){
  if(!subjects().includes(cur.sub))cur.sub=subjects()[0];
  if(!classList().includes(cur.cls))cur.cls=classList()[0];
- $('chaptersTop').innerHTML=logoBar('Chapters',goalLine(),'<button class="iconBtn" onclick="goTab(\'practice\')">'+I.play+'</button>');
+ $('chaptersTop').innerHTML=pageHead('Chapters',goalLine(),'<button class="iconBtn" onclick="goTab(\'practice\')">'+I.play+'</button>');
  let html='';
  html+='<div class="segmented">'+subjects().map(k=>'<button class="'+(cur.sub===k?'active':'')+'" onclick="setSub(\''+k+'\')">'+esc(subjectName(k))+'</button>').join('')+'</div>';
  if(classList().length>1)html+='<div class="segmented tight">'+classList().map(c=>'<button class="'+(cur.cls===c?'active':'')+'" onclick="setClass(\''+c+'\')">Class '+c+'</button>').join('')+'</div>';
@@ -479,7 +490,7 @@ function drawHub(){
  const p=ensure(k);
  const pct=chapterPct(k);
  const bm=!!S.progress.bookmarks[k];
- $('hubTop').innerHTML='<div class="topBar glass"><button class="iconBtn" onclick="back()">'+I.back+'</button><div class="headTitle"><h1>'+esc(cur.ch.title)+'</h1><p>'+esc(subjectName(cur.sub))+' · Class '+cur.cls+'</p></div><button class="iconBtn" onclick="toggleBookmark()">'+(bm?I.starFill:I.star)+'</button></div>';
+ $('hubTop').innerHTML=topBar(true,cur.ch.title,subjectName(cur.sub)+' · Class '+cur.cls,'<button class="iconBtn" onclick="toggleBookmark()">'+(bm?I.starFill:I.star)+'</button>');
  let html='';
  html+='<div class="card hubHero">';
  html+='<div class="rowBetween"><div><p class="eyebrow">Chapter progress</p><h2>'+esc(cur.ch.title)+'</h2></div><div style="text-align:right"><div class="bigNum" style="font-size:2rem">'+pct+'%</div><span class="small muted">complete</span></div></div>';
@@ -693,7 +704,7 @@ function drawQuiz(){
  if(!quiz)return;
  if(quiz.done){drawResults();return;}
  const q=quiz.list[quiz.i];
- $('modeTop').innerHTML='<div class="topBar glass"><button class="iconBtn" onclick="quitQuiz()">'+I.close+'</button><div class="headTitle"><h1>'+esc(quiz.title)+'</h1><p>Question '+(quiz.i+1)+' of '+quiz.list.length+'</p></div>'+(quiz.limit?'<span class="timer" id="quizClock">'+mmss(quiz.left)+'</span>':'')+'</div>';
+ $('modeTop').innerHTML='<div class="topBar"><button class="iconBtn" onclick="quitQuiz()">'+I.close+'</button><div class="headTitle"><h1>'+esc(quiz.title)+'</h1><p>Question '+(quiz.i+1)+' of '+quiz.list.length+'</p></div>'+(quiz.limit?'<span class="timer" id="quizClock">'+mmss(quiz.left)+'</span>':'')+'</div>';
  let h='<div class="card"><div class="rowBetween"><span class="chip">'+esc(q.difficulty||'practice')+'</span><span class="small muted">'+quiz.correct+' correct</span></div>';
  h+='<h2 style="margin-top:10px">'+esc(q.question)+'</h2>';
  (q.options||[]).forEach((o,i)=>{
@@ -780,14 +791,14 @@ function addRevisit(q,ctx){
 'use strict';
 /* Synapse practice, settings, mentor, drawer, sheets and boot */
 
-let settingsOpen={appearance:true,feedback:true,study:true,profile:true,data:false,about:false};
+let settingsOpen={profile:true,study:true,appearance:true,feedback:true,data:false,about:false};
 
 /* ---------- practice ---------- */
 function drawPractice(){
  const tests=S.tests||[];
  const avg=tests.length?Math.round(tests.reduce((a,t)=>a+(t.pct||0),0)/tests.length):0;
  const best=tests.length?Math.max.apply(null,tests.map(t=>t.pct||0)):0;
- $('practiceTop').innerHTML=logoBar('Practice','Build tests from any chapter');
+ $('practiceTop').innerHTML=pageHead('Practice','Build tests from any chapter');
  let h='';
  h+='<div class="statGrid"><div class="stat"><p class="eyebrow">Tests</p><b>'+tests.length+'</b><span>attempts</span></div><div class="stat"><p class="eyebrow">Average</p><b>'+avg+'%</b><span>accuracy</span></div><div class="stat"><p class="eyebrow">Best</p><b>'+best+'%</b><span>score</span></div></div>';
  h+='<div class="card testLaunch"><div class="rowBetween"><div style="display:flex;gap:11px;align-items:center"><div class="testIcon">'+I.test+'</div><div><b>Build a test</b><p class="muted small" style="margin:2px 0 0">Pick chapters, count and time.</p></div></div></div>';
@@ -937,23 +948,14 @@ function togglePref(key){
  buzz();
 }
 function drawSettings(){
- $('settingsTop').innerHTML=logoBar('Settings',goalLine(),'');
+ $('settingsTop').innerHTML=pageHead('Settings',goalLine());
  let h='';
  let b='';
- b+='<div class="rowItem column"><b>Theme</b><div class="segmented tight" style="margin-top:8px">'+[['dark','Dark'],['light','Light']].map(x=>'<button class="'+(S.prefs.theme===x[0]?'active':'')+'" onclick="setTheme(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
- b+='<div class="rowItem column"><b>Accent</b><div class="swatches" style="margin-top:10px">'+ACCENTS.map(a=>'<button class="swatch '+(S.prefs.accent===a?'active':'')+'" style="--sw:'+ACCENT_HEX[a]+'" onclick="setAccent(\''+a+'\')"></button>').join('')+'</div></div>';
- b+=switchRow('glass','Liquid glass','Frosted dock, bars and sheets');
- b+='<div class="rowItem column"><b>Glass transparency</b><small>From fully clear to softly frosted</small><div class="rangeWrap"><input type="range" min="0" max="100" value="'+S.prefs.glassOp+'" '+(S.prefs.glass==='on'?'':'disabled')+' oninput="setGlassOp(this.value)"><span id="glassVal">'+S.prefs.glassOp+'%</span></div></div>';
- b+='<div class="rowItem column"><b>Font size</b><small>Comfortable reading</small><div class="rangeWrap"><input type="range" min="14" max="20" value="'+S.prefs.font+'" oninput="setFont(this.value)"><span id="fontVal">'+S.prefs.font+'px</span></div></div>';
- b+=switchRow('motion','Reduce motion','Turn off transitions and animations');
- h+=groupBlock('appearance','Appearance',b);
 
- b='';
- b+=switchRow('haptics','Haptics','A small vibration on taps');
- b+=switchRow('sound','Touch sound','A quiet click on buttons');
- h+=groupBlock('feedback','Feedback',b);
+ b+='<div class="rowItem column"><b>Name</b><input id="setName" value="'+esc(S.profile.name)+'" maxlength="24" style="margin-top:8px"><button class="primary small" style="margin-top:10px" onclick="saveName()">Save name</button></div>';
+ b+='<div class="rowItem"><div class="grow"><b>Current goal</b><small>'+esc(goalName())+' · '+esc(pretty(S.profile.exam))+'</small></div><span class="badge">'+esc(mdText(daysLeft()))+'</span></div>';
+ h+=groupBlock('profile','Profile',b);
 
- b='';
  b+='<div class="rowItem"><div class="grow"><b>Daily target</b><small>Chapters per day</small></div><div class="stepper"><button onclick="stepTarget(-1)">-</button><b>'+S.daily.target+'</b><button onclick="stepTarget(1)">+</button></div></div>';
  b+='<div class="rowItem"><div class="grow"><b>Exam date</b><small>'+esc(pretty(S.profile.exam))+' · '+esc(mdText(daysLeft()))+'</small></div><button class="dateChip" onclick="openDateSheet()">'+I.cal+' Edit</button></div>';
  b+='<div class="rowItem column"><b>Target exam</b><div class="segmented tight" style="margin-top:8px">'+[['neet','NEET'],['jee','JEE'],['boards','Boards'],['iat','IAT']].map(x=>'<button class="'+(S.profile.goal===x[0]?'active':'')+'" onclick="setGoal(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
@@ -963,17 +965,23 @@ function drawSettings(){
  }
  h+=groupBlock('study','Study',b);
 
- b='';
- b+='<div class="rowItem column"><b>Name</b><input id="setName" value="'+esc(S.profile.name)+'" maxlength="24" style="margin-top:8px"><button class="primary small" style="margin-top:10px" onclick="saveName()">Save name</button></div>';
- h+=groupBlock('profile','Profile',b);
+ b+='<div class="rowItem column"><b>Theme</b><div class="segmented tight" style="margin-top:8px">'+[['dark','Dark'],['light','Light']].map(x=>'<button class="'+(S.prefs.theme===x[0]?'active':'')+'" onclick="setTheme(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
+ b+='<div class="rowItem column"><b>Accent</b><div class="swatches" style="margin-top:10px">'+ACCENTS.map(a=>'<button class="swatch '+(S.prefs.accent===a?'active':'')+'" style="--sw:'+ACCENT_HEX[a]+'" onclick="setAccent(\''+a+'\')"></button>').join('')+'</div></div>';
+ b+=switchRow('glass','Liquid glass','Frosted dock, drawer and sheets');
+ b+='<div class="rowItem column"><b>Glass transparency</b><small>0% frosted · 100% crystal clear</small><div class="rangeWrap"><input type="range" min="0" max="100" value="'+S.prefs.glassOp+'" '+(S.prefs.glass==='on'?'':'disabled')+' oninput="setGlassOp(this.value)"><span id="glassVal">'+S.prefs.glassOp+'%</span></div></div>';
+ b+='<div class="rowItem column"><b>Font size</b><small>Comfortable reading</small><div class="rangeWrap"><input type="range" min="14" max="20" value="'+S.prefs.font+'" oninput="setFont(this.value)"><span id="fontVal">'+S.prefs.font+'px</span></div></div>';
+ b+=switchRow('motion','Reduce motion','Turn off transitions and animations');
+ h+=groupBlock('appearance','Appearance',b);
 
- b='';
+ b+=switchRow('haptics','Haptics','A small vibration on taps');
+ b+=switchRow('sound','Touch sound','A quiet click on buttons');
+ h+=groupBlock('feedback','Feedback',b);
+
  b+='<div class="rowItem"><div class="grow"><b>Backup progress</b><small>Copy a text backup</small></div><button class="iconBtn" onclick="openBackup()">'+I.download+'</button></div>';
  b+='<div class="rowItem"><div class="grow"><b>Restore backup</b><small>Paste a previous backup</small></div><button class="iconBtn" onclick="openRestore()">'+I.upload+'</button></div>';
  b+='<div class="rowItem danger"><div class="grow"><b>Reset everything</b><small>Delete all progress on this phone</small></div><button class="iconBtn" onclick="askReset()">'+I.trash+'</button></div>';
  h+=groupBlock('data','Data',b);
 
- b='';
  b+='<div class="rowItem"><div class="grow"><b>Synapse</b><small>Offline revision for NEET, JEE, Boards and IAT</small></div><span class="badge">v'+esc(BUILD)+'</span></div>';
  b+='<div class="rowItem" onclick="openAbout()"><div class="grow"><b>About this build</b><small>Version, storage and credits</small></div><div class="chev">'+I.arrow+'</div></div>';
  h+=groupBlock('about','About',b);
@@ -1127,6 +1135,88 @@ function fillIcons(root){
  });
 }
 
+/* ---------- dock ---------- */
+let dockState={active:false,index:0,moved:false,startX:0,justDragged:false};
+function initDock(){
+ const dock=$('dock');
+ if(!dock||dock.dataset.ready==='1')return;
+ dock.dataset.ready='1';
+ const pill=document.createElement('span');
+ pill.className='dockPill';
+ dock.insertBefore(pill,dock.firstChild);
+ const buttons=Array.prototype.slice.call(dock.querySelectorAll('button'));
+ function points(){
+  const dr=dock.getBoundingClientRect();
+  return buttons.map(function(b){
+   const r=b.getBoundingClientRect();
+   return {b:b,left:r.left-dr.left,width:r.width,cx:r.left+r.width/2-dr.left};
+  });
+ }
+ function paint(x){
+  const pts=points();
+  let nearest=0,best=1e9;
+  pts.forEach(function(o,i){const d=Math.abs(o.cx-x);if(d<best){best=d;nearest=i;}});
+  const target=pts[nearest];
+  if(target&&target.width){pill.style.width=target.width+'px';pill.style.transform='translateX('+(target.left-6)+'px)';}
+  pts.forEach(function(o,i){
+   const d=Math.abs(o.cx-x)/(o.width*1.15||1);
+   const k=Math.max(0,1-d);
+   o.b.style.transform='translateY('+(-5*k).toFixed(2)+'px) scale('+(1+.16*k).toFixed(3)+')';
+   o.b.classList.toggle('near',i===nearest);
+  });
+  return nearest;
+ }
+ function reset(){
+  buttons.forEach(function(b){b.style.transform='';b.classList.remove('near');});
+  const btn=dock.querySelector('button.active');
+  if(btn){
+   const pts=points();
+   const i=buttons.indexOf(btn);
+   if(pts[i]){pill.style.width=pts[i].width+'px';pill.style.transform='translateX('+(pts[i].left-6)+'px)';}
+  }
+ }
+ dock.addEventListener('pointerdown',function(e){
+  if(e.isPrimary===false)return;
+  dockState.active=true;dockState.moved=false;dockState.startX=e.clientX;
+  dock.classList.add('dragging');
+  try{dock.setPointerCapture(e.pointerId);}catch(err){}
+  dockState.index=paint(e.clientX-dock.getBoundingClientRect().left);
+ });
+ dock.addEventListener('pointermove',function(e){
+  if(!dockState.active)return;
+  if(Math.abs(e.clientX-dockState.startX)>6)dockState.moved=true;
+  dockState.index=paint(e.clientX-dock.getBoundingClientRect().left);
+  e.preventDefault();
+ },{passive:false});
+ function end(){
+  if(!dockState.active)return;
+  dockState.active=false;dock.classList.remove('dragging');
+  const i=dockState.index;reset();
+  if(dockState.moved&&buttons[i]){
+   dockState.justDragged=true;
+   setTimeout(function(){dockState.justDragged=false;},350);
+   const tab=buttons[i].getAttribute('data-tab');
+   if(tab)goTab(tab);
+  }
+ }
+ dock.addEventListener('pointerup',end);
+ dock.addEventListener('pointercancel',end);
+ dock.addEventListener('click',function(e){
+  if(dockState.justDragged){dockState.justDragged=false;e.preventDefault();e.stopPropagation();}
+ },true);
+ window.addEventListener('resize',function(){setTimeout(reset,60);});
+ setTimeout(reset,80);
+}
+function syncDock(){
+ const dock=$('dock');if(!dock)return;
+ const pill=dock.querySelector('.dockPill');if(!pill)return;
+ const btn=dock.querySelector('button.active');if(!btn)return;
+ const dr=dock.getBoundingClientRect(),br=btn.getBoundingClientRect();
+ if(!br.width)return;
+ pill.style.width=br.width+'px';
+ pill.style.transform='translateX('+(br.left-dr.left-6)+'px)';
+}
+
 /* ---------- boot ---------- */
 function initBack(){
  let native=false;
@@ -1147,6 +1237,7 @@ function initBack(){
 async function init(){
  fillIcons(document);
  paint();bootDay();
+ initDock();
  await loadIndex();
  fetch('build.txt').then(r=>r.ok?r.text():'').then(t=>{if(t)BUILD=t.trim();}).catch(()=>{});
  initBack();
@@ -1377,7 +1468,7 @@ function drawLabDone(){
 /* ---------- mentor ---------- */
 function drawMentor(){
  if(!S.mentor)S.mentor=[];
- $('mentorTop').innerHTML=logoBar('Mentor','On-device study partner');
+ $('mentorTop').innerHTML=pageHead('Mentor','On-device study partner');
  let h='';
  h+='<div class="card mentorHero"><div class="orb">'+I.sparkle+'</div><p class="eyebrow">Synapse Mentor</p><h2>Ask your own notes</h2><p class="muted small">Runs fully on this phone. Answers are built from the chapter notes, formulas and your progress. Nothing is sent anywhere.</p><span class="badge">Offline</span></div>';
  h+='<div class="promptChips">'+['Explain wave optics','What should I revise?','Show formulas','Quiz me'].map(x=>'<button class="chipBtn" onclick="mentorPrompt(\''+esc(x)+'\')">'+esc(x)+'</button>').join('')+'</div>';
