@@ -74,7 +74,7 @@ function blank(){return {
  profile:{name:'',goal:'',cls:'12',stream:'pcb',exam:''},
  prefs:{theme:'dark',accent:'teal',glass:'on',glassOp:40,font:16,motion:'on',haptics:'on',sound:'on'},
  daily:{type:'chapters',target:3},
- today:{date:'',chapters:0,questions:0,cards:0,minutes:0},
+ today:{date:'',chapters:0,questions:0,cards:0,minutes:0,opened:[]},
  streak:{last:'',count:0,best:0},
  progress:{chapters:{},answers:{},bookmarks:{}},
  tests:[], revisit:[], meta:{}, last:{sub:'physics',cls:'12',chapter:''}
@@ -98,6 +98,7 @@ function migrate(o){
  }
  if(!['dark','light'].includes(n.prefs.theme))n.prefs.theme='dark';
  if(!ACCENTS.includes(n.prefs.accent))n.prefs.accent='teal';
+ if((o.schema||0)<5&&n.prefs.glassOp<=12)n.prefs.glassOp=40;
  if(o.daily)n.daily=Object.assign(n.daily,o.daily);
  if(o.today)n.today=Object.assign(n.today,o.today);
  if(o.streak)n.streak=Object.assign(n.streak,o.streak);
@@ -131,7 +132,7 @@ function paint(){
 }
 function bootDay(){
  const t=today();
- if(S.today.date!==t)S.today={date:t,chapters:0,questions:0,cards:0,minutes:0};
+ if(S.today.date!==t)S.today={date:t,chapters:0,questions:0,cards:0,minutes:0,opened:[]};
  if(S.streak.last!==t){
   const y=new Date();y.setDate(y.getDate()-1);
   S.streak.count=(S.streak.last===fmtDate(y)?(S.streak.count||0)+1:1);
@@ -198,7 +199,8 @@ function subjectPct(sub){
  return n?Math.round(total/n):0;
 }
 function overallPct(){
- const list=subjects();if(!list.length)return 0;
+ const list=subjects().filter(k=>{let n=0;classList().forEach(c=>{n+=chapters(k,c).length;});return n>0;});
+ if(!list.length)return 0;
  return Math.round(list.reduce((a,s)=>a+subjectPct(s),0)/list.length);
 }
 function openedCount(){return Object.keys(S.progress.chapters).length;}
@@ -462,9 +464,9 @@ function openHub(sub,cls,id){
  if(!ch)return;
  cur.sub=sub;cur.cls=cls;cur.ch=ch;cur.topic=null;cur.mode='';
  const ck=chapterKey(sub,cls,ch);
- const existed=!!S.progress.chapters[ck];
+ S.today.opened=S.today.opened||[];
+ if(!S.today.opened.includes(ck)){S.today.opened.push(ck);S.today.chapters=(S.today.chapters||0)+1;}
  touch(ck);
- if(!existed)S.today.chapters=(S.today.chapters||0)+1;
  S.last={sub:sub,cls:cls,chapter:id};store();
  stack.push({v:'hub'});V='hub';drawHub();show('hub');buzz();
 }
@@ -777,7 +779,7 @@ function drawPractice(){
  h+='<div class="card testLaunch"><div class="rowBetween"><div style="display:flex;gap:11px;align-items:center"><div class="testIcon">'+I.test+'</div><div><b>Build a test</b><p class="muted small" style="margin:2px 0 0">Pick chapters, count and time.</p></div></div></div>';
  h+='<div class="grid2"><button class="ghost" onclick="quickPractice(10,0)">Quick 10</button><button class="primary" onclick="openBuilder()">Choose chapters</button></div></div>';
  h+='<div class="sectionHead"><h2>Quick start</h2><span class="small muted">Shuffled</span></div>';
- h+='<div class="quickRow"><button class="chipBtn" onclick="quickPractice(10,0)">10 questions</button><button class="chipBtn" onclick="quickPractice(20,0)">20 questions</button><button class="chipBtn" onclick="quickPractice(30,30)">30 in 30 min</button><button class="chipBtn" onclick="neetMix()">NEET mix · 24 min</button></div>';
+ h+='<div class="quickRow"><button class="chipBtn" onclick="quickPractice(10,0)">10 questions</button><button class="chipBtn" onclick="quickPractice(20,0)">20 questions</button><button class="chipBtn" onclick="quickPractice(30,30)">30 in 30 min</button>'+(S.profile.goal==='neet'?'<button class="chipBtn" onclick="neetMix()">NEET mix · 24 min</button>':'')+'</div>';
 
  const due=(S.revisit||[]).filter(x=>!x.due||x.due<=today()).length;
  h+='<div class="sectionHead"><h2>Revisit</h2><button class="textBtn" onclick="openRevisit()">Open</button></div>';
@@ -804,6 +806,7 @@ async function quickPractice(n,limit){
  startQuiz(qs,{count:n,limit:limit||0,title:'Practice test'});
 }
 async function neetMix(){
+ toast('Building test...');
  const buckets={biology:[],chemistry:[],physics:[],maths:[]};
  for(const x of contentChapters()){
   const t=await loadTopic(x.ch);
@@ -865,7 +868,7 @@ function setBuildLimit(m){builder.limit=m;drawBuilderSheet();buzz(6);}
 async function startBuilder(){
  const picked=builder.list.filter(x=>builder.sel[x.key]);
  if(!picked.length){toast('Pick at least one chapter');return;}
- closeSheet();
+ closeSheet();toast('Building test...');
  let qs=[];
  for(const x of picked){const t=await loadTopic(x.ch);if(t&&t.questions)qs=qs.concat(t.questions);}
  if(!qs.length){toast('No questions in those chapters');return;}
@@ -882,13 +885,16 @@ function openPanel(title,sub,html){
  show('mode');
 }
 async function openVault(){
+ openPanel('Formula vault','Loading...',loadingCard());
  const list=contentChapters();
  let fs=[];
  for(const x of list){const t=await loadTopic(x.ch);if(t&&t.formulas)fs=fs.concat(t.formulas);}
- let h=fs.length?'':'';
+ let h='';
  fs.forEach(f=>{h+='<div class="card"><p class="eyebrow">'+esc(f.name)+'</p><div class="formula">'+esc(f.expression)+'</div><p>'+esc(f.meaning)+'</p><p class="muted small" style="margin:0">Units: '+esc(f.units||'-')+'</p></div>';});
  if(!fs.length)h=emptyCard('No formulas','Open a chapter with content first.');
- openPanel('Formula vault',fs.length+' formulas',h);
+ if(V!=='mode')return;
+ $('modeTop').innerHTML=topBar(true,'Formula vault',fs.length+' formulas');
+ $('modeBody').innerHTML=h;
 }
 function openRevisit(){
  const list=(S.revisit||[]).slice().sort((a,b)=>String(a.due).localeCompare(String(b.due)));
@@ -1077,7 +1083,13 @@ function menuLink(icon,title,sub,fn){
 }
 
 /* ---------- sheet, toast, feedback ---------- */
-function openSheet(html){$('sheetBody').innerHTML=html;$('sheetWrap').classList.add('open');sheetOpen=true;}
+function openSheet(html){
+ $('sheetBody').innerHTML=html;
+ const sh=document.querySelector('#sheetWrap .sheet');
+ if(sh)sh.scrollTop=0;
+ $('sheetWrap').classList.add('open');
+ sheetOpen=true;
+}
 function closeSheet(){$('sheetWrap').classList.remove('open');sheetOpen=false;pending=null;}
 function confirmSheet(title,body,fn){
  pending=fn;
