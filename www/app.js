@@ -230,7 +230,7 @@ function goTab(t){
  else if(t==='chapters')drawChapters();
  else if(t==='practice')drawPractice();
  else if(t==='mentor')drawMentor();
- else if(t==='settings')drawSettings();
+ else if(t==='settings'){if(typeof resetSettings==='function')resetSettings();drawSettings();}
  show(t);buzz();
 }
 function back(){
@@ -791,7 +791,8 @@ function addRevisit(q,ctx){
 'use strict';
 /* Synapse practice, settings, mentor, drawer, sheets and boot */
 
-let settingsOpen={profile:true,study:true,appearance:true,feedback:true,data:false,about:false};
+let settingsOpen={profile:false,study:false,appearance:false,feedback:false,data:false,about:false};
+function resetSettings(){Object.keys(settingsOpen).forEach(function(k){settingsOpen[k]=false;});}
 
 /* ---------- practice ---------- */
 function drawPractice(){
