@@ -1153,7 +1153,7 @@ async function init(){
  const sp0=$('splash');
  if(sp0){const im=sp0.querySelector('img');if(im)im.onerror=()=>{im.style.display='none';};}
  document.addEventListener('pointerdown',e=>{
-  const t=e.target.closest('button,.tap,.option,.calDay,.chipBtn,.swatch');
+  const t=e.target.closest('button,.tap,.option,.calDay,.chipBtn,.swatch,.groupHead');
   if(t&&!t.disabled){buzz(6);tickSound();}
  },{passive:true});
  setTimeout(()=>{
