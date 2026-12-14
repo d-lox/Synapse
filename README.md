@@ -46,7 +46,7 @@
 
 ## 📸 App Preview
 
-> *Apne phone se app ke 2–3 screenshots lekar repo mein ek `screenshots/` folder bana kar upload kar dena, phir neeche wale links mein file ka naam update kar dena:*
+> * currently under development:*
 
 <div align="center">
   <img src="screenshots/home.png" alt="Home Screen" width="250" />
