@@ -1,281 +1,71 @@
 <!DOCTYPE html>
-<html lang="en" data-bright="dark" data-accent="teal" data-glass="on" data-motion="on">
+<html lang="en" data-theme="dark" data-accent="teal" data-glass="on" data-motion="on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0E1116">
+<meta name="theme-color" content="#070A10">
+<meta name="color-scheme" content="dark light">
 <title>Synapse</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div id="splash" class="splash">
-  <img id="splashLogo" src="img/logo.png" alt="Synapse">
-</div>
-
+<div id="splash" class="splash"><img id="splashLogo" src="img/logo.png" alt="Synapse"></div>
 <div id="shade" class="shade" onclick="closeMenu()"></div>
 
-<aside id="menu" class="drawer" aria-hidden="true">
-  <button class="drawerClose iconBtn" onclick="closeMenu()" aria-label="Close"><span data-icon="close"></span></button>
+<aside id="menu" class="drawer glass" aria-hidden="true"><div id="menuBody"></div></aside>
 
-  <div class="drawerHero">
-    <img src="img/logo.png" alt="" onerror="this.style.display='none'">
-    <div>
-      <h2 id="menuName">Student</h2>
-      <p id="menuGoal">Target not set</p>
-    </div>
-  </div>
-
-  <div class="card countdown">
-    <p class="eyebrow">Days to target</p>
-    <div class="countRow">
-      <div class="bigNum" id="menuDays">0</div>
-      <span class="chip" id="menuDate">Not set</span>
-    </div>
-    <div class="bar"><i id="menuBar"></i></div>
-  </div>
-
-  <div class="stats2">
-    <div class="stat">
-      <p class="eyebrow">Streak</p>
-      <b id="menuStreak">0</b>
-      <span>days</span>
-    </div>
-    <div class="stat">
-      <p class="eyebrow">Opened</p>
-      <b id="menuOpened">0</b>
-      <span>chapters</span>
-    </div>
-  </div>
-
-  <div class="card goal">
-    <p class="eyebrow">Daily goal</p>
-    <div class="row" id="goalTypeRow"></div>
-    <div class="stepper">
-      <button class="iconBtn" onclick="changeDailyGoal(-1)">−</button>
-      <b id="dailyGoalNum">3</b>
-      <button class="iconBtn" onclick="changeDailyGoal(1)">+</button>
-    </div>
-    <div class="bar"><i id="dailyGoalBar"></i></div>
-    <p class="muted" id="dailyGoalText">0 / 3 today</p>
-  </div>
-
-  <div class="drawerLinks">
-    <button onclick="go('settings');closeMenu()"><span data-icon="sliders"></span><b>Settings</b></button>
-    <button onclick="openRevisit();closeMenu()"><span data-icon="refresh"></span><b>Revisit</b></button>
-    <button onclick="openFormulaVault();closeMenu()"><span data-icon="formula"></span><b>Formula vault</b></button>
-    <button onclick="openAbout();closeMenu()"><span data-icon="info"></span><b>About</b></button>
-  </div>
-</aside>
-
-<section id="onboard" class="page">
-  <div class="dots"><i id="dot1"></i><i id="dot2"></i><i id="dot3"></i><i id="dot4"></i></div>
-
-  <div id="ob1" class="obStep">
-    <h1>What are you preparing for?</h1>
-    <p class="sub">Synapse will show the right subjects and depth for your goal.</p>
-    <button class="card tap bigChoice" onclick="pickGoal('neet')"><h2>NEET</h2><p>Physics, Chemistry and Biology</p></button>
-    <button class="card tap bigChoice" onclick="pickGoal('jee')"><h2>JEE</h2><p>Physics and Chemistry</p></button>
-    <button class="card tap bigChoice" onclick="pickGoal('boards')"><h2>Boards</h2><p>Class 11 or 12 NCERT</p></button>
-  </div>
-
-  <div id="ob2" class="obStep hidden">
-    <h1>Class and stream</h1>
-    <p class="sub">Only for Boards students.</p>
-    <div class="card"><p class="eyebrow">Class</p><div class="row" id="classPick"></div></div>
-    <div class="card"><p class="eyebrow">Stream</p><div class="row" id="streamPick"></div></div>
-    <button class="primary" onclick="step(3)">Continue</button>
-    <button class="ghost" onclick="step(1)">Back</button>
-  </div>
-
-  <div id="ob3" class="obStep hidden">
-    <h1>What should we call you?</h1>
-    <p class="sub">Stays offline on this phone.</p>
-    <div class="card"><input id="nameInput" maxlength="20" placeholder="Your name"></div>
-    <button class="primary" onclick="saveName()">Continue</button>
-    <button class="ghost" onclick="step(backFromName())">Back</button>
-  </div>
-
-  <div id="ob4" class="obStep hidden">
-    <h1>Pick your target date</h1>
-    <p class="sub">Synapse will count down inside the menu.</p>
-    <div class="card"><p class="eyebrow">Quick pick</p><div class="row" id="presetDates"></div></div>
-    <div class="card">
-      <p class="eyebrow">Calendar</p>
-      <button class="dateField" id="examDateField" onclick="openCalendar('examDateField','exam')">Choose date</button>
-      <p class="muted" id="datePreview">No date chosen yet.</p>
-    </div>
-    <button class="primary" onclick="finishOnboarding()">Start Synapse</button>
-    <button class="ghost" onclick="step(3)">Back</button>
-  </div>
-</section>
+<section id="onboard" class="page onboard"><div id="onboardBody"></div></section>
 
 <section id="home" class="page">
-  <header class="topBar">
-    <button class="iconBtn logoBtn" onclick="openMenu()" aria-label="Menu">
-      <img src="img/logo.png" alt="" onerror="this.style.display='none'">
-    </button>
-    <div class="greet">
-      <p id="greeting">Good morning</p>
-      <h1 id="homeName">Student</h1>
-    </div>
-    <button class="iconBtn" onclick="pushNav('settings')" aria-label="Settings"><span data-icon="sliders"></span></button>
-  </header>
-
-  <button class="card mentor tap" onclick="openMentor()">
-    <div class="orb"><span class="orbGlow"></span><span data-icon="sparkle"></span></div>
-    <div class="mentorText">
-      <p class="eyebrow">Offline AI</p>
-      <h2>Synapse Mentor</h2>
-      <p>Ask doubts, generate quizzes, check answers.</p>
-    </div>
-    <span class="chev" data-icon="arrowRight"></span>
-  </button>
-
-  <p class="eyebrow pad">Subjects</p>
-  <div id="subjectList"></div>
-
-  <p class="eyebrow pad">Practice mix</p>
-  <div class="card practice">
-    <div>
-      <h2>Mixed revision</h2>
-      <p id="practiceText" class="muted">Open a chapter first.</p>
-    </div>
-    <button class="primary small" onclick="startPracticeMix()">Start</button>
-  </div>
-
-  <p class="footer">Build <span id="buildNum">-</span></p>
+  <div id="homeTop"></div>
+  <div id="homeBody"></div>
 </section>
 
 <section id="chapters" class="page">
-  <header class="topBar">
-    <button class="iconBtn" onclick="back()" aria-label="Back"><span data-icon="back"></span></button>
-    <div class="headTitle"><h1 id="subjectTitle">Subject</h1><p id="subjectMeta">Chapters</p></div>
-    <button class="iconBtn" onclick="pushNav('settings')" aria-label="Settings"><span data-icon="sliders"></span></button>
-  </header>
-  <div class="card" id="classTabsCard"><p class="eyebrow">Class</p><div class="row" id="classTabs"></div></div>
-  <div id="chapterList"></div>
+  <div id="chaptersTop"></div>
+  <div id="chaptersBody"></div>
 </section>
 
-<section id="hub" class="page">
-  <header class="topBar">
-    <button class="iconBtn" onclick="back()" aria-label="Back"><span data-icon="back"></span></button>
-    <div class="headTitle"><h1 id="chapterTitle">Chapter</h1><p id="chapterMeta">Choose a mode</p></div>
-    <button class="iconBtn" onclick="toggleBookmark()" aria-label="Bookmark"><span data-icon="star" id="bmIcon"></span></button>
-  </header>
-  <div class="grid2" id="modeList"></div>
+<section id="hub" class="page noDock">
+  <div id="hubTop"></div>
+  <div id="hubBody"></div>
 </section>
 
-<section id="mode" class="page">
-  <header class="topBar">
-    <button class="iconBtn" onclick="back()" aria-label="Back"><span data-icon="back"></span></button>
-    <div class="headTitle"><h1 id="modeTitle">Mode</h1><p id="modeMeta">Chapter</p></div>
-    <button class="iconBtn" onclick="pushNav('settings')" aria-label="Settings"><span data-icon="sliders"></span></button>
-  </header>
+<section id="mode" class="page noDock">
+  <div id="modeTop"></div>
   <div id="modeBody"></div>
 </section>
 
-<section id="settings" class="page">
-  <header class="topBar">
-    <button class="iconBtn" onclick="back()" aria-label="Back"><span data-icon="back"></span></button>
-    <div class="headTitle"><h1>Settings</h1><p>Make Synapse yours</p></div>
-    <span class="iconBtn hidden"></span>
-  </header>
-
-  <div class="accordion" data-key="profile">
-    <button class="accHead" onclick="toggleAcc('profile')"><b>Profile</b><span class="chev" data-icon="chevron"></span></button>
-    <div class="accBody">
-      <input id="setName" placeholder="Your name">
-      <p class="eyebrow">Goal</p><div class="row" id="setGoal"></div>
-      <div id="boardSettings" class="hidden">
-        <p class="eyebrow pad">Class</p><div class="row" id="setClass"></div>
-        <p class="eyebrow pad">Stream</p><div class="row" id="setStream"></div>
-      </div>
-      <p class="eyebrow pad">Target date</p>
-      <button class="dateField" id="setExamField" onclick="openCalendar('setExamField','exam2')">Choose date</button>
-      <button class="primary small" onclick="saveProfile()">Save profile</button>
-    </div>
-  </div>
-
-  <div class="accordion" data-key="appearance">
-    <button class="accHead" onclick="toggleAcc('appearance')"><b>Appearance</b><span class="chev" data-icon="chevron"></span></button>
-    <div class="accBody">
-      <p class="eyebrow">Mode</p><div class="row" id="brightRow"></div>
-      <p class="eyebrow pad">Accent colour</p><div class="swatches" id="accentRow"></div>
-      <p class="eyebrow pad">Glass effect</p><div class="row" id="glassRow"></div>
-      <div id="glassBox">
-        <p class="eyebrow pad">Transparency</p>
-        <input type="range" min="3" max="18" id="glassOp">
-        <p class="muted small" id="glassOpText">—</p>
-      </div>
-      <p class="eyebrow pad">Font size</p>
-      <input type="range" min="13" max="22" id="fontSlider">
-      <p class="muted small" id="fontText">—</p>
-    </div>
-  </div>
-
-  <div class="accordion" data-key="motion">
-    <button class="accHead" onclick="toggleAcc('motion')"><b>Motion and feedback</b><span class="chev" data-icon="chevron"></span></button>
-    <div class="accBody">
-      <p class="eyebrow">Animations</p><div class="row" id="motionRow"></div>
-      <p class="eyebrow pad">Haptics</p><div class="row" id="hapticRow"></div>
-    </div>
-  </div>
-
-  <div class="accordion" data-key="backup">
-    <button class="accHead" onclick="toggleAcc('backup')"><b>Backup</b><span class="chev" data-icon="chevron"></span></button>
-    <div class="accBody">
-      <p class="muted small">Copy this text before updates. Paste it back to restore.</p>
-      <textarea id="backupText" readonly></textarea>
-      <button class="primary small" onclick="copyBackup()">Copy backup</button>
-      <button class="ghost" onclick="toggleRestore()">Restore from backup</button>
-      <div id="restoreBox" class="hidden">
-        <textarea id="restoreText" placeholder="Paste backup here"></textarea>
-        <button class="primary small" onclick="askRestore()">Restore now</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="accordion" data-key="about">
-    <button class="accHead" onclick="toggleAcc('about')"><b>About</b><span class="chev" data-icon="chevron"></span></button>
-    <div class="accBody">
-      <p>Synapse is a private, offline revision app for NEET, JEE and Class 11–12 Boards.</p>
-      <p class="muted small">No ads, no accounts, no analytics. Your data stays on this phone.</p>
-      <p class="muted small">Build <span id="aboutBuild">-</span></p>
-    </div>
-  </div>
-
-  <div class="accordion danger" data-key="danger">
-    <button class="accHead" onclick="toggleAcc('danger')"><b>Danger zone</b><span class="chev" data-icon="chevron"></span></button>
-    <div class="accBody">
-      <p class="muted small">Copy a backup first.</p>
-      <button class="ghost" onclick="askReset()">Reset everything</button>
-    </div>
-  </div>
+<section id="practice" class="page">
+  <div id="practiceTop"></div>
+  <div id="practiceBody"></div>
 </section>
 
-<div id="confirmSheet" class="sheet"><div class="sheetInner">
-  <h2 id="confirmTitle">Are you sure?</h2>
-  <p id="confirmBody" class="muted"></p>
-  <div class="grid2">
-    <button onclick="closeConfirm()">Cancel</button>
-    <button class="primary small" id="confirmOk">Confirm</button>
-  </div>
-</div></div>
+<section id="settings" class="page">
+  <div id="settingsTop"></div>
+  <div id="settingsBody"></div>
+</section>
 
-<div id="calSheet" class="sheet"><div class="sheetInner">
-  <div class="calHead">
-    <button class="iconBtn" onclick="calMove(-1)"><span data-icon="back"></span></button>
-    <h2 id="calTitle">Month</h2>
-    <button class="iconBtn" onclick="calMove(1)"><span data-icon="arrowRight"></span></button>
+<section id="mentor" class="page">
+  <div id="mentorTop"></div>
+  <div id="mentorBody"></div>
+</section>
+
+<nav id="dock" class="dock glass">
+  <button data-tab="home" onclick="goTab('home')" aria-label="Home"><span data-ic="home"></span><b>Home</b></button>
+  <button data-tab="chapters" onclick="goTab('chapters')" aria-label="Chapters"><span data-ic="layers"></span><b>Chapters</b></button>
+  <button data-tab="practice" onclick="goTab('practice')" aria-label="Tests"><span data-ic="play"></span><b>Tests</b></button>
+  <button data-tab="mentor" onclick="goTab('mentor')" aria-label="Mentor"><span data-ic="sparkle"></span><b>Mentor</b></button>
+  <button data-tab="settings" onclick="goTab('settings')" aria-label="Settings"><span data-ic="sliders"></span><b>Settings</b></button>
+</nav>
+
+<div id="sheetWrap" class="sheetWrap" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet glass">
+    <div class="handle"></div>
+    <div id="sheetBody"></div>
   </div>
-  <div class="calWeek"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-  <div id="calGrid" class="calGrid"></div>
-  <div class="grid2">
-    <button onclick="closeCal()">Cancel</button>
-    <button class="primary small" onclick="calToday()">Today</button>
-  </div>
-</div></div>
+</div>
 
 <div id="toast" class="toast"></div>
 
