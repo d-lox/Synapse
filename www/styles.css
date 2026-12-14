@@ -1,4 +1,4 @@
-root{
+:root{
   --bg:#070A10;--bg2:#0B0F17;--text:#F4F7FC;--dim:#98A2B6;
   --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
   --surface:#111620;--surface2:#171E2A;
@@ -256,4 +256,3 @@ html[data-theme="light"] .toast{background:#101827}
 .splash.gone{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes logoIn{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
-```
