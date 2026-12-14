@@ -780,6 +780,8 @@ function addRevisit(q,ctx){
 'use strict';
 /* Synapse practice, settings, mentor, drawer, sheets and boot */
 
+let settingsOpen={appearance:true,feedback:true,study:true,profile:true,data:false,about:false};
+
 /* ---------- practice ---------- */
 function drawPractice(){
  const tests=S.tests||[];
@@ -937,47 +939,54 @@ function togglePref(key){
 function drawSettings(){
  $('settingsTop').innerHTML=logoBar('Settings',goalLine(),'');
  let h='';
- h+='<div class="group"><p class="groupTitle">Appearance</p><div class="groupCard">';
- h+='<div class="rowItem column"><b>Theme</b><div class="segmented tight" style="margin-top:8px">'+[['dark','Dark'],['light','Light']].map(x=>'<button class="'+(S.prefs.theme===x[0]?'active':'')+'" onclick="setTheme(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
- h+='<div class="rowItem column"><b>Accent</b><div class="swatches" style="margin-top:10px">'+ACCENTS.map(a=>'<button class="swatch '+(S.prefs.accent===a?'active':'')+'" style="--sw:'+ACCENT_HEX[a]+'" onclick="setAccent(\''+a+'\')"></button>').join('')+'</div></div>';
- h+=switchRow('glass','Liquid glass','Frosted dock, bars and sheets');
- h+='<div class="rowItem column"><b>Glass transparency</b><small>From fully clear to softly frosted</small><div class="rangeWrap"><input type="range" min="0" max="100" value="'+S.prefs.glassOp+'" '+(S.prefs.glass==='on'?'':'disabled')+' oninput="setGlassOp(this.value)"><span id="glassVal">'+S.prefs.glassOp+'%</span></div></div>';
- h+='<div class="rowItem column"><b>Font size</b><small>Comfortable reading</small><div class="rangeWrap"><input type="range" min="14" max="20" value="'+S.prefs.font+'" oninput="setFont(this.value)"><span id="fontVal">'+S.prefs.font+'px</span></div></div>';
- h+=switchRow('motion','Reduce motion','Turn off transitions and animations');
- h+='</div></div>';
+ let b='';
+ b+='<div class="rowItem column"><b>Theme</b><div class="segmented tight" style="margin-top:8px">'+[['dark','Dark'],['light','Light']].map(x=>'<button class="'+(S.prefs.theme===x[0]?'active':'')+'" onclick="setTheme(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
+ b+='<div class="rowItem column"><b>Accent</b><div class="swatches" style="margin-top:10px">'+ACCENTS.map(a=>'<button class="swatch '+(S.prefs.accent===a?'active':'')+'" style="--sw:'+ACCENT_HEX[a]+'" onclick="setAccent(\''+a+'\')"></button>').join('')+'</div></div>';
+ b+=switchRow('glass','Liquid glass','Frosted dock, bars and sheets');
+ b+='<div class="rowItem column"><b>Glass transparency</b><small>From fully clear to softly frosted</small><div class="rangeWrap"><input type="range" min="0" max="100" value="'+S.prefs.glassOp+'" '+(S.prefs.glass==='on'?'':'disabled')+' oninput="setGlassOp(this.value)"><span id="glassVal">'+S.prefs.glassOp+'%</span></div></div>';
+ b+='<div class="rowItem column"><b>Font size</b><small>Comfortable reading</small><div class="rangeWrap"><input type="range" min="14" max="20" value="'+S.prefs.font+'" oninput="setFont(this.value)"><span id="fontVal">'+S.prefs.font+'px</span></div></div>';
+ b+=switchRow('motion','Reduce motion','Turn off transitions and animations');
+ h+=groupBlock('appearance','Appearance',b);
 
- h+='<div class="group"><p class="groupTitle">Feedback</p><div class="groupCard">';
- h+=switchRow('haptics','Haptics','A small vibration on taps');
- h+=switchRow('sound','Touch sound','A quiet click on buttons');
- h+='</div></div>';
+ b='';
+ b+=switchRow('haptics','Haptics','A small vibration on taps');
+ b+=switchRow('sound','Touch sound','A quiet click on buttons');
+ h+=groupBlock('feedback','Feedback',b);
 
- h+='<div class="group"><p class="groupTitle">Study</p><div class="groupCard">';
- h+='<div class="rowItem"><div class="grow"><b>Daily target</b><small>Chapters per day</small></div><div class="stepper"><button onclick="stepTarget(-1)">-</button><b>'+S.daily.target+'</b><button onclick="stepTarget(1)">+</button></div></div>';
- h+='<div class="rowItem"><div class="grow"><b>Exam date</b><small>'+esc(pretty(S.profile.exam))+' · '+esc(mdText(daysLeft()))+'</small></div><button class="dateChip" onclick="openDateSheet()">'+I.cal+' Edit</button></div>';
- h+='<div class="rowItem column"><b>Target exam</b><div class="segmented tight" style="margin-top:8px">'+[['neet','NEET'],['jee','JEE'],['boards','Boards'],['iat','IAT']].map(x=>'<button class="'+(S.profile.goal===x[0]?'active':'')+'" onclick="setGoal(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
+ b='';
+ b+='<div class="rowItem"><div class="grow"><b>Daily target</b><small>Chapters per day</small></div><div class="stepper"><button onclick="stepTarget(-1)">-</button><b>'+S.daily.target+'</b><button onclick="stepTarget(1)">+</button></div></div>';
+ b+='<div class="rowItem"><div class="grow"><b>Exam date</b><small>'+esc(pretty(S.profile.exam))+' · '+esc(mdText(daysLeft()))+'</small></div><button class="dateChip" onclick="openDateSheet()">'+I.cal+' Edit</button></div>';
+ b+='<div class="rowItem column"><b>Target exam</b><div class="segmented tight" style="margin-top:8px">'+[['neet','NEET'],['jee','JEE'],['boards','Boards'],['iat','IAT']].map(x=>'<button class="'+(S.profile.goal===x[0]?'active':'')+'" onclick="setGoal(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
  if(S.profile.goal==='boards'){
-  h+='<div class="rowItem column"><b>Class</b><div class="segmented tight" style="margin-top:8px">'+[['11','Class 11'],['12','Class 12']].map(x=>'<button class="'+(S.profile.cls===x[0]?'active':'')+'" onclick="setBoardClass(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
-  h+='<div class="rowItem column"><b>Stream</b><div class="segmented tight" style="margin-top:8px">'+[['pcm','PCM'],['pcb','PCB'],['pcmb','PCMB']].map(x=>'<button class="'+(S.profile.stream===x[0]?'active':'')+'" onclick="setStream(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
+  b+='<div class="rowItem column"><b>Class</b><div class="segmented tight" style="margin-top:8px">'+[['11','Class 11'],['12','Class 12']].map(x=>'<button class="'+(S.profile.cls===x[0]?'active':'')+'" onclick="setBoardClass(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
+  b+='<div class="rowItem column"><b>Stream</b><div class="segmented tight" style="margin-top:8px">'+[['pcm','PCM'],['pcb','PCB'],['pcmb','PCMB']].map(x=>'<button class="'+(S.profile.stream===x[0]?'active':'')+'" onclick="setStream(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
  }
- h+='</div></div>';
+ h+=groupBlock('study','Study',b);
 
- h+='<div class="group"><p class="groupTitle">Profile</p><div class="groupCard">';
- h+='<div class="rowItem column"><b>Name</b><input id="setName" value="'+esc(S.profile.name)+'" maxlength="24" style="margin-top:8px"><button class="primary small" style="margin-top:10px" onclick="saveName()">Save name</button></div>';
- h+='</div></div>';
+ b='';
+ b+='<div class="rowItem column"><b>Name</b><input id="setName" value="'+esc(S.profile.name)+'" maxlength="24" style="margin-top:8px"><button class="primary small" style="margin-top:10px" onclick="saveName()">Save name</button></div>';
+ h+=groupBlock('profile','Profile',b);
 
- h+='<div class="group"><p class="groupTitle">Data</p><div class="groupCard">';
- h+='<div class="rowItem"><div class="grow"><b>Backup progress</b><small>Copy a text backup</small></div><button class="iconBtn" onclick="openBackup()">'+I.download+'</button></div>';
- h+='<div class="rowItem"><div class="grow"><b>Restore backup</b><small>Paste a previous backup</small></div><button class="iconBtn" onclick="openRestore()">'+I.upload+'</button></div>';
- h+='<div class="rowItem danger"><div class="grow"><b>Reset everything</b><small>Delete all progress on this phone</small></div><button class="iconBtn" onclick="askReset()">'+I.trash+'</button></div>';
- h+='</div></div>';
+ b='';
+ b+='<div class="rowItem"><div class="grow"><b>Backup progress</b><small>Copy a text backup</small></div><button class="iconBtn" onclick="openBackup()">'+I.download+'</button></div>';
+ b+='<div class="rowItem"><div class="grow"><b>Restore backup</b><small>Paste a previous backup</small></div><button class="iconBtn" onclick="openRestore()">'+I.upload+'</button></div>';
+ b+='<div class="rowItem danger"><div class="grow"><b>Reset everything</b><small>Delete all progress on this phone</small></div><button class="iconBtn" onclick="askReset()">'+I.trash+'</button></div>';
+ h+=groupBlock('data','Data',b);
 
- h+='<div class="group"><p class="groupTitle">About</p><div class="groupCard">';
- h+='<div class="rowItem"><div class="grow"><b>Synapse</b><small>Offline revision for NEET, JEE, Boards and IAT</small></div><span class="badge">v'+esc(BUILD)+'</span></div>';
- h+='<div class="rowItem" onclick="openAbout()"><div class="grow"><b>About this build</b><small>Version, storage and credits</small></div><div class="chev">'+I.arrow+'</div></div>';
- h+='</div></div>';
+ b='';
+ b+='<div class="rowItem"><div class="grow"><b>Synapse</b><small>Offline revision for NEET, JEE, Boards and IAT</small></div><span class="badge">v'+esc(BUILD)+'</span></div>';
+ b+='<div class="rowItem" onclick="openAbout()"><div class="grow"><b>About this build</b><small>Version, storage and credits</small></div><div class="chev">'+I.arrow+'</div></div>';
+ h+=groupBlock('about','About',b);
+
  h+='<p class="footer">Made for focused, offline study.</p>';
  $('settingsBody').innerHTML=h;
 }
+function groupBlock(key,title,body){
+ return '<details class="group" '+(settingsOpen[key]!==false?'open':'')+' ontoggle="setGroupOpen(\''+key+'\',this.open)">'+
+  '<summary class="groupHead"><span class="groupTitle">'+esc(title)+'</span><span class="groupChev">'+I.chev+'</span></summary>'+
+  '<div class="groupCard">'+body+'</div></details>';
+}
+function setGroupOpen(key,on){settingsOpen[key]=!!on;}
 function setTheme(t){S.prefs.theme=t;store();paint();drawSettings();buzz();}
 function setAccent(a){S.prefs.accent=a;store();paint();drawSettings();buzz();}
 function setGlassOp(v){S.prefs.glassOp=+v;store();paint();const el=$('glassVal');if(el)el.textContent=v+'%';}
