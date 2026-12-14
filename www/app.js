@@ -1,566 +1,1149 @@
-var $=function(id){return document.getElementById(id)};
+'use strict';
+/* Synapse core: storage, progress, navigation, onboarding, home, chapters, hub */
 
-var SAVE_KEY="synapse.save";
-var SCHEMA=4;
+const $ = id => document.getElementById(id);
+const KEY = 'synapse.save';
+const SCHEMA = 5;
+let BUILD = '1.0.0';
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ACCENTS = ['teal','blue','purple','green','coral','yellow'];
+const ACCENT_HEX = {teal:'#7CF3E3',blue:'#7DA7FF',purple:'#C39BFF',green:'#7CF3A6',coral:'#FF9A7A',yellow:'#FFD66B'};
 
-var ICONS={
-  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
-  arrowRight:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
-  sliders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h7M15 7h5"/><circle cx="13" cy="7" r="2"/><path d="M4 12h2M10 12h10"/><circle cx="8" cy="12" r="2"/><path d="M4 17h12M20 17h0"/><circle cx="18" cy="17" r="2"/></svg>',
-  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-  chevron:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
-  sparkle:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6L12 2z"/></svg>',
-  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 6 6.2.6-4.7 4.2 1.4 6.2L12 16.8 6.3 20l1.4-6.2L3 9.6 9.2 9z"/></svg>',
-  starFill:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.8 6 6.2.6-4.7 4.2 1.4 6.2L12 16.8 6.3 20l1.4-6.2L3 9.6 9.2 9z"/></svg>',
-  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>',
-  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8L20 9"/><path d="M20 4v5h-5"/></svg>',
-  formula:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20c-2 0-3-1-3-3V8a3 3 0 0 1 3-3h1"/><path d="M6 12h9"/></svg>',
-  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4z"/><path d="M4 16a4 4 0 0 1 4-4h10"/></svg>',
-  topics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 14l9 5 9-5"/><path d="M3 10l9 5 9-5"/></svg>',
-  cards:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M7 7V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-3"/></svg>',
-  play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 11v2M6 12h2M15 11h.01M18 13h.01"/></svg>',
-  lab:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a3 3 0 0 0 3 5h8a3 3 0 0 0 3-5l-5-9V3"/></svg>',
-  test:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg>',
-  bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 1 4 10.5c-1 1-1.5 2-1.5 3.5h-5c0-1.5-.5-2.5-1.5-3.5A6 6 0 0 1 12 3z"/></svg>'
+const I = {
+home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5"/></svg>',
+play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 11v2M6 12h2M15 11h.01M18 13h.01"/></svg>',
+sparkle:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2Z"/><path d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9L19 14Z"/></svg>',
+sliders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h7M15 7h5"/><circle cx="13" cy="7" r="2"/><path d="M4 12h2M10 12h10"/><circle cx="8" cy="12" r="2"/><path d="M4 17h12"/><circle cx="18" cy="17" r="2"/></svg>',
+back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 6 6.2.6-4.7 4.2 1.4 6.2L12 16.8 6.3 20l1.4-6.2L3 9.6 9.2 9z"/></svg>',
+starFill:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.8 6 6.2.6-4.7 4.2 1.4 6.2L12 16.8 6.3 20l1.4-6.2L3 9.6 9.2 9z"/></svg>',
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4z"/><path d="M4 16a4 4 0 0 1 4-4h10"/></svg>',
+topics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 14l9 5 9-5"/><path d="M3 10l9 5 9-5"/></svg>',
+cards:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M7 7V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-3"/></svg>',
+formula:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20c-2 0-3-1-3-3V8a3 3 0 0 1 3-3h1"/><path d="M6 12h9"/></svg>',
+test:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg>',
+lab:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a3 3 0 0 0 3 5h8a3 3 0 0 0 3-5l-5-9V3"/></svg>',
+bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 1 4 10.5c-1 1-1.5 2-1.5 3.5h-5c0-1.5-.5-2.5-1.5-3.5A6 6 0 0 1 12 3z"/></svg>',
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.5 0-3.5-2.5-5.5-3.5-8.5-.4-1.2-1.5-2-2.5-2 0 3-1 4.5-2.5 6C9 12.5 8 11 8 9c-1.3 1.6-3 3.6-3 6.5C5 19.3 8 22 12 22z"/></svg>',
+chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>',
+refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8L20 9"/><path d="M20 4v5h-5"/></svg>',
+info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>',
+trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></svg>',
+download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>',
+upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M4 4h16"/></svg>',
+target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
+lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'
 };
 
-var SUBJ_ICON={
-  physics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>',
-  chemistry:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a3 3 0 0 0 3 5h8a3 3 0 0 0 3-5l-5-9V3"/></svg>',
-  biology:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c6-2 10-6 16-16"/><path d="M4 20c0-6 2-10 8-12"/><path d="M12 8c6 0 8 2 8 8"/></svg>',
-  maths:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l4-4 4 4M4 8v12M12 4h8M20 4v16h-8"/></svg>'
+const SUBJ_ICON = {
+physics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>',
+chemistry:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a3 3 0 0 0 3 5h8a3 3 0 0 0 3-5l-5-9V3"/></svg>',
+biology:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c6-2 10-6 16-16"/><path d="M4 20c0-6 2-10 8-12"/><path d="M12 8c6 0 8 2 8 8"/></svg>',
+maths:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l4-4 4 4M4 8v12M12 4h8M20 4v16h-8"/></svg>'
 };
 
-var ACCENTS=["coral","orange","yellow","green","teal","blue","purple"];
-var ACCENT_HEX={coral:"#FF8A65",orange:"#FFB454",yellow:"#FFD54F",green:"#7CF3A6",teal:"#7CF3E3",blue:"#7DA7FF",purple:"#B388FF"};
+let INDEX=null, CACHE={}, S=null;
+let V='home', stack=[{v:'home'}];
+let cur={sub:'physics',cls:'12',ch:null,topic:null,mode:''};
+let quiz=null, tick=null, flash=null, to={count:10,limit:0};
+let modeReq=0;
+let sheetOpen=false, menuOpen=false, lastBack=0, pending=null;
+let ob={step:1,name:'',goal:'',cls:'12',stream:'pcb',exam:''};
+let builder={list:[],sel:null,count:10,limit:0};
 
-var blankSave={
-  schema:SCHEMA, done:false,
-  profile:{name:"",goal:"",cls:"12",stream:"pcb",exam:""},
-  prefs:{bright:"dark",accent:"teal",glass:"on",glassOp:8,font:16,motion:"on",haptics:"on"},
-  daily:{type:"chapters",target:3},
-  today:{date:"",chapters:0,questions:0,cards:0,minutes:0},
-  streak:{last:"",count:0},
-  progress:{chapters:{},answers:{},bookmarks:{}},
-  revisit:[],
-  meta:{aboutRead:false, accOpen:{profile:true}}
-};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function today(){const d=new Date();return fmtDate(d);}
+function fmtDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function pretty(s){if(!s)return 'Not set';const p=String(s).split('-');if(p.length!==3)return s;return parseInt(p[2],10)+' '+MONTHS[parseInt(p[1],10)-1]+' '+p[0];}
+function plusMonths(n){const d=new Date();d.setMonth(d.getMonth()+n);return fmtDate(d);}
+function greet(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening';}
+function mmss(s){s=Math.max(0,s|0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 
-function clone(o){return JSON.parse(JSON.stringify(o))}
-
-function migrate(old){
-  var n=clone(blankSave);
-  if(!old||typeof old!=="object")return n;
-  n.done=!!old.done;
-  n.profile=Object.assign(n.profile,old.profile||{});
-  if(old.prefs){
-    n.prefs.bright=old.prefs.bright||n.prefs.bright;
-    n.prefs.motion=old.prefs.motion||n.prefs.motion;
-    n.prefs.haptics=old.prefs.haptics||n.prefs.haptics;
-    if(old.prefs.accent)n.prefs.accent=old.prefs.accent;
-    if(old.prefs.glass)n.prefs.glass=old.prefs.glass;
-    if(old.prefs.glassOp)n.prefs.glassOp=old.prefs.glassOp;
-    if(old.prefs.font){var f=parseInt(old.prefs.font,10);if(f>=13&&f<=22)n.prefs.font=f;}
-  }
-  n.daily=Object.assign(n.daily,old.daily||{});
-  n.today=Object.assign(n.today,old.today||{});
-  n.streak=Object.assign(n.streak,old.streak||{});
-  n.progress=Object.assign(n.progress,old.progress||{});
-  n.progress.chapters=n.progress.chapters||{};
-  n.progress.answers=n.progress.answers||{};
-  n.progress.bookmarks=n.progress.bookmarks||{};
-  n.revisit=old.revisit||[];
-  n.meta=Object.assign(n.meta,old.meta||{});
-  n.meta.accOpen=n.meta.accOpen||{profile:true};
-  n.schema=SCHEMA;
-  return n;
+function blank(){return {
+ schema:SCHEMA, done:false,
+ profile:{name:'',goal:'',cls:'12',stream:'pcb',exam:''},
+ prefs:{theme:'dark',accent:'teal',glass:'on',glassOp:40,font:16,motion:'on',haptics:'on',sound:'on'},
+ daily:{type:'chapters',target:3},
+ today:{date:'',chapters:0,questions:0,cards:0,minutes:0},
+ streak:{last:'',count:0,best:0},
+ progress:{chapters:{},answers:{},bookmarks:{}},
+ tests:[], revisit:[], meta:{}, last:{sub:'physics',cls:'12',chapter:''}
+};}
+function fixCP(p){
+ const b={opened:'',visits:0,summary:0,formula:0,topics:{},cards:{},topicTotal:0,cardTotal:0,test:{attempts:0,best:0,last:0,correct:0,total:0}};
+ if(!p||typeof p!=='object')return b;
+ return Object.assign(b,p,{topics:Object.assign({},p.topics||{}),cards:Object.assign({},p.cards||{}),test:Object.assign(b.test,p.test||{})});
 }
-
-function loadSave(){
-  try{var raw=localStorage.getItem(SAVE_KEY);if(!raw)return clone(blankSave);return migrate(JSON.parse(raw));}
-  catch(e){return clone(blankSave);}
+function migrate(o){
+ const n=blank();
+ if(!o||typeof o!=='object')return n;
+ n.done=!!o.done;
+ if(o.profile)n.profile=Object.assign(n.profile,o.profile);
+ if(o.prefs){
+  const p=o.prefs;
+  n.prefs.theme=p.theme||p.bright||n.prefs.theme;
+  ['accent','glass','motion','haptics','sound'].forEach(k=>{if(p[k]!=null)n.prefs[k]=p[k];});
+  if(p.glassOp!=null)n.prefs.glassOp=Math.max(0,Math.min(100,+p.glassOp||0));
+  if(p.font)n.prefs.font=Math.max(14,Math.min(20,+p.font||16));
+ }
+ if(!['dark','light'].includes(n.prefs.theme))n.prefs.theme='dark';
+ if(!ACCENTS.includes(n.prefs.accent))n.prefs.accent='teal';
+ if(o.daily)n.daily=Object.assign(n.daily,o.daily);
+ if(o.today)n.today=Object.assign(n.today,o.today);
+ if(o.streak)n.streak=Object.assign(n.streak,o.streak);
+ if(o.progress){
+  n.progress.answers=Object.assign({},o.progress.answers||{});
+  n.progress.bookmarks=Object.assign({},o.progress.bookmarks||{});
+  const ch=o.progress.chapters||{};
+  Object.keys(ch).forEach(k=>{n.progress.chapters[k]=fixCP(ch[k]);});
+ }
+ n.tests=Array.isArray(o.tests)?o.tests.slice(0,40):[];
+ n.revisit=Array.isArray(o.revisit)?o.revisit:[];
+ n.meta=Object.assign({},o.meta||{});
+ n.last=Object.assign(n.last,o.last||{});
+ n.schema=SCHEMA;
+ return n;
 }
-var S=loadSave();
-function store(){localStorage.setItem(SAVE_KEY,JSON.stringify(S));}
-
-var INDEX=null, topicCache={}, current={subject:"",classNo:"",chapter:null,topic:null,mode:""}, testState={questions:[],i:0,score:0}, cardState={cards:[],i:0,show:false};
-var navStack=["home"], lastExit=0;
-
-function go(id){
-  if(navStack[navStack.length-1]!==id)navStack.push(id);
-  show(id);
-}
-function pushNav(id){ go(id); }
-function replaceNav(id){ navStack[navStack.length-1]=id; show(id); }
-function back(){
-  if($("menu").classList.contains("open")){closeMenu();return;}
-  if(document.querySelector(".sheet.open")){document.querySelectorAll(".sheet.open").forEach(function(s){s.classList.remove("open");});return;}
-  if(navStack.length>1){navStack.pop();show(navStack[navStack.length-1]);return;}
-  if(navStack[0]!=="home"){navStack=["home"];show("home");return;}
-  var now=Date.now();
-  if(now-lastExit<2000){try{if(window.Capacitor&&window.Capacitor.Plugins.App)window.Capacitor.Plugins.App.exitApp();}catch(e){}return;}
-  lastExit=now;
-  toast("Press back again to exit");
-}
-function show(id){
-  document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active");});
-  var el=$(id);if(el)el.classList.add("active");
-  window.scrollTo(0,0);
-  if(id==="home")drawHome();
-  if(id==="settings")drawSettings();
-  if(id==="chapters")drawChapters();
-}
-
-function buzz(ms){
-  if(!S.prefs||S.prefs.haptics!=="on")return;
-  try{var h=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(h&&h.impact){h.impact({style:(ms||8)>=24?"MEDIUM":"LIGHT"});return;}}catch(e){}
-  if(navigator.vibrate)navigator.vibrate(ms||10);
-}
-function toast(t){$("toast").textContent=t;$("toast").classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(function(){$("toast").classList.remove("show");},2200);}
-function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-function esc(s){return String(s||"").replace(/[<>&]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;"}[c];});}
-function pretty(d){if(!d)return "-";var p=d.split("-");if(p.length!==3)return d;var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return parseInt(p[2],10)+" "+m[parseInt(p[1],10)-1]+" "+p[0];}
+function load(){try{const raw=localStorage.getItem(KEY);return raw?migrate(JSON.parse(raw)):blank();}catch(e){return blank();}}
+S=load();
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
 function paint(){
-  var h=document.documentElement;
-  h.setAttribute("data-bright",S.prefs.bright);
-  h.setAttribute("data-accent",S.prefs.accent);
-  h.setAttribute("data-glass",S.prefs.glass);
-  h.setAttribute("data-motion",S.prefs.motion);
-  h.style.setProperty("--font",S.prefs.font+"px");
-  h.style.setProperty("--glass-fill",(S.prefs.glassOp/100).toFixed(3));
+ const h=document.documentElement;
+ h.setAttribute('data-theme',S.prefs.theme);
+ h.setAttribute('data-accent',S.prefs.accent);
+ h.setAttribute('data-glass',S.prefs.glass);
+ h.setAttribute('data-motion',S.prefs.motion);
+ h.style.setProperty('--font',S.prefs.font+'px');
+ h.style.setProperty('--glass-alpha',(S.prefs.glassOp/100*0.55).toFixed(3));
+ const m=document.querySelector('meta[name="theme-color"]');
+ if(m)m.setAttribute('content',S.prefs.theme==='light'?'#EEF2F8':'#070A10');
 }
-
-function fillIcons(root){
-  (root||document).querySelectorAll("[data-icon]").forEach(function(el){
-    var k=el.getAttribute("data-icon");if(ICONS[k])el.innerHTML=ICONS[k];
-  });
-}
-
 function bootDay(){
-  var t=today();
-  if(S.today.date!==t)S.today={date:t,chapters:0,questions:0,cards:0,minutes:0};
-  if(S.streak.last!==t){
-    var y=new Date();y.setDate(y.getDate()-1);
-    var yt=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
-    S.streak.count=(S.streak.last===yt?(S.streak.count||0)+1:1);
-    S.streak.last=t;
-  }
-  store();
+ const t=today();
+ if(S.today.date!==t)S.today={date:t,chapters:0,questions:0,cards:0,minutes:0};
+ if(S.streak.last!==t){
+  const y=new Date();y.setDate(y.getDate()-1);
+  S.streak.count=(S.streak.last===fmtDate(y)?(S.streak.count||0)+1:1);
+  S.streak.last=t;
+  S.streak.best=Math.max(S.streak.best||0,S.streak.count);
+ }
+ store();
+}
+function daysLeft(){
+ if(!S.profile.exam)return 0;
+ const a=new Date(today()+'T00:00:00'),b=new Date(S.profile.exam+'T00:00:00');
+ return Math.round((b-a)/86400000);
+}
+function mdText(n){if(n<0)return 'Target date has passed';if(n===0)return 'Exam is today';return Math.floor(n/30)+' mo '+(n%30)+' d left';}
+
+function goalName(){const g=S.profile.goal;return g==='neet'?'NEET':g==='jee'?'JEE':g==='boards'?'Boards':g==='iat'?'IAT':'Set your goal';}
+function goalLine(){
+ if(S.profile.goal==='boards')return 'Boards · Class '+S.profile.cls+' · '+S.profile.stream.toUpperCase();
+ if(S.profile.goal==='iat')return 'IAT · PCMB';
+ return goalName()+(S.profile.goal?' · Class 12':'');
+}
+function subjects(){
+ const g=S.profile.goal;
+ if(g==='jee')return ['physics','chemistry','maths'];
+ if(g==='neet')return ['physics','chemistry','biology'];
+ if(g==='iat')return ['physics','chemistry','biology','maths'];
+ if(g==='boards'){
+  if(S.profile.stream==='pcm')return ['physics','chemistry','maths'];
+  if(S.profile.stream==='pcb')return ['physics','chemistry','biology'];
+  return ['physics','chemistry','biology','maths'];
+ }
+ return ['physics','chemistry','biology'];
+}
+function classList(){return S.profile.goal==='boards'?[S.profile.cls]:['11','12'];}
+function getSubject(k){return ((INDEX&&INDEX.subjects)||[]).find(s=>s.key===k)||null;}
+function subjectName(k){const s=getSubject(k);return s?s.name:(k.charAt(0).toUpperCase()+k.slice(1));}
+function chapters(sub,cls){const s=getSubject(sub);return s&&s.classes&&s.classes[cls]?s.classes[cls]:[];}
+function chapterKey(sub,cls,ch){return sub+'|'+cls+'|'+(typeof ch==='string'?ch:ch.id);}
+function byKey(k){const p=String(k).split('|');return {sub:p[0],cls:p[1],id:p[2],ch:chapters(p[0],p[1]).find(c=>c.id===p[2])||null};}
+function contentChapters(){
+ const out=[];
+ subjects().forEach(sub=>classList().forEach(cls=>chapters(sub,cls).forEach(ch=>{if(ch.path)out.push({sub,cls,ch,key:chapterKey(sub,cls,ch)});})));
+ return out;
+}
+function ensure(k){
+ let p=S.progress.chapters[k];
+ if(!p){p=S.progress.chapters[k]=fixCP(null);p.opened=today();}
+ else S.progress.chapters[k]=p=fixCP(p);
+ return p;
+}
+function touch(k){const p=ensure(k);p.visits++;return p;}
+function chapterPct(k){
+ const p=S.progress.chapters[k];if(!p)return 0;
+ const test=(p.test&&p.test.best?p.test.best:0)*0.4;
+ const sum=p.summary?20:0;
+ const frm=p.formula?10:0;
+ const tp=p.topicTotal?Math.min(1,Object.keys(p.topics||{}).length/p.topicTotal)*10:0;
+ const cd=p.cardTotal?Math.min(1,Object.keys(p.cards||{}).length/p.cardTotal)*20:0;
+ return Math.round(Math.max(0,Math.min(100,test+sum+frm+tp+cd)));
+}
+function subjectPct(sub){
+ let total=0,n=0;
+ classList().forEach(cls=>chapters(sub,cls).forEach(ch=>{total+=chapterPct(chapterKey(sub,cls,ch));n++;}));
+ return n?Math.round(total/n):0;
+}
+function overallPct(){
+ const list=subjects();if(!list.length)return 0;
+ return Math.round(list.reduce((a,s)=>a+subjectPct(s),0)/list.length);
+}
+function openedCount(){return Object.keys(S.progress.chapters).length;}
+
+function show(v){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===v));
+ document.body.classList.toggle('hideDock',v==='onboard'||v==='hub'||v==='mode');
+ document.querySelectorAll('#dock button').forEach(b=>b.classList.toggle('active',b.getAttribute('data-tab')===v));
+ window.scrollTo(0,0);
+}
+function goTab(t){
+ if(menuOpen)closeMenu();
+ if(sheetOpen)closeSheet();
+ stack=[{v:t}];V=t;
+ if(t==='home')drawHome();
+ else if(t==='chapters')drawChapters();
+ else if(t==='practice')drawPractice();
+ else if(t==='mentor')drawMentor();
+ else if(t==='settings')drawSettings();
+ show(t);buzz();
+}
+function back(){
+ if(sheetOpen){closeSheet();return;}
+ if(menuOpen){closeMenu();return;}
+ if(quiz&&!quiz.done){quitQuiz();return;}
+ if(stack.length>1){
+  stack.pop();
+  const d=stack[stack.length-1];V=d.v;
+  if(V==='home')drawHome();
+  else if(V==='chapters')drawChapters();
+  else if(V==='practice')drawPractice();
+  else if(V==='mentor')drawMentor();
+  else if(V==='settings')drawSettings();
+  else if(V==='hub')drawHub();
+  show(V);return;
+ }
+ if(V!=='home'){goTab('home');return;}
+ const now=Date.now();
+ if(now-lastBack<2000){exitApp();return;}
+ lastBack=now;toast('Press back again to exit');
+}
+function exitApp(){
+ try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.exitApp){A.exitApp();return;}}catch(e){}
+ try{if(navigator.app&&navigator.app.exitApp)navigator.app.exitApp();}catch(e){}
 }
 
-function openMenu(){drawMenu();$("menu").classList.add("open");$("shade").classList.add("open");$("menu").setAttribute("aria-hidden","false");buzz();}
-function closeMenu(){$("menu").classList.remove("open");$("shade").classList.remove("open");$("menu").setAttribute("aria-hidden","true");}
-
-function step(n){[1,2,3,4].forEach(function(i){$("ob"+i).classList.toggle("hidden",i!==n);$("dot"+i).className=i<=n?"on":"";});}
-function pickGoal(g){S.profile.goal=g;if(g==="boards"){drawClassStream();step(2);}else{S.profile.cls="12";step(3);}store();buzz();}
-function drawClassStream(){
-  pills("classPick",[["11","Class 11"],["12","Class 12"]],S.profile.cls,function(v){S.profile.cls=v;store();drawClassStream();});
-  pills("streamPick",[["pcm","PCM"],["pcb","PCB"],["pcmb","PCMB"]],S.profile.stream,function(v){S.profile.stream=v;store();drawClassStream();});
+function topBar(backBtn,title,sub){
+ return '<div class="topBar glass">'+
+  (backBtn?'<button class="iconBtn" onclick="back()">'+I.back+'</button>':'')+
+  '<div class="headTitle"><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>'+
+ '</div>';
 }
-function backFromName(){return S.profile.goal==="boards"?2:1;}
-function saveName(){var v=$("nameInput").value.trim();if(!v){toast("Enter your name");return;}S.profile.name=v;store();drawPresets();step(4);}
-function presetYear(){var d=new Date();return d.getMonth()>=5?d.getFullYear()+1:d.getFullYear();}
-function plusMonths(n){var d=new Date();d.setMonth(d.getMonth()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-function drawPresets(){
-  var y=presetYear(),g=S.profile.goal,arr=[];
-  if(g==="neet")arr.push(["NEET "+y,y+"-05-03"]);
-  if(g==="jee"){arr.push(["JEE Jan "+y,y+"-01-24"],["JEE Apr "+y,y+"-04-04"],["JEE Adv "+y,y+"-05-24"]);}
-  arr.push(["Boards "+y,y+"-02-17"],["In 3 months",plusMonths(3)],["In 6 months",plusMonths(6)]);
-  var w=$("presetDates");w.innerHTML="";
-  arr.forEach(function(a){var b=document.createElement("button");b.textContent=a[0];if(S.profile.exam===a[1])b.className="on";b.onclick=function(){setExamDate(a[1]);};w.appendChild(b);});
+function logoBar(title,sub,right){
+ return '<div class="topBar glass">'+
+  '<button class="brandBtn" onclick="openMenu()"><img src="img/logo.png" alt="" onerror="this.style.display=\'none\'"></button>'+
+  '<div class="headTitle"><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>'+
+  (right||'')+
+ '</div>';
 }
-function setExamDate(d){
-  S.profile.exam=d;
-  $("examDateField").textContent=pretty(d);
-  var n=daysLeft();
-  $("datePreview").textContent=pretty(d)+" · "+(n>=0?n+" days left":"date passed");
-  store();drawPresets();buzz();
-}
-function finishOnboarding(){if(!S.profile.exam){toast("Choose a target date");return;}S.done=true;store();navStack=["home"];show("home");}
-function daysLeft(){if(!S.profile.exam)return 0;var a=new Date(today()+"T00:00:00"),b=new Date(S.profile.exam+"T00:00:00");return Math.round((b-a)/86400000);}
-function pills(id,list,current,fn){
-  var w=$(id);if(!w)return;w.innerHTML="";
-  list.forEach(function(x){var b=document.createElement("button");b.textContent=x[1];if(String(current)===String(x[0]))b.className="on";b.onclick=function(){fn(x[0]);buzz(8);};w.appendChild(b);});
-}
+function loadingCard(){return '<div class="card"><p class="muted">Loading...</p></div>';}
+function emptyCard(h,p){return '<div class="empty"><div class="ic">'+I.info+'</div><h2>'+esc(h)+'</h2><p>'+esc(p)+'</p></div>';}
 
 async function loadIndex(){
-  try{var r=await fetch("data/chapters.json");INDEX=await r.json();}
-  catch(e){INDEX={subjects:[]};toast("Chapter data missing");}
+ try{const r=await fetch('data/chapters.json');INDEX=await r.json();}
+ catch(e){INDEX={subjects:[]};toast('Chapter data missing');}
 }
-function subjectKeys(){var g=S.profile.goal,s=S.profile.stream;if(g==="jee")return ["physics","chemistry"];if(g==="neet")return ["physics","chemistry","biology"];if(s==="pcm")return ["physics","chemistry","maths"];if(s==="pcmb")return ["physics","chemistry","biology","maths"];return ["physics","chemistry","biology"];}
-function classList(){return S.profile.goal==="boards"?[S.profile.cls]:["11","12"];}
-function getSubject(k){return (INDEX.subjects||[]).find(function(s){return s.key===k;});}
-function getChapters(k,c){var s=getSubject(k);return s&&s.classes&&s.classes[c]?s.classes[c]:[];}
-function chapterKey(sub,cls,ch){return sub+"|"+cls+"|"+ch.id;}
-function openedCount(){return Object.keys(S.progress.chapters||{}).length;}
+async function loadTopic(ch){
+ if(!ch||!ch.path)return null;
+ if(CACHE[ch.path])return CACHE[ch.path];
+ try{const r=await fetch(ch.path);const t=await r.json();CACHE[ch.path]=t;return t;}
+ catch(e){return null;}
+}
 
+/* ---------- onboarding ---------- */
+function obTotal(){return ob.goal==='boards'?5:4;}
+function obPos(){
+ if(ob.goal==='boards')return ob.step;
+ if(ob.step<=2)return ob.step;
+ if(ob.step===4)return 3;
+ return 4;
+}
+function obDots(){
+ let h='<div class="dots">';
+ for(let i=1;i<=obTotal();i++)h+='<i class="'+(i<=obPos()?'on':'')+'"></i>';
+ return h+'</div>';
+}
+function drawOnboard(){
+ const total=obTotal(),pos=obPos();
+ let html='<div class="obStep">';
+ html+='<div class="obBrand"><img src="img/logo.png" alt="Synapse" onerror="this.style.display=\'none\'"></div>';
+ html+=obDots();
+ if(ob.step===1){
+  html+='<h1>Welcome to Synapse</h1><p class="sub">Your offline revision cockpit for NEET, JEE, Boards and IAT.</p>';
+  html+='<div class="card"><p class="eyebrow">What should I call you?</p><input id="obName" value="'+esc(ob.name)+'" placeholder="Your name" maxlength="24" autocomplete="off"></div>';
+  html+='<button class="primary big" onclick="obNext()">Continue</button><p class="footer">Everything stays on this phone.</p>';
+ }else if(ob.step===2){
+  html+='<h1>What are you preparing for?</h1><p class="sub">This decides which subjects appear.</p>';
+  const opts=[['neet','NEET','Physics, Chemistry, Biology','target'],['jee','JEE','Physics, Chemistry, Maths','target'],['boards','Boards','Choose PCM, PCB or PCMB','book'],['iat','IAT','PCMB for IISER aptitude test','bulb']];
+  opts.forEach(o=>{
+   html+='<button class="choice" onclick="obPickGoal(\''+o[0]+'\')"><div class="choiceIcon">'+I[o[3]]+'</div><div class="grow"><b>'+o[1]+'</b><span>'+o[2]+'</span></div><div class="chev">'+I.arrow+'</div></button>';
+  });
+  html+='<button class="ghost" style="width:100%" onclick="obBack()">Back</button>';
+ }else if(ob.step===3&&ob.goal==='boards'){
+  html+='<h1>Choose your stream</h1><p class="sub">Pick the subjects you actually study.</p>';
+  html+='<div class="card"><p class="eyebrow">Class</p><div class="chipRow">'+[['11','Class 11'],['12','Class 12']].map(x=>'<button class="chipBtn '+(ob.cls===x[0]?'active':'')+'" onclick="obSetClass(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
+  html+='<div class="card"><p class="eyebrow">Stream</p><div class="chipRow">'+[['pcm','PCM'],['pcb','PCB'],['pcmb','PCMB']].map(x=>'<button class="chipBtn '+(ob.stream===x[0]?'active':'')+'" onclick="obSetStream(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
+  html+='<button class="primary big" onclick="obNext()">Continue</button><button class="ghost" style="width:100%;margin-top:8px" onclick="obBack()">Back</button>';
+ }else if(ob.step===4){
+  html+='<h1>When is your exam?</h1><p class="sub">Used for the countdown on your home screen.</p>';
+  html+='<div class="chipRow" style="margin-bottom:12px">'+examPresets().map(x=>'<button class="chipBtn '+(ob.exam===x[1]?'active':'')+'" onclick="obDate(\''+x[1]+'\')">'+x[0]+'</button>').join('')+'</div>';
+  html+='<div class="card"><p class="eyebrow">Exact date</p><input type="date" id="obDate" value="'+(ob.exam||today())+'" onchange="obDate(this.value)"></div>';
+  html+='<button class="primary big" onclick="obNext()">Continue</button><button class="ghost" style="width:100%;margin-top:8px" onclick="obBack()">Back</button>';
+ }else{
+  const n=ob.exam?Math.round((new Date(ob.exam+'T00:00:00')-new Date(today()+'T00:00:00'))/86400000):0;
+  html+='<h1>You are set</h1><p class="sub">A calm, offline place to revise every day.</p>';
+  html+='<div class="card"><div class="rowBetween"><div><p class="eyebrow">Student</p><b>'+esc(ob.name||'Student')+'</b></div><div style="text-align:right"><p class="eyebrow">Target</p><b>'+goalNameOf(ob.goal)+'</b></div></div>';
+  html+='<div class="bar" style="margin-top:14px"><i style="width:'+Math.max(4,Math.min(100,100-n/365*100))+'%"></i></div>';
+  html+='<p class="muted small" style="margin-top:10px">'+pretty(ob.exam)+' · '+Math.max(0,n)+' days left</p></div>';
+  html+='<div class="card"><p class="eyebrow">You can change all of this later</p><p class="muted small">Goal, date, theme and glass effects live in Settings.</p></div>';
+  html+='<button class="primary big" onclick="obFinish()">Enter Synapse</button>';
+ }
+ html+='</div>';
+ $('onboardBody').innerHTML=html;
+}
+function goalNameOf(g){return g==='neet'?'NEET':g==='jee'?'JEE':g==='boards'?'Boards':g==='iat'?'IAT':'Not set';}
+function obNext(){
+ if(ob.step===1){
+  const el=$('obName');const v=el?el.value.trim():'';
+  if(!v){toast('Enter your name');return;}
+  ob.name=v;ob.step=2;
+ }else if(ob.step===2){
+  if(!ob.goal){toast('Pick a target');return;}
+  ob.step=ob.goal==='boards'?3:4;
+ }else if(ob.step===3){
+  ob.step=4;
+ }else if(ob.step===4){
+  const el=$('obDate');if(el&&el.value)ob.exam=el.value;
+  if(!ob.exam){toast('Choose an exam date');return;}
+  ob.step=5;
+ }else{obFinish();return;}
+ drawOnboard();buzz();
+}
+function obBack(){
+ if(ob.step===1)return;
+ if(ob.step===2)ob.step=1;
+ else if(ob.step===3)ob.step=2;
+ else if(ob.step===4)ob.step=ob.goal==='boards'?3:2;
+ else ob.step=4;
+ drawOnboard();
+}
+function obPickGoal(g){ob.goal=g;ob.step=g==='boards'?3:4;drawOnboard();buzz();}
+function obSetClass(c){ob.cls=c;drawOnboard();}
+function obSetStream(s){ob.stream=s;drawOnboard();}
+function obDate(d){ob.exam=d;drawOnboard();}
+function examPresets(goal){
+ const y=new Date().getFullYear(),g=goal||ob.goal;
+ const next=(m,d)=>{const dt=new Date(y,m-1,d);return dt<new Date(today()+'T00:00:00')?y+1:y;};
+ const arr=[];
+ if(g==='neet'){const yy=next(5,3);arr.push(['NEET '+yy,yy+'-05-03']);}
+ if(g==='jee'){const yy=next(1,24);arr.push(['JEE Jan '+yy,yy+'-01-24'],['JEE Apr '+yy,yy+'-04-04']);}
+ if(g==='boards'){const yy=next(2,17);arr.push(['Boards '+yy,yy+'-02-17']);}
+ if(g==='iat'){const yy=next(5,10);arr.push(['IAT '+yy,yy+'-05-10']);}
+ arr.push(['In 3 months',plusMonths(3)],['In 6 months',plusMonths(6)]);
+ return arr;
+}
+function obFinish(){
+ S.profile={name:ob.name.trim()||'Student',goal:ob.goal,cls:ob.cls,stream:ob.stream,exam:ob.exam};
+ S.done=true;store();bootDay();
+ goTab('home');toast('Welcome to Synapse');
+}
+
+/* ---------- home ---------- */
 function drawHome(){
-  var h=new Date().getHours();
-  $("greeting").textContent=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
-  $("homeName").textContent=S.profile.name||"Student";
-  var list=$("subjectList");list.innerHTML="";
-  subjectKeys().forEach(function(k){
-    var s=getSubject(k);if(!s)return;
-    var total=0,opened=0;
-    classList().forEach(function(c){var ch=getChapters(k,c);total+=ch.length;ch.forEach(function(x){if(S.progress.chapters[chapterKey(k,c,x)])opened++;});});
-    var it=document.createElement("button");it.className="item tap";
-    it.innerHTML='<div class="num">'+(SUBJ_ICON[k]||"")+'</div><div style="flex:1"><b>'+esc(s.name)+'</b><span>'+(total?total+" chapters · "+opened+" opened":"Coming later")+'</span></div><span class="chev">'+ICONS.arrowRight+'</span>';
-    it.onclick=function(){if(!total)toast("Mathematics comes later");else{current.subject=k;current.classNo=classList()[0];pushNav("chapters");}};
-    list.appendChild(it);
-  });
-  var q=practiceQuestions().length;
-  $("practiceText").textContent=q?q+" questions ready":"Open a chapter first.";
-  fillIcons($("home"));
+ const n=daysLeft(),name=S.profile.name||'Student';
+ $('homeTop').innerHTML=logoBar(name,greet(),
+  '<button class="streakChip" onclick="openMenu()">'+I.flame+' '+(S.streak.count||1)+'</button>');
+ let html='';
+ html+='<div class="card countdown">';
+ html+='<div class="countRow"><div><p class="eyebrow">'+esc(goalLine())+'</p><div class="bigNum">'+(n>=0?n:0)+'</div><p class="muted small">'+(n===1?'day':'days')+' to go</p></div>';
+ html+='<button class="dateChip" onclick="openDateSheet()">'+I.cal+' '+esc(pretty(S.profile.exam))+'</button></div>';
+ html+='<div class="bar"><i style="width:'+Math.max(3,Math.min(100,100-n/365*100))+'%"></i></div>';
+ html+='<div class="rowBetween" style="margin-top:10px"><span class="small muted">'+esc(mdText(n))+'</span><button class="textBtn" onclick="openDateSheet()">Edit date</button></div>';
+ html+='</div>';
+
+ const last=S.last&&S.last.chapter?byKey(chapterKey(S.last.sub,S.last.cls,S.last.chapter)):null;
+ html+='<div class="quickGrid">';
+ html+=quickCard('play','Continue',last&&last.ch?last.ch.title:'Start a chapter','continueLast()');
+ html+=quickCard('test','Practice','Shuffled questions','goTab(\'practice\')');
+ html+=quickCard('formula','Formulas','Quick formula vault','openVault()');
+ html+=quickCard('refresh','Revisit','Repair weak answers','openRevisit()');
+ html+='</div>';
+
+ html+='<div class="sectionHead"><h2>Subjects</h2><button class="textBtn" onclick="goTab(\'chapters\')">All chapters</button></div>';
+ subjects().forEach(k=>{
+  const s=getSubject(k);
+  let total=0;
+  classList().forEach(c=>{total+=chapters(k,c).length;});
+  const pct=subjectPct(k);
+  html+='<button class="subjectRow" onclick="pickSubject(\''+k+'\')"><div class="subjIcon">'+(SUBJ_ICON[k]||'')+'</div>';
+  html+='<div class="grow"><b>'+esc(subjectName(k))+'</b><span>'+(total?total+' chapters · '+pct+'% complete':'Coming soon')+'</span><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+  html+='<div class="chev">'+I.arrow+'</div></button>';
+ });
+
+ html+='<div class="sectionHead"><h2>Practice</h2><button class="textBtn" onclick="goTab(\'practice\')">Open</button></div>';
+ html+='<div class="card testLaunch"><div class="rowBetween"><div style="display:flex;gap:11px;align-items:center"><div class="testIcon">'+I.test+'</div><div><b>Start a test</b><p class="muted small" style="margin:2px 0 0">Questions are shuffled every attempt.</p></div></div></div>';
+ html+='<div class="grid2"><button class="ghost" onclick="quickPractice(10,0)">10 questions</button><button class="primary" onclick="quickPractice(20,0)">20 questions</button></div></div>';
+ $('homeBody').innerHTML=html;
+}
+function quickCard(icon,title,sub,fn){
+ return '<button class="quickCard" onclick="'+fn+'"><span class="mi" style="width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.1);color:var(--accent)">'+I[icon]+'</span><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></button>';
+}
+function pickSubject(k){
+ let total=0;classList().forEach(c=>{total+=chapters(k,c).length;});
+ if(!total){toast(subjectName(k)+' comes later');return;}
+ cur.sub=k;cur.cls=classList()[0];goTab('chapters');
+}
+function continueLast(){
+ const l=S.last;
+ if(!l||!l.chapter||!subjects().includes(l.sub)){goTab('chapters');return;}
+ const x=byKey(chapterKey(l.sub,l.cls,l.chapter));
+ if(x.ch)openHub(x.sub,x.cls,x.ch.id);
+ else goTab('chapters');
 }
 
-function drawMenu(){
-  $("menuName").textContent=S.profile.name||"Student";
-  $("menuGoal").textContent=goalText();
-  $("menuDate").textContent=pretty(S.profile.exam);
-  var n=daysLeft();
-  $("menuDays").textContent=n>0?n:n===0?"Today":"—";
-  $("menuBar").style.width=(n>0?Math.max(5,Math.min(100,100-(n/365*100))):100)+"%";
-  $("menuStreak").textContent=S.streak.count||1;
-  $("menuOpened").textContent=openedCount();
-  pills("goalTypeRow",[["chapters","Chapters"],["questions","Qs"],["cards","Cards"],["minutes","Min"]],S.daily.type,function(v){S.daily.type=v;store();drawMenu();});
-  $("dailyGoalNum").textContent=S.daily.target;
-  var done=S.today[S.daily.type]||0;
-  $("dailyGoalText").textContent=done+" / "+S.daily.target+" today";
-  $("dailyGoalBar").style.width=Math.min(100,done/S.daily.target*100)+"%";
-  fillIcons($("menu"));
-}
-function goalText(){var g=S.profile.goal||"";if(g==="boards")return "Boards · Class "+S.profile.cls+" · "+S.profile.stream.toUpperCase();return g?g.toUpperCase():"Set your goal";}
-function changeDailyGoal(n){S.daily.target=Math.max(1,Math.min(99,(S.daily.target||3)+n));store();drawMenu();buzz(8);}
-
+/* ---------- chapters ---------- */
 function drawChapters(){
-  var s=getSubject(current.subject);
-  var cls=classList();
-  $("subjectTitle").textContent=s?s.name:"Subject";
-  $("classTabsCard").classList.toggle("hidden",cls.length<2);
-  pills("classTabs",cls.map(function(c){return[c,"Class "+c];}),current.classNo,function(v){current.classNo=v;drawChapters();});
-  var ch=getChapters(current.subject,current.classNo);
-  $("subjectMeta").textContent="Class "+current.classNo+" · "+ch.length+" chapters";
-  var w=$("chapterList");w.innerHTML="";
-  ch.forEach(function(c,i){
-    var k=chapterKey(current.subject,current.classNo,c);
-    var opened=!!S.progress.chapters[k];
-    var it=document.createElement("button");it.className="item tap";
-    it.innerHTML='<div class="num">'+(opened?"✓":(i+1))+'</div><div style="flex:1"><b>'+esc(c.title)+'</b><span>'+(c.path?"Content ready":"Content coming")+'</span></div><span class="chev">'+ICONS.arrowRight+'</span>';
-    it.onclick=function(){openChapter(c);};
-    w.appendChild(it);
-  });
-  fillIcons($("chapters"));
+ if(!subjects().includes(cur.sub))cur.sub=subjects()[0];
+ if(!classList().includes(cur.cls))cur.cls=classList()[0];
+ $('chaptersTop').innerHTML=logoBar('Chapters',goalLine(),'<button class="iconBtn" onclick="goTab(\'practice\')">'+I.play+'</button>');
+ let html='';
+ html+='<div class="segmented">'+subjects().map(k=>'<button class="'+(cur.sub===k?'active':'')+'" onclick="setSub(\''+k+'\')">'+esc(subjectName(k))+'</button>').join('')+'</div>';
+ if(classList().length>1)html+='<div class="segmented tight">'+classList().map(c=>'<button class="'+(cur.cls===c?'active':'')+'" onclick="setClass(\''+c+'\')">Class '+c+'</button>').join('')+'</div>';
+ html+='<div class="search">'+I.search+'<input id="chapterSearch" placeholder="Search chapters" oninput="filterChapters(this.value)" autocomplete="off"></div>';
+ html+='<div id="chapterListBox">'+chapterRows('')+'</div>';
+ $('chaptersBody').innerHTML=html;
+}
+function setSub(k){cur.sub=k;drawChapters();buzz();}
+function setClass(c){cur.cls=c;drawChapters();buzz();}
+function filterChapters(q){
+ const box=$('chapterListBox');if(box)box.innerHTML=chapterRows(q);
+}
+function chapterRows(q){
+ const list=chapters(cur.sub,cur.cls).filter(c=>!q||c.title.toLowerCase().includes(q.toLowerCase()));
+ if(!list.length)return emptyCard('No chapters','Try another subject or clear the search.');
+ let h='<div class="listCard">';
+ list.forEach((c,i)=>{
+  const k=chapterKey(cur.sub,cur.cls,c);
+  const pct=chapterPct(k);
+  const ready=!!c.path;
+  h+='<button class="chapterRow" onclick="openHub(\''+cur.sub+'\',\''+cur.cls+'\',\''+c.id+'\')">';
+  h+='<div class="num">'+String(i+1).padStart(2,'0')+'</div>';
+  h+='<div class="grow"><b>'+esc(c.title)+'</b><span>'+(ready?pct+'% complete':'Content coming')+'</span>'+(ready?'<div class="bar" style="margin-top:6px"><i style="width:'+pct+'%"></i></div>':'')+'</div>';
+  h+='<div class="chev">'+I.arrow+'</div></button>';
+ });
+ return h+'</div>';
 }
 
-function openChapter(c){
-  current.chapter=c;current.topic=null;
-  var k=chapterKey(current.subject,current.classNo,c);
-  if(!S.progress.chapters[k]){S.progress.chapters[k]={opened:today(),visits:1};S.today.chapters=(S.today.chapters||0)+1;}
-  else S.progress.chapters[k].visits++;
-  store();
-  $("chapterTitle").textContent=c.title;
-  $("chapterMeta").textContent=(getSubject(current.subject)||{}).name+" · Class "+current.classNo;
-  drawModes();
-  pushNav("hub");
+/* ---------- chapter hub ---------- */
+function openHub(sub,cls,id){
+ const ch=chapters(sub,cls).find(c=>c.id===id);
+ if(!ch)return;
+ cur.sub=sub;cur.cls=cls;cur.ch=ch;cur.topic=null;cur.mode='';
+ const ck=chapterKey(sub,cls,ch);
+ const existed=!!S.progress.chapters[ck];
+ touch(ck);
+ if(!existed)S.today.chapters=(S.today.chapters||0)+1;
+ S.last={sub:sub,cls:cls,chapter:id};store();
+ stack.push({v:'hub'});V='hub';drawHub();show('hub');buzz();
 }
-function drawModes(){
-  var k=current.chapter?chapterKey(current.subject,current.classNo,current.chapter):"";
-  $("bmIcon").innerHTML=S.progress.bookmarks[k]?ICONS.starFill:ICONS.star;
-  var modes=[["summary","book","Summary","Quick revision"],["topics","topics","Topics","Concept by concept"],["flashcards","cards","Flashcards","Active recall"],["formula","formula","Formulas","All formulas"],["play","play","Play","Game frame"],["lab","lab","Lab","Experiment frame"],["test","test","Test","Objective and subjective"]];
-  var w=$("modeList");w.innerHTML="";
-  modes.forEach(function(m){
-    var b=document.createElement("button");b.className="card modeCard tap";
-    b.innerHTML='<div class="mi">'+ICONS[m[1]]+'</div><b>'+m[2]+'</b><span>'+m[3]+'</span>';
-    b.onclick=function(){openMode(m[0],m[2]);};
-    w.appendChild(b);
-  });
+function drawHub(){
+ if(!cur.ch){back();return;}
+ const k=chapterKey(cur.sub,cur.cls,cur.ch);
+ const p=ensure(k);
+ const pct=chapterPct(k);
+ const bm=!!S.progress.bookmarks[k];
+ $('hubTop').innerHTML='<div class="topBar glass"><button class="iconBtn" onclick="back()">'+I.back+'</button><div class="headTitle"><h1>'+esc(cur.ch.title)+'</h1><p>'+esc(subjectName(cur.sub))+' · Class '+cur.cls+'</p></div><button class="iconBtn" onclick="toggleBookmark()">'+(bm?I.starFill:I.star)+'</button></div>';
+ let html='';
+ html+='<div class="card hubHero">';
+ html+='<div class="rowBetween"><div><p class="eyebrow">Chapter progress</p><h2>'+esc(cur.ch.title)+'</h2></div><div style="text-align:right"><div class="bigNum" style="font-size:2rem">'+pct+'%</div><span class="small muted">complete</span></div></div>';
+ html+='<div class="bar"><i style="width:'+pct+'%"></i></div>';
+ html+='<div class="breakdown" style="margin-top:14px">';
+ html+=bdRow('Test',(p.test.best||0)+'%',(p.test.best||0));
+ html+=bdRow('Summary',p.summary?'Read':'Not read',p.summary?100:0);
+ html+=bdRow('Cards',Object.keys(p.cards||{}).length+'/'+(p.cardTotal||0),p.cardTotal?Math.min(100,Object.keys(p.cards).length/p.cardTotal*100):0);
+ html+=bdRow('Formula',p.formula?'Read':'Not read',p.formula?100:0);
+ html+=bdRow('Topics',Object.keys(p.topics||{}).length+'/'+(p.topicTotal||0),p.topicTotal?Math.min(100,Object.keys(p.topics).length/p.topicTotal*100):0);
+ html+='</div></div>';
+
+ if(!cur.ch.path){
+  html+=emptyCard('Content coming','This chapter file is not in the app yet.');
+ }else{
+  html+='<div class="modeGrid">';
+  html+=modeCard('summary','book','Summary','Quick revision',p.summary);
+  html+=modeCard('topics','topics','Topics','Concept by concept',false);
+  html+=modeCard('flashcards','cards','Flashcards','Active recall',false);
+  html+=modeCard('formula','formula','Formulas','Every key result',p.formula);
+  html+=modeCard('test','test','Test','Shuffled MCQs',false);
+  html+=modeCard('play','play','Play','Visual game','soon');
+  html+=modeCard('lab','lab','Lab','Guided experiment','soon');
+  html+=modeCard('links','bulb','Analogies','Connect chapters',false);
+  html+='</div>';
+  html+='<div class="card testLaunch"><div class="rowBetween"><div style="display:flex;gap:11px;align-items:center"><div class="testIcon">'+I.test+'</div><div><b>Chapter test</b><p class="muted small" style="margin:2px 0 0">10 or 20 shuffled questions</p></div></div></div><div class="grid2"><button class="ghost" onclick="quickChapterTest(10)">10 questions</button><button class="primary" onclick="quickChapterTest(20)">20 questions</button></div></div>';
+ }
+ $('hubBody').innerHTML=html;
+}
+function bdRow(label,val,pct){
+ return '<div class="bdRow"><span>'+esc(label)+'</span><span class="barTrack"><i class="barFill" style="width:'+Math.max(0,Math.min(100,pct))+'%"></i></span><b>'+esc(val)+'</b></div>';
+}
+function modeCard(mode,icon,title,sub,badge){
+ return '<button class="modeCard" onclick="openMode(\''+mode+'\')"><span class="mi">'+I[icon]+'</span><b>'+esc(title)+'</b><span>'+esc(sub)+(badge==='soon'?' · Soon':'')+'</span></button>';
 }
 function toggleBookmark(){
-  if(!current.chapter)return;
-  var k=chapterKey(current.subject,current.classNo,current.chapter);
-  if(S.progress.bookmarks[k]){delete S.progress.bookmarks[k];toast("Bookmark removed");}
-  else{S.progress.bookmarks[k]={title:current.chapter.title,date:today()};toast("Bookmarked");}
-  $("bmIcon").innerHTML=S.progress.bookmarks[k]?ICONS.starFill:ICONS.star;
-  store();buzz();
+ const k=chapterKey(cur.sub,cur.cls,cur.ch);
+ if(S.progress.bookmarks[k]){delete S.progress.bookmarks[k];toast('Bookmark removed');}
+ else{S.progress.bookmarks[k]={title:cur.ch.title,date:today()};toast('Bookmarked');}
+ store();drawHub();buzz();
 }
 
-async function loadTopic(ch){
-  if(!ch||!ch.path)return null;
-  if(topicCache[ch.path])return topicCache[ch.path];
-  try{var r=await fetch(ch.path);var t=await r.json();topicCache[ch.path]=t;return t;}
-  catch(e){toast("Topic file missing");return null;}
+function pushView(entry){
+ if(stack.length&&stack[stack.length-1].v===entry.v&&entry.v==='mode')stack[stack.length-1]=entry;
+ else stack.push(entry);
 }
-async function openMode(mode,title){
-  current.mode=mode;
-  $("modeTitle").textContent=title;
-  $("modeMeta").textContent=current.chapter?current.chapter.title:"";
-  $("modeBody").innerHTML='<div class="card"><p class="muted">Loading…</p></div>';
-  pushNav("mode");
-  var topic=await loadTopic(current.chapter);
-  current.topic=topic;
-  if(!topic&&["summary","topics","flashcards","formula","test"].indexOf(mode)>=0){
-    $("modeBody").innerHTML=empty("Content coming","This chapter JSON is not added yet.");return;
-  }
-  if(mode==="summary")renderSummary(topic);
-  if(mode==="topics")renderTopics(topic);
-  if(mode==="flashcards")renderFlashcards(topic);
-  if(mode==="formula")renderFormulas(topic);
-  if(mode==="test")startTest(topic);
-  if(mode==="play")renderComing("play","Play engine","Slider, matching and sequencing games arrive after content packs.");
-  if(mode==="lab")renderComing("lab","Lab engine","SHM, waves and chemistry simulators arrive after content packs.");
+async function openMode(mode){
+ cur.mode=mode;cur.topic=null;
+ pushView({v:'mode'});V='mode';show('mode');
+ $('modeTop').innerHTML=topBar(true,modeTitle(mode),cur.ch?cur.ch.title:'');
+ $('modeBody').innerHTML=loadingCard();
+ if(mode==='play'||mode==='lab'){drawComing(mode);return;}
+ if(mode==='test'){drawTestSetup();return;}
+ const req=++modeReq;
+ const t=await loadTopic(cur.ch);
+ if(req!==modeReq||V!=='mode')return;
+ cur.topic=t;
+ if(!t){$('modeBody').innerHTML=emptyCard('Content coming','This chapter file is not in the app yet.');return;}
+ const k=chapterKey(cur.sub,cur.cls,cur.ch);
+ const p=ensure(k);
+ p.topicTotal=(t.topics||[]).length;
+ p.cardTotal=(t.flashcards||[]).length;
+ if(mode==='summary'){if(!p.summary){p.summary=1;toast('Summary marked read');}drawSummary(t);}
+ else if(mode==='topics'){drawTopics(t);}
+ else if(mode==='formula'){if(!p.formula){p.formula=1;toast('Formulas marked read');}drawFormulas(t);}
+ else if(mode==='flashcards'){startFlash(t);}
+ else if(mode==='links'){drawLinks(t);}
+ store();
 }
-function empty(h,p){return '<div class="card"><h2>'+esc(h)+'</h2><p class="muted">'+esc(p)+'</p></div>';}
-function renderComing(i,h,p){$("modeBody").innerHTML='<div class="card" style="text-align:center;padding:36px 20px"><div class="mi" style="margin:0 auto 10px">'+ICONS[i]+'</div><h2>'+esc(h)+'</h2><p class="muted">'+esc(p)+'</p></div>';}
+function modeTitle(m){return m==='summary'?'Summary':m==='topics'?'Topics':m==='flashcards'?'Flashcards':m==='formula'?'Formulas':m==='test'?'Test':m==='play'?'Play':m==='lab'?'Lab':m==='links'?'Analogies':'Chapter';}
+function drawComing(m){
+ const play=m==='play';
+ $('modeBody').innerHTML='<div class="card" style="text-align:center;padding:30px 18px"><div class="orb" style="margin:0 auto 12px">'+I[play?'play':'lab']+'</div><h2>'+(play?'Play engine':'Lab engine')+'</h2><p class="muted">This is being built for Wave Optics first, then every other chapter.</p></div><div class="card"><p class="eyebrow">Planned</p><p class="muted small">'+(play?'A live Young\'s double slit simulator with wavelength, slit separation and screen distance sliders, plus a polarisation and Malus law playground.':'A guided experiment that walks you through the same steps as a real lab, then checks your reading.')+'</p></div>';
+}
+function quickChapterTest(n){to.count=n;openMode('test');}
+'use strict';
+/* Synapse study modes and the test engine */
 
-function renderSummary(t){
-  var html='<div class="card"><p class="eyebrow">Summary</p><h2>'+esc(t.chapter)+'</h2><p>'+esc(t.summary.short)+'</p></div>';
-  html+=(t.summary.points||[]).map(function(x){return '<div class="item"><div class="num">•</div><div><b>'+esc(x.title)+'</b><span>'+esc(x.text)+'</span></div></div>';}).join("");
-  $("modeBody").innerHTML=html;
-}
-function renderTopics(t){
-  $("modeBody").innerHTML=(t.topics||[]).map(function(x,i){return '<div class="card"><p class="eyebrow">Topic '+(i+1)+'</p><h2>'+esc(x.title)+'</h2><p>'+esc(x.body)+'</p></div>';}).join("");
-}
-function renderFormulas(t){
-  $("modeBody").innerHTML = (t.formulas || []).map(function(f){
-    return (
-      '<div class="card">' +
-        '<p class="eyebrow">' + esc(f.name) + '</p>' +
-        '<div class="formula">' + esc(f.expression) + '</div>' +
-        '<p>' + esc(f.meaning) + '</p>' +
-        '<p class="muted small">Units: ' + esc(f.units) + '</p>' +
-      '</div>'
-    );
-  }).join("");
-}
-function renderFlashcards(t){cardState={cards:t.flashcards||[],i:0,show:false};drawFlashcard();}
-function drawFlashcard(){
-  var c=cardState.cards[cardState.i];
-  if(!c){$("modeBody").innerHTML=empty("No flashcards","Add flashcards in the topic JSON.");return;}
-  $("modeBody").innerHTML='<div class="card flash tap" onclick="revealCard()"><div><p class="eyebrow">Card '+(cardState.i+1)+' / '+cardState.cards.length+'</p><h2>'+esc(c.front)+'</h2><div class="answerBox '+(cardState.show?"show":"")+'">'+esc(c.back)+'</div><p class="muted small">Tap to reveal.</p></div></div><div class="grid2"><button onclick="rateCard(false)">Shaky</button><button class="primary small" onclick="rateCard(true)">Got it</button></div>';
-}
-function revealCard(){cardState.show=true;drawFlashcard();}
-function rateCard(ok){S.today.cards=(S.today.cards||0)+1;store();cardState.i=(cardState.i+1)%cardState.cards.length;cardState.show=false;drawFlashcard();buzz(8);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
-function startTest(t){testState={questions:t.questions||[],i:0,score:0};drawQuestion();}
-function drawQuestion(){
-  var q=testState.questions[testState.i];
-  if(!q){$("modeBody").innerHTML=empty("No questions","Add questions in the topic JSON.");return;}
-  var html='<div class="card"><p class="eyebrow">Question '+(testState.i+1)+' / '+testState.questions.length+'</p><h2>'+esc(q.question)+'</h2>';
-  if(q.type==="mcq"){html+=(q.options||[]).map(function(o,i){return '<button class="option" onclick="answerMcq('+i+')">'+esc(o)+'</button>';}).join("");}
-  else{html+='<textarea id="subjAns" placeholder="Write your answer here"></textarea><button class="primary small" onclick="showSubjective()">Show model answer</button>';}
-  html+='</div>';
-  $("modeBody").innerHTML=html;
-}
-function answerMcq(i){
-  var q=testState.questions[testState.i];
-  document.querySelectorAll(".option").forEach(function(b,k){b.disabled=true;if(k===q.answer)b.classList.add("correct");if(k===i&&k!==q.answer)b.classList.add("wrong");});
-  var ok=i===q.answer;
-  if(ok)testState.score++;else addRevisit(q);
-  S.today.questions=(S.today.questions||0)+1;
-  S.progress.answers[q.id]={last:today(),correct:ok};
-  store();buzz(ok?8:24);
-  $("modeBody").innerHTML+='<div class="card"><p class="eyebrow">'+(ok?"Correct":"Revisit later")+'</p><p>'+esc(q.explanation)+'</p><button class="primary small" onclick="nextQuestion()">Next</button></div>';
-}
-function showSubjective(){
-  var q=testState.questions[testState.i];
-  $("modeBody").innerHTML='<div class="card"><p class="eyebrow">Model answer</p><p>'+esc(q.modelAnswer)+'</p></div><div class="card"><p class="eyebrow">Marking checklist</p>'+(q.checklist||[]).map(function(x){return '<label class="item"><input type="checkbox" class="mark" style="width:auto;margin:0"> <span>'+esc(x)+'</span></label>';}).join("")+'<button class="primary small" onclick="gradeSubjective()">Save self-score</button></div>';
-}
-function gradeSubjective(){
-  var marks=document.querySelectorAll(".mark"),total=marks.length;
-  var got=[].slice.call(marks).filter(function(x){return x.checked;}).length;
-  if(total&&got<Math.ceil(total*.6))addRevisit(testState.questions[testState.i]);
-  testState.score+=total?got/total:0;
-  S.today.questions=(S.today.questions||0)+1;store();
-  toast("Saved "+got+" / "+total);nextQuestion();
-}
-function nextQuestion(){
-  testState.i++;
-  if(testState.i>=testState.questions.length){
-    $("modeBody").innerHTML='<div class="card" style="text-align:center;padding:30px 20px"><p class="eyebrow">Test complete</p><h1>'+Math.round(testState.score)+' / '+testState.questions.length+'</h1><p class="muted">Weak questions went to Revisit.</p></div>';
-  }else drawQuestion();
-}
-function addRevisit(q){
-  var id=q.id||("q"+Date.now());
-  S.revisit=S.revisit.filter(function(x){return x.id!==id;});
-  var d=new Date();d.setDate(d.getDate()+1);
-  S.revisit.push({id:id,question:q.question,due:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),chapter:current.chapter?current.chapter.title:""});
+/* ---------- summary ---------- */
+function drawSummary(t){
+ let h='<div class="card"><p class="eyebrow">Summary</p><h2>'+esc(t.chapter)+'</h2><p>'+esc(t.summary&&t.summary.short||'')+'</p></div>';
+ (t.summary&&t.summary.points||[]).forEach((x,i)=>{
+  h+='<div class="card"><div class="point" style="margin:0"><div class="pointNo">'+(i+1)+'</div><div><b>'+esc(x.title)+'</b><p class="muted small" style="margin:4px 0 0">'+esc(x.text)+'</p></div></div></div>';
+ });
+ h+='<button class="primary big" onclick="back()">Back to chapter</button>';
+ $('modeBody').innerHTML=h;
 }
 
-function practiceQuestions(){
-  var arr=[];
-  Object.keys(S.progress.chapters).forEach(function(k){
-    var p=k.split("|"),ch=getChapters(p[0],p[1]).find(function(c){return c.id===p[2];});
-    if(ch&&ch.path&&topicCache[ch.path]&&topicCache[ch.path].questions)topicCache[ch.path].questions.forEach(function(q){arr.push(q);});
+/* ---------- topics ---------- */
+function drawTopics(t){
+ const list=t.topics||[];
+ if(!list.length){$('modeBody').innerHTML=emptyCard('No topics','This chapter has no topic notes yet.');return;}
+ let h='<div class="card"><p class="eyebrow">Topics</p><h2>'+esc(t.chapter)+'</h2><p class="muted small">Open each topic to mark it read.</p></div>';
+ list.forEach((x,i)=>{
+  h+='<details class="card" ontoggle="readTopic(\''+esc(x.id||('t'+i))+'\',this.open)"><summary style="cursor:pointer;font-weight:700;font-size:.95rem;list-style:none">'+esc(x.title)+'</summary><p class="muted small" style="margin:10px 0 0">'+esc(x.body)+'</p></details>';
+ });
+ h+='<button class="primary big" onclick="back()">Back to chapter</button>';
+ $('modeBody').innerHTML=h;
+}
+function readTopic(id,open){
+ if(!open||!cur.ch)return;
+ const k=chapterKey(cur.sub,cur.cls,cur.ch);
+ const p=ensure(k);
+ if(!p.topics[id]){p.topics[id]=1;store();buzz(6);}
+}
+
+/* ---------- formulas ---------- */
+function drawFormulas(t){
+ const list=t.formulas||[];
+ if(!list.length){$('modeBody').innerHTML=emptyCard('No formulas','This chapter has no formula sheet yet.');return;}
+ let h='<div class="card"><p class="eyebrow">Formula sheet</p><h2>'+esc(t.chapter)+'</h2><p class="muted small">'+list.length+' key results.</p></div>';
+ list.forEach(f=>{
+  h+='<div class="card"><p class="eyebrow">'+esc(f.name)+'</p><div class="formula">'+esc(f.expression)+'</div><p>'+esc(f.meaning)+'</p><p class="muted small" style="margin:0">Units: '+esc(f.units||'-')+'</p></div>';
+ });
+ h+='<button class="primary big" onclick="back()">Back to chapter</button>';
+ $('modeBody').innerHTML=h;
+}
+
+/* ---------- analogies ---------- */
+function drawLinks(t){
+ const list=t.synapseLinks||[];
+ if(!list.length){$('modeBody').innerHTML=emptyCard('No links yet','This chapter has no cross-chapter links.');return;}
+ let h='<div class="card"><p class="eyebrow">Analogies</p><h2>'+esc(t.chapter)+'</h2><p class="muted small">The same physics, in a different chapter.</p></div>';
+ list.forEach(x=>{
+  h+='<div class="card"><p class="eyebrow">'+esc(x.withChapter)+'</p><h2>'+esc(x.idea)+'</h2><p><b>Same:</b> '+esc(x.same)+'</p><p style="margin:0"><b>Different:</b> '+esc(x.different)+'</p></div>';
+ });
+ h+='<button class="primary big" onclick="back()">Back to chapter</button>';
+ $('modeBody').innerHTML=h;
+}
+
+/* ---------- flashcards ---------- */
+function startFlash(t){
+ const cards=shuffle((t.flashcards||[]).slice());
+ flash={cards:cards,i:0,show:false,done:!cards.length,key:cur.ch?chapterKey(cur.sub,cur.cls,cur.ch):''};
+ if(!cards.length){$('modeBody').innerHTML=emptyCard('No flashcards','This chapter has no cards yet.');return;}
+ drawFlash();
+}
+function drawFlash(){
+ if(!flash){return;}
+ if(flash.done){
+  $('modeBody').innerHTML='<div class="card scoreHero"><div class="orb" style="margin:0 auto 12px">'+I.check+'</div><h2>Deck complete</h2><p class="muted">You reviewed all '+flash.cards.length+' cards.</p></div><div class="grid2"><button class="ghost" onclick="startFlash(cur.topic)">Shuffle again</button><button class="primary" onclick="back()">Done</button></div>';
+  return;
+ }
+ const c=flash.cards[flash.i];
+ const p=ensure(flash.key);
+ if(!p.cards[c.id]){p.cards[c.id]=1;store();}
+ const seen=Object.keys(p.cards||{}).length;
+ const total=p.cardTotal||flash.cards.length;
+ $('modeBody').innerHTML=
+  '<div class="flashTop"><span class="chip">'+(flash.i+1)+' / '+flash.cards.length+'</span><span class="chip">'+seen+' / '+total+' seen</span></div>'+
+  '<div class="card flash" onclick="flipCard()"><p class="eyebrow">Tap to reveal</p><h2>'+esc(c.front)+'</h2><div class="flashAnswer '+(flash.show?'show':'')+'">'+esc(c.back)+'</div></div>'+
+  '<div class="grid2"><button class="ghost" onclick="rateCard(0)">Again</button><button class="primary" onclick="rateCard(1)">Got it</button></div>';
+}
+function flipCard(){if(!flash)return;flash.show=true;drawFlash();buzz(6);}
+function rateCard(ok){
+ if(!flash)return;
+ S.today.cards=(S.today.cards||0)+1;
+ flash.i++;flash.show=false;
+ if(flash.i>=flash.cards.length)flash.done=true;
+ store();drawFlash();buzz(ok?8:20);
+}
+
+/* ---------- chapter test setup ---------- */
+function drawTestSetup(){
+ const t=cur.ch?cur.ch.title:'Chapter';
+ $('modeBody').innerHTML=
+  '<div class="card"><p class="eyebrow">Chapter test</p><h2>'+esc(t)+'</h2><p class="muted small">Questions are shuffled on every attempt.</p>'+
+  '<p class="eyebrow" style="margin-top:14px">Questions</p><div class="segmented tight">'+[10,20].map(n=>'<button class="'+(to.count===n?'active':'')+'" onclick="setTestCount('+n+')">'+n+'</button>').join('')+'</div>'+
+  '<p class="eyebrow">Time</p><div class="segmented tight">'+[[0,'No timer'],[10,'10 min'],[20,'20 min'],[30,'30 min']].map(x=>'<button class="'+(to.limit===x[0]?'active':'')+'" onclick="setTestLimit('+x[0]+')">'+x[1]+'</button>').join('')+'</div>'+
+  '<button class="primary big" style="margin-top:14px" onclick="launchChapterTest()">Start test</button></div>';
+}
+function setTestCount(n){to.count=n;drawTestSetup();buzz(6);}
+function setTestLimit(m){to.limit=m;drawTestSetup();buzz(6);}
+async function launchChapterTest(){
+ if(!cur.ch||!cur.ch.path){toast('Content coming for this chapter');return;}
+ const t=await loadTopic(cur.ch);
+ if(!t||!t.questions||!t.questions.length){toast('No questions in this chapter yet');return;}
+ startQuiz(t.questions,{count:to.count,limit:to.limit,title:cur.ch.title,key:chapterKey(cur.sub,cur.cls,cur.ch),sub:cur.sub,chapter:cur.ch.title});
+}
+
+/* ---------- quiz engine ---------- */
+function startQuiz(qs,opts){
+ opts=opts||{};
+ const pool=shuffle((qs||[]).filter(q=>q&&q.type==='mcq'&&q.options&&q.options.length));
+ if(!pool.length){toast('No objective questions available yet');return;}
+ const n=Math.min(opts.count||10,pool.length);
+ quiz={list:pool.slice(0,n),i:0,picked:-1,answered:false,correct:0,res:[],wrong:[],done:false,start:Date.now(),limit:opts.limit||0,left:(opts.limit||0)*60,title:opts.title||'Test',key:opts.key||'',sub:opts.sub||'',chapter:opts.chapter||''};
+ clearInterval(tick);tick=null;
+ if(quiz.limit)tick=setInterval(tickDown,1000);
+ drawQuiz();
+}
+function tickDown(){
+ if(!quiz||quiz.done){clearInterval(tick);tick=null;return;}
+ quiz.left--;
+ const el=$('quizClock');
+ if(el)el.textContent=mmss(quiz.left);
+ if(quiz.left<=0)finishQuiz();
+}
+function drawQuiz(){
+ if(!quiz)return;
+ if(quiz.done){drawResults();return;}
+ const q=quiz.list[quiz.i];
+ $('modeTop').innerHTML='<div class="topBar glass"><button class="iconBtn" onclick="quitQuiz()">'+I.close+'</button><div class="headTitle"><h1>'+esc(quiz.title)+'</h1><p>Question '+(quiz.i+1)+' of '+quiz.list.length+'</p></div>'+(quiz.limit?'<span class="timer" id="quizClock">'+mmss(quiz.left)+'</span>':'')+'</div>';
+ let h='<div class="card"><div class="rowBetween"><span class="chip">'+esc(q.difficulty||'practice')+'</span><span class="small muted">'+quiz.correct+' correct</span></div>';
+ h+='<h2 style="margin-top:10px">'+esc(q.question)+'</h2>';
+ (q.options||[]).forEach((o,i)=>{
+  let cls='option';
+  if(quiz.answered){if(i===q.answer)cls+=' correct';else if(i===quiz.picked)cls+=' wrong';}
+  h+='<button class="'+cls+'" '+(quiz.answered?'disabled':'')+' onclick="answerQ('+i+')"><b>'+String.fromCharCode(65+i)+'.</b> '+esc(o)+'</button>';
+ });
+ h+='</div>';
+ if(quiz.answered){
+  const ok=quiz.picked===q.answer;
+  h+='<div class="card feedback '+(ok?'ok':'bad')+'"><p class="eyebrow">'+(ok?'Correct':'Not quite')+'</p><p>'+esc(q.explanation||'')+'</p><button class="primary small" onclick="nextQ()">'+(quiz.i+1>=quiz.list.length?'See results':'Next question')+'</button></div>';
+ }
+ $('modeBody').innerHTML=h;
+}
+function answerQ(i){
+ if(!quiz||quiz.answered)return;
+ const q=quiz.list[quiz.i];
+ quiz.picked=i;quiz.answered=true;
+ const ok=i===q.answer;
+ if(ok)quiz.correct++;else quiz.wrong.push(q);
+ quiz.res.push({q:q,pick:i,ok:ok});
+ S.today.questions=(S.today.questions||0)+1;
+ S.progress.answers[q.id]={last:today(),correct:ok};
+ store();buzz(ok?8:24);drawQuiz();
+}
+function nextQ(){
+ if(!quiz)return;
+ quiz.i++;quiz.picked=-1;quiz.answered=false;
+ if(quiz.i>=quiz.list.length)finishQuiz();
+ else drawQuiz();
+}
+function finishQuiz(){
+ if(!quiz||quiz.done)return;
+ quiz.done=true;clearInterval(tick);tick=null;
+ const n=quiz.list.length,correct=quiz.correct,pct=n?Math.round(correct/n*100):0;
+ const mins=Math.max(1,Math.round((Date.now()-quiz.start)/60000));
+ S.today.minutes=(S.today.minutes||0)+mins;
+ if(quiz.key){
+  const p=ensure(quiz.key);
+  p.test.attempts=(p.test.attempts||0)+1;
+  p.test.last=pct;
+  p.test.best=Math.max(p.test.best||0,pct);
+  p.test.correct=(p.test.correct||0)+correct;
+  p.test.total=(p.test.total||0)+n;
+ }
+ S.tests.unshift({id:'t'+Date.now(),date:today(),title:quiz.title,subject:quiz.sub,chapter:quiz.chapter,score:correct,total:n,pct:pct,minutes:mins});
+ S.tests=S.tests.slice(0,30);
+ quiz.wrong.forEach(q=>addRevisit(q,quiz));
+ store();
+ drawResults();
+}
+function drawResults(){
+ if(!quiz)return;
+ const n=quiz.list.length,correct=quiz.correct,pct=n?Math.round(correct/n*100):0;
+ const mins=Math.max(1,Math.round((Date.now()-quiz.start)/60000));
+ $('modeTop').innerHTML=topBar(true,'Test complete',quiz.title);
+ let h='<div class="card scoreHero"><p class="eyebrow">Score</p><div class="big">'+correct+'<span>/'+n+'</span></div><p class="muted">'+pct+'% accuracy · '+mins+' min</p></div>';
+ h+='<div class="grid2"><button class="ghost" onclick="retryWrong()">Retry wrong</button><button class="primary" onclick="back()">Done</button></div>';
+ h+='<div class="card"><p class="eyebrow">Review</p>';
+ quiz.res.forEach((r,i)=>{
+  h+='<div class="reviewRow"><span class="dot '+(r.ok?'ok':'bad')+'"></span><div><b>'+(i+1)+'.</b> '+esc(r.q.question)+'</div></div>';
+ });
+ h+='</div>';
+ $('modeBody').innerHTML=h;
+}
+function retryWrong(){
+ if(!quiz||!quiz.wrong.length){toast('Nothing wrong to retry');return;}
+ startQuiz(quiz.wrong,{count:quiz.wrong.length,limit:0,title:quiz.title+' · retry',key:quiz.key,sub:quiz.sub,chapter:quiz.chapter});
+}
+function quitQuiz(){
+ if(!quiz)return;
+ if(quiz.done){back();return;}
+ confirmSheet('Leave this test?','Your answers in this attempt will not be saved.',function(){
+  clearInterval(tick);tick=null;quiz=null;back();
+ });
+}
+function addRevisit(q,ctx){
+ if(!q||!q.id)return;
+ S.revisit=S.revisit.filter(x=>x.id!==q.id);
+ const d=new Date();d.setDate(d.getDate()+1);
+ S.revisit.push({id:q.id,question:q.question,due:fmtDate(d),chapter:ctx&&ctx.chapter?ctx.chapter:(cur.ch?cur.ch.title:''),key:ctx&&ctx.key?ctx.key:''});
+ S.revisit=S.revisit.slice(-100);
+}
+'use strict';
+/* Synapse practice, settings, mentor, drawer, sheets and boot */
+
+/* ---------- practice ---------- */
+function drawPractice(){
+ const tests=S.tests||[];
+ const avg=tests.length?Math.round(tests.reduce((a,t)=>a+(t.pct||0),0)/tests.length):0;
+ const best=tests.length?Math.max.apply(null,tests.map(t=>t.pct||0)):0;
+ $('practiceTop').innerHTML=logoBar('Practice','Build tests from any chapter');
+ let h='';
+ h+='<div class="statGrid"><div class="stat"><p class="eyebrow">Tests</p><b>'+tests.length+'</b><span>attempts</span></div><div class="stat"><p class="eyebrow">Average</p><b>'+avg+'%</b><span>accuracy</span></div><div class="stat"><p class="eyebrow">Best</p><b>'+best+'%</b><span>score</span></div></div>';
+ h+='<div class="card testLaunch"><div class="rowBetween"><div style="display:flex;gap:11px;align-items:center"><div class="testIcon">'+I.test+'</div><div><b>Build a test</b><p class="muted small" style="margin:2px 0 0">Pick chapters, count and time.</p></div></div></div>';
+ h+='<div class="grid2"><button class="ghost" onclick="quickPractice(10,0)">Quick 10</button><button class="primary" onclick="openBuilder()">Choose chapters</button></div></div>';
+ h+='<div class="sectionHead"><h2>Quick start</h2><span class="small muted">Shuffled</span></div>';
+ h+='<div class="quickRow"><button class="chipBtn" onclick="quickPractice(10,0)">10 questions</button><button class="chipBtn" onclick="quickPractice(20,0)">20 questions</button><button class="chipBtn" onclick="quickPractice(30,30)">30 in 30 min</button><button class="chipBtn" onclick="neetMix()">NEET mix · 24 min</button></div>';
+
+ const due=(S.revisit||[]).filter(x=>!x.due||x.due<=today()).length;
+ h+='<div class="sectionHead"><h2>Revisit</h2><button class="textBtn" onclick="openRevisit()">Open</button></div>';
+ h+='<div class="card"><div class="rowBetween"><div><b>'+(due?due+' due now':'Nothing due')+'</b><p class="muted small" style="margin:2px 0 0">Wrong answers return here the next day.</p></div><div class="testIcon" style="background:rgba(var(--accent-rgb),.1);color:var(--accent)">'+I.refresh+'</div></div></div>';
+
+ h+='<div class="sectionHead"><h2>History</h2><span class="small muted">Last '+Math.min(tests.length,10)+'</span></div>';
+ if(!tests.length)h+=emptyCard('No tests yet','Your finished attempts will appear here.');
+ else{
+  h+='<div class="listCard">';
+  tests.slice(0,10).forEach(t=>{
+   h+='<button class="chapterRow" onclick="testInfo(\''+esc(t.id)+'\')"><div class="num">'+esc(String(t.pct||0))+'</div><div class="grow"><b>'+esc(t.title||'Test')+'</b><span>'+esc(pretty(t.date))+' · '+t.score+'/'+t.total+' correct</span></div><div class="chev">'+I.arrow+'</div></button>';
   });
-  return arr;
+  h+='</div>';
+ }
+ $('practiceBody').innerHTML=h;
 }
-async function startPracticeMix(){
-  var opened=Object.keys(S.progress.chapters);
-  for(var i=0;i<opened.length;i++){var p=opened[i].split("|"),ch=getChapters(p[0],p[1]).find(function(c){return c.id===p[2];});if(ch&&ch.path)await loadTopic(ch);}
-  var qs=practiceQuestions();
-  if(!qs.length){toast("Open a chapter first");return;}
-  current.chapter={title:"Practice Mix"};
-  $("modeTitle").textContent="Practice Mix";$("modeMeta").textContent=qs.length+" questions";
-  testState={questions:qs.slice(0,10),i:0,score:0};
-  pushNav("mode");drawQuestion();
+async function quickPractice(n,limit){
+ const list=contentChapters();
+ if(!list.length){toast('No chapter content yet');return;}
+ let qs=[];
+ for(const x of list){const t=await loadTopic(x.ch);if(t&&t.questions)qs=qs.concat(t.questions);}
+ if(!qs.length){toast('No questions available yet');return;}
+ stack.push({v:'mode'});V='mode';show('mode');
+ startQuiz(qs,{count:n,limit:limit||0,title:'Practice test'});
+}
+async function neetMix(){
+ const buckets={biology:[],chemistry:[],physics:[],maths:[]};
+ for(const x of contentChapters()){
+  const t=await loadTopic(x.ch);
+  if(t&&t.questions)buckets[x.sub]=(buckets[x.sub]||[]).concat(t.questions.filter(q=>q&&q.type==='mcq'&&q.options&&q.options.length));
+ }
+ const want={biology:10,chemistry:6,physics:4,maths:0};
+ const seen={},picks=[];
+ ['biology','chemistry','physics','maths'].forEach(sub=>{
+  shuffle(buckets[sub]||[]).slice(0,want[sub]||0).forEach(q=>{if(!seen[q.id]){seen[q.id]=1;picks.push(q);}});
+ });
+ if(picks.length<20){
+  const rest=[];
+  Object.keys(buckets).forEach(sub=>buckets[sub].forEach(q=>{if(!seen[q.id]){seen[q.id]=1;rest.push(q);}}));
+  shuffle(rest).slice(0,20-picks.length).forEach(q=>picks.push(q));
+ }
+ if(!picks.length){toast('No questions available yet');return;}
+ stack.push({v:'mode'});V='mode';show('mode');
+ startQuiz(picks,{count:20,limit:24,title:'NEET mix'});
+}
+function testInfo(id){
+ const t=(S.tests||[]).find(x=>x.id===id);if(!t)return;
+ openSheet('<h2>'+esc(t.title||'Test')+'</h2><p class="muted small">'+esc(pretty(t.date))+' · '+t.minutes+' min</p><div class="card" style="text-align:center;padding:22px"><div class="bigNum" style="font-size:2.4rem">'+t.score+'<span style="font-size:1.1rem;color:var(--dim)">/'+t.total+'</span></div><p class="muted" style="margin:6px 0 0">'+t.pct+'% accuracy</p></div><button class="primary big" onclick="closeSheet()">Close</button>');
+}
+
+/* ---------- test builder ---------- */
+function openBuilder(){
+ const list=contentChapters();
+ if(!list.length){toast('No chapter content yet');return;}
+ builder.list=list;
+ if(!builder.sel){builder.sel={};list.forEach(x=>builder.sel[x.key]=true);}
+ else{const next={};list.forEach(x=>{if(builder.sel[x.key])next[x.key]=true;});builder.sel=next;}
+ drawBuilderSheet();
+}
+function drawBuilderSheet(){
+ const groups={};
+ builder.list.forEach(x=>{(groups[x.sub]=groups[x.sub]||[]).push(x);});
+ let h='<h2>Build a test</h2><p class="muted small">Pick chapters, question count and time.</p><div class="pickList">';
+ Object.keys(groups).forEach(sub=>{
+  h+='<div class="pickGroup"><div class="pickHead"><b>'+esc(subjectName(sub))+'</b><button class="textBtn" onclick="pickAll(\''+sub+'\')">Toggle all</button></div>';
+  groups[sub].forEach(x=>{
+   h+='<label class="checkRow"><input type="checkbox" '+(builder.sel[x.key]?'checked':'')+' onchange="togglePick(\''+x.key+'\',this.checked)"><span>Class '+x.cls+' · '+esc(x.ch.title)+'</span></label>';
+  });
+  h+='</div>';
+ });
+ h+='</div><p class="eyebrow">Questions</p><div class="chipRow" style="margin-bottom:10px">'+[10,20,30].map(n=>'<button class="chipBtn '+(builder.count===n?'active':'')+'" onclick="setBuildCount('+n+')">'+n+'</button>').join('')+'</div>';
+ h+='<p class="eyebrow">Time</p><div class="chipRow" style="margin-bottom:14px">'+[[0,'No timer'],[10,'10 min'],[20,'20 min'],[30,'30 min'],[45,'45 min'],[60,'60 min']].map(x=>'<button class="chipBtn '+(builder.limit===x[0]?'active':'')+'" onclick="setBuildLimit('+x[0]+')">'+x[1]+'</button>').join('')+'</div>';
+ h+='<button class="primary big" onclick="startBuilder()">Start test</button>';
+ openSheet(h);
+}
+function togglePick(key,on){builder.sel[key]=on;}
+function pickAll(sub){
+ const list=builder.list.filter(x=>x.sub===sub);
+ const all=list.every(x=>builder.sel[x.key]);
+ list.forEach(x=>{if(all)delete builder.sel[x.key];else builder.sel[x.key]=true;});
+ drawBuilderSheet();buzz(6);
+}
+function setBuildCount(n){builder.count=n;drawBuilderSheet();buzz(6);}
+function setBuildLimit(m){builder.limit=m;drawBuilderSheet();buzz(6);}
+async function startBuilder(){
+ const picked=builder.list.filter(x=>builder.sel[x.key]);
+ if(!picked.length){toast('Pick at least one chapter');return;}
+ closeSheet();
+ let qs=[];
+ for(const x of picked){const t=await loadTopic(x.ch);if(t&&t.questions)qs=qs.concat(t.questions);}
+ if(!qs.length){toast('No questions in those chapters');return;}
+ stack.push({v:'mode'});V='mode';show('mode');
+ startQuiz(qs,{count:builder.count,limit:builder.limit,title:'Practice test'});
+}
+
+/* ---------- formula vault and revisit ---------- */
+function openPanel(title,sub,html){
+ if(menuOpen)closeMenu();
+ pushView({v:'mode'});V='mode';
+ $('modeTop').innerHTML=topBar(true,title,sub||'');
+ $('modeBody').innerHTML=html;
+ show('mode');
+}
+async function openVault(){
+ const list=contentChapters();
+ let fs=[];
+ for(const x of list){const t=await loadTopic(x.ch);if(t&&t.formulas)fs=fs.concat(t.formulas);}
+ let h=fs.length?'':'';
+ fs.forEach(f=>{h+='<div class="card"><p class="eyebrow">'+esc(f.name)+'</p><div class="formula">'+esc(f.expression)+'</div><p>'+esc(f.meaning)+'</p><p class="muted small" style="margin:0">Units: '+esc(f.units||'-')+'</p></div>';});
+ if(!fs.length)h=emptyCard('No formulas','Open a chapter with content first.');
+ openPanel('Formula vault',fs.length+' formulas',h);
 }
 function openRevisit(){
-  $("modeTitle").textContent="Revisit";$("modeMeta").textContent="Scheduled repair";
-  $("modeBody").innerHTML=S.revisit.length?S.revisit.map(function(x){return '<div class="card"><p class="eyebrow">'+(x.due<=today()?"Due now":"Due "+pretty(x.due))+'</p><h2>'+esc(x.chapter||"Question")+'</h2><p>'+esc(x.question)+'</p></div>';}).join(""):empty("Nothing to revisit","Wrong answers appear here.");
-  pushNav("mode");
-}
-async function openFormulaVault(){
-  var opened=Object.keys(S.progress.chapters);
-  for(var i=0;i<opened.length;i++){var p=opened[i].split("|"),ch=getChapters(p[0],p[1]).find(function(c){return c.id===p[2];});if(ch&&ch.path)await loadTopic(ch);}
-  var fs=[];Object.keys(topicCache).forEach(function(k){(topicCache[k].formulas||[]).forEach(function(f){fs.push(f);});});
-  $("modeTitle").textContent="Formula Vault";$("modeMeta").textContent=fs.length+" formulas";
-  $("modeBody").innerHTML=fs.length?fs.map(function(f){return '<div class="card"><p class="eyebrow">'+esc(f.name)+'</p><div class="formula">'+esc(f.expression)+'</div><p>'+esc(f.meaning)+'</p></div>';}).join(""):empty("No formulas","Open a chapter first.");
-  pushNav("mode");
-}
-
-function openMentor(){
-  $("modeTitle").textContent="Synapse Mentor";$("modeMeta").textContent="Offline AI";
-  $("modeBody").innerHTML='<div class="card" style="text-align:center;padding:30px 20px"><div class="orb" style="margin:0 auto 14px;width:64px;height:64px"><span class="orbGlow"></span>'+ICONS.sparkle+'</div><h2>Coming next, not active yet</h2><p class="muted">The offline AI needs a one-time model download. This screen is being built first.</p></div><div class="card"><p class="eyebrow">What it will do</p><p>• Explain any topic in simpler words</p><p>• Generate fresh quizzes every time</p><p>• Check your written answers</p><p>• Suggest what to revise next</p></div>';
-  fillIcons($("mode"));
-  pushNav("mode");
-}
-function openAbout(){replaceNav("settings");setTimeout(function(){openAcc("about");var el=$("settings").querySelector('[data-key="about"]');if(el)el.scrollIntoView({behavior:"smooth"});},60);}
-
-function drawSettings(){
-  pills("brightRow",[["dark","Dark"],["light","Light"],["amoled","AMOLED"]],S.prefs.bright,function(v){S.prefs.bright=v;paint();store();drawSettings();});
-  drawSwatches();
-  pills("glassRow",[["on","On"],["off","Off"]],S.prefs.glass,function(v){S.prefs.glass=v;paint();store();drawSettings();});
-  $("glassBox").classList.toggle("hidden",S.prefs.glass!=="on");
-  $("glassOp").value=S.prefs.glassOp;
-  $("glassOpText").textContent="Fill "+S.prefs.glassOp+"%";
-  $("glassOp").oninput=function(){S.prefs.glassOp=parseInt(this.value,10);$("glassOpText").textContent="Fill "+S.prefs.glassOp+"%";paint();store();};
-  $("fontSlider").value=S.prefs.font;
-  $("fontText").textContent=S.prefs.font+" px";
-  $("fontSlider").oninput=function(){S.prefs.font=parseInt(this.value,10);$("fontText").textContent=S.prefs.font+" px";paint();store();};
-  pills("motionRow",[["on","On"],["off","Reduced"]],S.prefs.motion,function(v){S.prefs.motion=v;paint();store();drawSettings();});
-  pills("hapticRow",[["on","On"],["off","Off"]],S.prefs.haptics,function(v){S.prefs.haptics=v;store();drawSettings();buzz();});
-  $("setName").value=S.profile.name||"";
-  $("setExamField").textContent=S.profile.exam?pretty(S.profile.exam):"Choose date";
-  pills("setGoal",[["neet","NEET"],["jee","JEE"],["boards","Boards"]],S.profile.goal,function(v){S.profile.goal=v;store();drawSettings();});
-  $("boardSettings").classList.toggle("hidden",S.profile.goal!=="boards");
-  pills("setClass",[["11","Class 11"],["12","Class 12"]],S.profile.cls,function(v){S.profile.cls=v;store();drawSettings();});
-  pills("setStream",[["pcm","PCM"],["pcb","PCB"],["pcmb","PCMB"]],S.profile.stream,function(v){S.profile.stream=v;store();drawSettings();});
-  $("backupText").value=JSON.stringify(S);
-  $("aboutBuild").textContent=$("buildNum").textContent;
-  applyAccState();
-  fillIcons($("settings"));
-}
-function drawSwatches(){
-  var w=$("accentRow");w.innerHTML="";
-  ACCENTS.forEach(function(a){var b=document.createElement("button");b.style.background="linear-gradient(135deg,"+ACCENT_HEX[a]+",rgba(0,0,0,.15))";if(S.prefs.accent===a)b.className="on";b.onclick=function(){S.prefs.accent=a;paint();store();drawSwatches();buzz(8);};w.appendChild(b);});
-}
-function toggleAcc(key){
-  var open=!!(S.meta.accOpen&&S.meta.accOpen[key]);
-  S.meta.accOpen=S.meta.accOpen||{};
-  S.meta.accOpen[key]=!open;
-  store();applyAccState();buzz(8);
-}
-function openAcc(key){S.meta.accOpen=S.meta.accOpen||{};S.meta.accOpen[key]=true;store();applyAccState();}
-function applyAccState(){
-  document.querySelectorAll(".accordion").forEach(function(a){
-    var k=a.getAttribute("data-key");
-    a.classList.toggle("open",!!(S.meta.accOpen&&S.meta.accOpen[k]));
+ const list=(S.revisit||[]).slice().sort((a,b)=>String(a.due).localeCompare(String(b.due)));
+ let h='';
+ if(!list.length)h=emptyCard('Nothing to revisit','Wrong answers from tests will appear here.');
+ else{
+  list.forEach(x=>{
+   h+='<div class="card"><p class="eyebrow">'+esc(x.due<=today()?'Due now':'Due '+pretty(x.due))+'</p><h2>'+esc(x.chapter||'Question')+'</h2><p class="muted small">'+esc(x.question)+'</p></div>';
   });
+  h+='<button class="ghost" style="width:100%" onclick="clearRevisit()">Clear revisit list</button>';
+ }
+ openPanel('Revisit',list.length+' saved',h);
 }
-function saveProfile(){
-  if($("setName").value.trim())S.profile.name=$("setName").value.trim();
-  store();toast("Profile saved");
+function clearRevisit(){
+ confirmSheet('Clear revisit list?','Saved wrong answers will be removed.',function(){S.revisit=[];store();openRevisit();});
+}
+
+/* ---------- settings ---------- */
+function switchRow(key,label,desc){
+ return '<div class="rowItem"><div class="grow"><b>'+esc(label)+'</b><small>'+esc(desc)+'</small></div><button class="switch" data-on="'+(S.prefs[key]==='on'?'1':'0')+'" onclick="togglePref(\''+key+'\')"></button></div>';
+}
+function togglePref(key){
+ S.prefs[key]=S.prefs[key]==='on'?'off':'on';
+ store();paint();drawSettings();
+ if(key==='sound'&&S.prefs[key]==='on')tickSound();
+ buzz();
+}
+function drawSettings(){
+ $('settingsTop').innerHTML=logoBar('Settings',goalLine(),'');
+ let h='';
+ h+='<div class="group"><p class="groupTitle">Appearance</p><div class="groupCard">';
+ h+='<div class="rowItem column"><b>Theme</b><div class="segmented tight" style="margin-top:8px">'+[['dark','Dark'],['light','Light']].map(x=>'<button class="'+(S.prefs.theme===x[0]?'active':'')+'" onclick="setTheme(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
+ h+='<div class="rowItem column"><b>Accent</b><div class="swatches" style="margin-top:10px">'+ACCENTS.map(a=>'<button class="swatch '+(S.prefs.accent===a?'active':'')+'" style="--sw:'+ACCENT_HEX[a]+'" onclick="setAccent(\''+a+'\')"></button>').join('')+'</div></div>';
+ h+=switchRow('glass','Liquid glass','Frosted dock, bars and sheets');
+ h+='<div class="rowItem column"><b>Glass transparency</b><small>From fully clear to softly frosted</small><div class="rangeWrap"><input type="range" min="0" max="100" value="'+S.prefs.glassOp+'" '+(S.prefs.glass==='on'?'':'disabled')+' oninput="setGlassOp(this.value)"><span id="glassVal">'+S.prefs.glassOp+'%</span></div></div>';
+ h+='<div class="rowItem column"><b>Font size</b><small>Comfortable reading</small><div class="rangeWrap"><input type="range" min="14" max="20" value="'+S.prefs.font+'" oninput="setFont(this.value)"><span id="fontVal">'+S.prefs.font+'px</span></div></div>';
+ h+=switchRow('motion','Reduce motion','Turn off transitions and animations');
+ h+='</div></div>';
+
+ h+='<div class="group"><p class="groupTitle">Feedback</p><div class="groupCard">';
+ h+=switchRow('haptics','Haptics','A small vibration on taps');
+ h+=switchRow('sound','Touch sound','A quiet click on buttons');
+ h+='</div></div>';
+
+ h+='<div class="group"><p class="groupTitle">Study</p><div class="groupCard">';
+ h+='<div class="rowItem"><div class="grow"><b>Daily target</b><small>Chapters per day</small></div><div class="stepper"><button onclick="stepTarget(-1)">-</button><b>'+S.daily.target+'</b><button onclick="stepTarget(1)">+</button></div></div>';
+ h+='<div class="rowItem"><div class="grow"><b>Exam date</b><small>'+esc(pretty(S.profile.exam))+' · '+esc(mdText(daysLeft()))+'</small></div><button class="dateChip" onclick="openDateSheet()">'+I.cal+' Edit</button></div>';
+ h+='<div class="rowItem column"><b>Target exam</b><div class="segmented tight" style="margin-top:8px">'+[['neet','NEET'],['jee','JEE'],['boards','Boards'],['iat','IAT']].map(x=>'<button class="'+(S.profile.goal===x[0]?'active':'')+'" onclick="setGoal(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
+ if(S.profile.goal==='boards'){
+  h+='<div class="rowItem column"><b>Class</b><div class="segmented tight" style="margin-top:8px">'+[['11','Class 11'],['12','Class 12']].map(x=>'<button class="'+(S.profile.cls===x[0]?'active':'')+'" onclick="setBoardClass(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
+  h+='<div class="rowItem column"><b>Stream</b><div class="segmented tight" style="margin-top:8px">'+[['pcm','PCM'],['pcb','PCB'],['pcmb','PCMB']].map(x=>'<button class="'+(S.profile.stream===x[0]?'active':'')+'" onclick="setStream(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
+ }
+ h+='</div></div>';
+
+ h+='<div class="group"><p class="groupTitle">Profile</p><div class="groupCard">';
+ h+='<div class="rowItem column"><b>Name</b><input id="setName" value="'+esc(S.profile.name)+'" maxlength="24" style="margin-top:8px"><button class="primary small" style="margin-top:10px" onclick="saveName()">Save name</button></div>';
+ h+='</div></div>';
+
+ h+='<div class="group"><p class="groupTitle">Data</p><div class="groupCard">';
+ h+='<div class="rowItem"><div class="grow"><b>Backup progress</b><small>Copy a text backup</small></div><button class="iconBtn" onclick="openBackup()">'+I.download+'</button></div>';
+ h+='<div class="rowItem"><div class="grow"><b>Restore backup</b><small>Paste a previous backup</small></div><button class="iconBtn" onclick="openRestore()">'+I.upload+'</button></div>';
+ h+='<div class="rowItem danger"><div class="grow"><b>Reset everything</b><small>Delete all progress on this phone</small></div><button class="iconBtn" onclick="askReset()">'+I.trash+'</button></div>';
+ h+='</div></div>';
+
+ h+='<div class="group"><p class="groupTitle">About</p><div class="groupCard">';
+ h+='<div class="rowItem"><div class="grow"><b>Synapse</b><small>Offline revision for NEET, JEE, Boards and IAT</small></div><span class="badge">v'+esc(BUILD)+'</span></div>';
+ h+='<div class="rowItem" onclick="openAbout()"><div class="grow"><b>About this build</b><small>Version, storage and credits</small></div><div class="chev">'+I.arrow+'</div></div>';
+ h+='</div></div>';
+ h+='<p class="footer">Made for focused, offline study.</p>';
+ $('settingsBody').innerHTML=h;
+}
+function setTheme(t){S.prefs.theme=t;store();paint();drawSettings();buzz();}
+function setAccent(a){S.prefs.accent=a;store();paint();drawSettings();buzz();}
+function setGlassOp(v){S.prefs.glassOp=+v;store();paint();const el=$('glassVal');if(el)el.textContent=v+'%';}
+function setFont(v){S.prefs.font=+v;store();paint();const el=$('fontVal');if(el)el.textContent=v+'px';}
+function stepTarget(n){S.daily.target=Math.max(1,Math.min(20,(S.daily.target||3)+n));store();drawSettings();buzz(6);}
+function setGoal(g){
+ S.profile.goal=g;store();
+ if(!subjects().includes(cur.sub))cur.sub=subjects()[0];
+ drawSettings();toast('Target set to '+goalNameOf(g));buzz();
+}
+function setBoardClass(c){S.profile.cls=c;store();drawSettings();buzz();}
+function setStream(s){S.profile.stream=s;store();drawSettings();buzz();}
+function saveName(){const el=$('setName');const v=el?el.value.trim():'';if(!v){toast('Enter a name');return;}S.profile.name=v;store();drawSettings();toast('Name saved');}
+
+/* ---------- date, backup, restore ---------- */
+function openDateSheet(){
+ if(menuOpen)closeMenu();
+ const presets=examPresets(S.profile.goal);
+ let h='<h2>Exam date</h2><p class="muted small">The home screen counts down to this date.</p>';
+ h+='<div class="chipRow" style="margin-bottom:12px">'+presets.map(x=>'<button class="chipBtn" onclick="setDateField(\''+x[1]+'\')">'+esc(x[0])+'</button>').join('')+'</div>';
+ h+='<div class="card"><p class="eyebrow">Exact date</p><input type="date" id="dateInput" value="'+(S.profile.exam||today())+'"></div>';
+ h+='<button class="primary big" onclick="saveDate()">Save date</button>';
+ openSheet(h);
+}
+function setDateField(d){const el=$('dateInput');if(el)el.value=d;buzz(6);}
+function saveDate(){
+ const el=$('dateInput');const v=el?el.value:'';
+ if(!v){toast('Choose a date');return;}
+ S.profile.exam=v;store();closeSheet();drawHome();toast('Exam date saved');
+}
+function openBackup(){
+ openSheet('<h2>Backup</h2><p class="muted small">Copy this text somewhere safe. It contains all progress on this phone.</p><textarea class="backupText" id="backupText" readonly onclick="this.select()">'+esc(JSON.stringify(S))+'</textarea><button class="primary big" onclick="copyBackup()">Copy backup</button>');
 }
 function copyBackup(){
-  var t=$("backupText");t.select();
-  try{document.execCommand("copy");}catch(e){}
-  if(navigator.clipboard)navigator.clipboard.writeText(t.value).catch(function(){});
-  toast("Backup copied");
+ const t=$('backupText');if(!t)return;t.select();
+ try{document.execCommand('copy');}catch(e){}
+ if(navigator.clipboard)navigator.clipboard.writeText(t.value).catch(function(){});
+ toast('Backup copied');
 }
-function toggleRestore(){$("restoreBox").classList.toggle("hidden");}
-function askRestore(){
-  confirmSheet("Restore backup?","This replaces your current progress with the pasted text.",function(){
-    try{S=migrate(JSON.parse($("restoreText").value));store();paint();toast("Restored");navStack=["home"];show("home");}
-    catch(e){toast("That backup text is not valid");}
-  });
+function openRestore(){
+ openSheet('<h2>Restore</h2><p class="muted small">Paste a backup text below. This replaces current progress.</p><textarea class="backupText" id="restoreText" placeholder="Paste backup text here"></textarea><button class="primary big" onclick="doRestore()">Restore backup</button>');
+}
+function doRestore(){
+ const el=$('restoreText');if(!el)return;
+ try{
+  const n=migrate(JSON.parse(el.value));
+  S=n;store();paint();bootDay();closeSheet();goTab('home');toast('Backup restored');
+ }catch(e){toast('That backup text is not valid');}
 }
 function askReset(){
-  confirmSheet("Reset everything?","All progress on this phone will be deleted. This cannot be undone.",function(){
-    localStorage.removeItem(SAVE_KEY);location.reload();
-  });
+ confirmSheet('Reset everything?','All progress, tests and settings on this phone will be deleted. This cannot be undone.',function(){
+  try{localStorage.removeItem(KEY);}catch(e){}
+  location.reload();
+ });
+}
+function openAbout(){
+ if(menuOpen)closeMenu();
+ openSheet('<h2>About Synapse</h2><p class="muted small">Version '+esc(BUILD)+' · save schema '+SCHEMA+'</p><div class="card"><p>Synapse is an offline revision app for Class 11 and 12 Physics, Chemistry, Biology and Maths, built around NEET, JEE, Boards and IAT.</p><p class="muted small">Your progress is stored only on this phone. The app works without internet once installed.</p></div><button class="primary big" onclick="closeSheet()">Close</button>');
 }
 
-function confirmSheet(title,body,onOk){
-  $("confirmTitle").textContent=title;
-  $("confirmBody").textContent=body;
-  $("confirmSheet").classList.add("open");
-  $("confirmOk").onclick=function(){closeConfirm();onOk();};
-  buzz();
-}
-function closeConfirm(){$("confirmSheet").classList.remove("open");}
-
-var cal={field:"",kind:"",y:0,m:0,val:""};
-function openCalendar(fieldId,kind){
-  cal.field=fieldId;cal.kind=kind;
-  var base=S.profile.exam?S.profile.exam:today();
-  var p=base.split("-");cal.y=parseInt(p[0],10);cal.m=parseInt(p[1],10)-1;cal.val=S.profile.exam||"";
-  drawCal();$("calSheet").classList.add("open");
-}
-function closeCal(){$("calSheet").classList.remove("open");}
-function calMove(d){cal.m+=d;if(cal.m<0){cal.m=11;cal.y--;}if(cal.m>11){cal.m=0;cal.y++;}drawCal();buzz(6);}
-function calToday(){var t=today();cal.val=t;applyCalDate(t);}
-function drawCal(){
-  var names=["January","February","March","April","May","June","July","August","September","October","November","December"];
-  $("calTitle").textContent=names[cal.m]+" "+cal.y;
-  var first=new Date(cal.y,cal.m,1).getDay();
-  var dim=new Date(cal.y,cal.m+1,0).getDate();
-  var prev=new Date(cal.y,cal.m,0).getDate();
-  var g=$("calGrid");g.innerHTML="";
-  for(var cell=0;cell<42;cell++){
-    var day,off=0;
-    if(cell<first){day=prev-first+cell+1;off=-1;}
-    else if(cell>=first+dim){day=cell-first-dim+1;off=1;}
-    else day=cell-first+1;
-    var dt=new Date(cal.y,cal.m+off,day);
-    var txt=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
-    var b=document.createElement("button");b.className="calDay";b.textContent=day;
-    if(off!==0)b.className+=" other";
-    if(txt===today())b.className+=" today";
-    if(txt===cal.val)b.className+=" sel";
-    (function(t){b.onclick=function(){cal.val=t;applyCalDate(t);};})(txt);
-    g.appendChild(b);
-  }
-  fillIcons($("calSheet"));
-}
-function applyCalDate(txt){
-  closeCal();buzz();
-  if(cal.kind==="exam"){setExamDate(txt);}
-  if(cal.kind==="exam2"){S.profile.exam=txt;$("setExamField").textContent=pretty(txt);store();}
+/* ---------- mentor ---------- */
+function drawMentor(){
+ $('mentorTop').innerHTML=logoBar('Mentor','Offline AI study partner');
+ let h='';
+ h+='<div class="card mentorHero"><div class="orb">'+I.sparkle+'</div><p class="eyebrow">Synapse Mentor</p><h2>Not installed yet</h2><p class="muted small">The offline model is planned for after Wave Optics is finished. It will run fully on this phone.</p><span class="badge">Planned</span></div>';
+ h+='<div class="card"><p class="eyebrow">What it will do</p>';
+ h+='<div class="feature">'+I.check+'<span>Explain any topic in simpler words</span></div>';
+ h+='<div class="feature">'+I.check+'<span>Generate fresh practice questions</span></div>';
+ h+='<div class="feature">'+I.check+'<span>Check written answers against a mark scheme</span></div>';
+ h+='<div class="feature">'+I.check+'<span>Suggest what to revise next from your progress</span></div>';
+ h+='<div class="feature">'+I.check+'<span>Add tasks and read completion from your Do It app</span></div>';
+ h+='</div>';
+ h+='<div class="card"><p class="eyebrow">How it stays offline</p><p class="muted small">A small quantised model is downloaded once, then runs locally. No account, no cloud, no data leaving the phone.</p></div>';
+ $('mentorBody').innerHTML=h;
 }
 
-function initBackButton(){
+/* ---------- drawer ---------- */
+function openMenu(){
+ drawMenu();
+ $('menu').classList.add('open');$('shade').classList.add('open');
+ $('menu').setAttribute('aria-hidden','false');menuOpen=true;buzz();
+}
+function closeMenu(){
+ $('menu').classList.remove('open');$('shade').classList.remove('open');
+ $('menu').setAttribute('aria-hidden','true');menuOpen=false;
+}
+function donut(pct,size){
+ const r=26,c=2*Math.PI*r,off=c*(1-Math.max(0,Math.min(100,pct))/100);
+ return '<svg width="'+(size||72)+'" height="'+(size||72)+'" viewBox="0 0 64 64"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="var(--surface2)" stroke-width="8"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text)">'+pct+'%</text></svg>';
+}
+function drawMenu(){
+ const n=daysLeft(),pct=overallPct();
+ let h='<div class="drawerTop"><img class="brandLogo" src="img/logo.png" alt="Synapse" onerror="this.style.display=\'none\'"><button class="iconBtn" onclick="closeMenu()">'+I.close+'</button></div>';
+ h+='<div class="profileCard"><div class="avatar">'+esc((S.profile.name||'S').charAt(0).toUpperCase())+'</div><div><h2>'+esc(S.profile.name||'Student')+'</h2><p>'+esc(goalLine())+'</p></div></div>';
+ h+='<div class="card countdown"><div class="countRow"><div><p class="eyebrow">Countdown</p><div class="bigNum" style="font-size:2.2rem">'+(n>=0?n:0)+'</div><p class="muted small">days left</p></div><button class="dateChip" onclick="openDateSheet()">'+I.cal+' '+esc(pretty(S.profile.exam))+'</button></div><div class="bar"><i style="width:'+Math.max(3,Math.min(100,100-n/365*100))+'%"></i></div><p class="muted small" style="margin:8px 0 0">'+esc(mdText(n))+'</p></div>';
+ h+='<div class="statGrid"><div class="stat"><p class="eyebrow">Streak</p><b>'+(S.streak.count||1)+'</b><span>days</span></div><div class="stat"><p class="eyebrow">Opened</p><b>'+openedCount()+'</b><span>chapters</span></div><div class="stat"><p class="eyebrow">Overall</p><b>'+pct+'%</b><span>progress</span></div></div>';
+ const done=S.today.chapters||0,target=S.daily.target||3;
+ h+='<div class="card"><div class="rowBetween"><div><p class="eyebrow">Today</p><b>'+done+' / '+target+' chapters</b></div><span class="chip">'+(S.today.questions||0)+' Qs</span></div><div class="bar"><i style="width:'+Math.min(100,done/target*100)+'%"></i></div></div>';
+ h+='<div class="donutWrap">'+donut(pct,78)+'<div class="bars">';
+ subjects().forEach(k=>{const p=subjectPct(k);h+='<div class="barRow"><b>'+esc(subjectName(k))+'</b><span class="barTrack"><i class="barFill" style="width:'+p+'%"></i></span><span>'+p+'%</span></div>';});
+ h+='</div></div>';
+ h+='<div class="drawerLinks">';
+ h+=menuLink('refresh','Revisit','Wrong answers, next day','openRevisit()');
+ h+=menuLink('formula','Formula vault','Every formula in one place','openVault()');
+ h+=menuLink('test','Practice','Build a mixed test','goTab(\'practice\')');
+ h+=menuLink('chart','Chapters','Browse the syllabus','goTab(\'chapters\')');
+ h+=menuLink('sliders','Settings','Theme, glass, profile','goTab(\'settings\')');
+ h+=menuLink('info','About','Version and credits','openAbout()');
+ h+='</div>';
+ h+='<p class="footer">Synapse v'+esc(BUILD)+'</p>';
+ $('menuBody').innerHTML=h;
+}
+function menuLink(icon,title,sub,fn){
+ return '<button onclick="'+fn+'">'+I[icon]+'<span><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span></button>';
+}
+
+/* ---------- sheet, toast, feedback ---------- */
+function openSheet(html){$('sheetBody').innerHTML=html;$('sheetWrap').classList.add('open');sheetOpen=true;}
+function closeSheet(){$('sheetWrap').classList.remove('open');sheetOpen=false;pending=null;}
+function confirmSheet(title,body,fn){
+ pending=fn;
+ openSheet('<h2>'+esc(title)+'</h2><p class="muted">'+esc(body)+'</p><div class="grid2"><button class="ghost" onclick="closeSheet()">Cancel</button><button class="primary" onclick="runConfirm()">Confirm</button></div>');
+}
+function runConfirm(){const fn=pending;pending=null;closeSheet();if(fn)fn();}
+function toast(t){const el=$('toast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove('show'),2200);}
+function buzz(ms){
+ if(!S||S.prefs.haptics!=='on')return;
+ try{const h=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(h&&h.impact){h.impact({style:(ms||8)>=24?'MEDIUM':'LIGHT'});return;}}catch(e){}
+ try{if(navigator.vibrate)navigator.vibrate(ms||8);}catch(e){}
+}
+let AC=null;
+function tickSound(){
+ if(!S||S.prefs.sound!=='on')return;
+ try{
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==='suspended')AC.resume();
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type='sine';o.frequency.value=1046;
+  g.gain.setValueAtTime(.03,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.05);
+  o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.06);
+ }catch(e){}
+}
+function fillIcons(root){
+ (root||document).querySelectorAll('[data-ic],[data-icon]').forEach(el=>{
+  const k=el.getAttribute('data-ic')||el.getAttribute('data-icon');
+  if(I[k])el.innerHTML=I[k];
+ });
+}
+
+/* ---------- boot ---------- */
+function initBack(){
+ let native=false;
+ try{native=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}catch(e){}
+ if(native){
   try{
-    if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App){
-      window.Capacitor.Plugins.App.addListener("backButton",function(){back();});
-    }
+   const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+   if(A&&A.addListener)A.addListener('backButton',()=>back());
   }catch(e){}
-  window.addEventListener("popstate",function(){});
+  return;
+ }
+ document.addEventListener('backbutton',e=>{e.preventDefault();back();},false);
+ try{
+  history.pushState({synapse:1},'');
+  window.addEventListener('popstate',()=>{history.pushState({synapse:1},'');back();});
+ }catch(e){}
 }
-
 async function init(){
-  fillIcons(document);
-  paint();bootDay();
-  await loadIndex();
-  fetch("build.txt").then(function(r){return r.text();}).then(function(t){$("buildNum").textContent=t.trim();}).catch(function(){});
-  $("splashLogo").onerror=function(){this.style.display="none";};
-  initBackButton();
-  document.addEventListener("pointerdown",function(e){var t=e.target.closest("button,.tap,.item,.calDay,.swatches button");if(t&&!t.disabled)buzz(8);},{passive:true});
-  setTimeout(function(){
-    $("splash").classList.add("gone");
-    setTimeout(function(){if($("splash"))$("splash").remove();},300);
-    if(S.done&&S.profile.goal){navStack=["home"];show("home");}
-    else{show("onboard");step(1);}
-  },1200);
+ fillIcons(document);
+ paint();bootDay();
+ await loadIndex();
+ fetch('build.txt').then(r=>r.ok?r.text():'').then(t=>{if(t)BUILD=t.trim();}).catch(()=>{});
+ initBack();
+ const sp0=$('splash');
+ if(sp0){const im=sp0.querySelector('img');if(im)im.onerror=()=>{im.style.display='none';};}
+ document.addEventListener('pointerdown',e=>{
+  const t=e.target.closest('button,.tap,.option,.calDay,.chipBtn,.swatch');
+  if(t&&!t.disabled){buzz(6);tickSound();}
+ },{passive:true});
+ setTimeout(()=>{
+  const sp=$('splash');
+  if(sp){sp.classList.add('gone');setTimeout(()=>{if(sp)sp.remove();},400);}
+  if(S.done&&S.profile.goal){goTab('home');}
+  else{show('onboard');ob.step=1;drawOnboard();}
+ },900);
 }
 init();

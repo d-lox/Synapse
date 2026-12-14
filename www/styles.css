@@ -5,13 +5,13 @@
   --accent:#7CF3E3;--accent2:#4DC9BA;--accentInk:#04110F;--accent-rgb:124,243,227;
   --glass-rgb:18,24,36;--glass-alpha:.2;--glass-blur:24px;
   --danger:#FF6B81;--ok:#5EF2A8;--warn:#FFC46B;
-  --radius:26px;--radius-sm:18px;--shadow:0 18px 46px rgba(0,0,0,.42);--font:16px;
+  --radius:26px;--radius-sm:18px;--shadow:0 18px 46px rgba(0,0,0,.42);--font:16px;color-scheme:dark;
 }
 html[data-theme="light"]{
   --bg:#EEF2F8;--bg2:#F8FAFE;--text:#0B1220;--dim:#5B6578;
   --line:rgba(15,25,45,.08);--line2:rgba(15,25,45,.14);
   --surface:rgba(255,255,255,.9);--surface2:rgba(244,247,253,.95);
-  --glass-rgb:255,255,255;--shadow:0 18px 44px rgba(20,35,70,.12);
+  --glass-rgb:255,255,255;--shadow:0 18px 44px rgba(20,35,70,.12);color-scheme:light;
 }
 html[data-accent="teal"]{--accent:#7CF3E3;--accent2:#4DC9BA;--accentInk:#04110F;--accent-rgb:124,243,227}
 html[data-accent="blue"]{--accent:#7DA7FF;--accent2:#4E7FE8;--accentInk:#030C1A;--accent-rgb:125,167,255}
@@ -30,6 +30,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
 button:active{transform:scale(.985)}
 button:disabled{opacity:.45;pointer-events:none}
+svg{width:20px;height:20px;display:block;flex:none}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
 input,textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;outline:none}
 textarea{min-height:110px;font-size:.8rem;line-height:1.5;font-family:ui-monospace,Menlo,monospace;resize:vertical}
 h1,h2,h3,p{margin-top:0}
@@ -67,6 +70,14 @@ html[data-theme="light"] .card::before{background:linear-gradient(90deg,transpar
 .dock button.active{color:var(--accent);background:rgba(var(--accent-rgb),.10)}
 .dock button b{font-size:.6rem;font-weight:800;letter-spacing:.2px;line-height:1}
 .dock button svg{width:22px;height:22px}
+.subjIcon svg,.choiceIcon svg{width:24px;height:24px}
+.modeCard .mi svg,.testIcon svg,.empty .ic svg{width:22px;height:22px}
+.orb svg{width:28px;height:28px}
+.dateChip svg,.streakChip svg{width:14px;height:14px}
+.search svg{width:18px;height:18px}
+.quickCard .mi svg{width:18px;height:18px}
+.chev svg{width:18px;height:18px}
+.feature svg{width:18px;height:18px}
 body.hideDock .dock{display:none}
 .shade{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:.25s}
 .shade.open{opacity:1;pointer-events:auto}
@@ -174,6 +185,7 @@ body.hideDock .dock{display:none}
 .scoreHero .big{font-size:3rem;font-weight:800;letter-spacing:-2px;line-height:1}
 .scoreHero .big span{font-size:1.3rem;color:var(--dim);font-weight:700}
 .reviewRow{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.8rem}
+.reviewRow>div{min-width:0}
 .reviewRow:last-child{border-bottom:0}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--dim);margin-top:5px;flex:none}
 .dot.ok{background:var(--ok)}
