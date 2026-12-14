@@ -268,3 +268,34 @@ html[data-theme="light"] .toast{background:#101827}
 .splash.gone{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes logoIn{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* ---------- Wave Optics hero simulations ---------- */
+.simPanel{padding:16px}
+.simSvg{width:100%;height:auto;border-radius:12px;display:block;margin:10px 0 6px}
+.simScale{display:flex;justify-content:space-between;font-size:.6rem;color:var(--dim);font-weight:700;letter-spacing:.3px;margin-bottom:10px}
+.simSliders{display:grid;gap:12px;margin:12px 0 4px}
+.simSlider{display:block}
+.simSlider>span{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px}
+.simSlider b{font-size:.78rem}
+.simSlider em{font-style:normal;font-size:.7rem;font-weight:800;color:var(--accent)}
+.simSlider input{width:100%;margin:0}
+.simReadout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.simReadout>div{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 9px;min-width:0}
+.simReadout b{display:block;font-size:.86rem;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.simReadout .eyebrow{margin:0;font-size:.55rem}
+.labHead{padding:15px}
+.labOpts{display:grid;gap:8px}
+.labOpts .option{margin:0}
+.chatList{display:flex;flex-direction:column;gap:9px;max-height:44vh;overflow:auto;padding:2px 2px 12px;scroll-behavior:smooth}
+.bubbleRow{display:flex;justify-content:flex-start}
+.bubbleRow.me{justify-content:flex-end}
+.bubble{max-width:86%;background:var(--surface);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:10px 13px;font-size:.82rem;line-height:1.5;box-shadow:var(--shadow)}
+.bubbleRow.me .bubble{background:rgba(var(--accent-rgb),.14);border-color:rgba(var(--accent-rgb),.24);border-radius:18px 18px 6px 18px}
+.bubbleBtn{display:block;margin-top:9px}
+.promptChips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+.promptChips::-webkit-scrollbar{display:none}
+.promptChips .chipBtn{flex:none}
+.mentorBar{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:7px 7px 7px 14px;box-shadow:var(--shadow)}
+.mentorBar input{border:0;background:transparent;margin:0;padding:4px 0;flex:1;min-width:0}
+.sendBtn{width:42px;height:42px;border-radius:14px;background:var(--accent);color:var(--accentInk);display:grid;place-items:center;flex:none}
+.sendBtn svg{width:20px;height:20px}

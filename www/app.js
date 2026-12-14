@@ -41,7 +41,9 @@ upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
 user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
 lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
-arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'
+arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg>',
+rotate:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>'
 };
 
 const SUBJ_ICON = {
@@ -54,7 +56,7 @@ maths:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 let INDEX=null, CACHE={}, S=null;
 let V='home', stack=[{v:'home'}];
 let cur={sub:'physics',cls:'12',ch:null,topic:null,mode:''};
-let quiz=null, tick=null, flash=null, to={count:10,limit:0};
+let quiz=null, tick=null, flash=null, to={count:10,limit:0,pyq:false};
 let modeReq=0;
 let sheetOpen=false, menuOpen=false, lastBack=0, pending=null;
 let ob={step:1,name:'',goal:'',cls:'12',stream:'pcb',exam:''};
@@ -77,7 +79,7 @@ function blank(){return {
  today:{date:'',chapters:0,questions:0,cards:0,minutes:0,opened:[]},
  streak:{last:'',count:0,best:0},
  progress:{chapters:{},answers:{},bookmarks:{}},
- tests:[], revisit:[], meta:{}, last:{sub:'physics',cls:'12',chapter:''}
+ tests:[], revisit:[], meta:{}, mentor:[], last:{sub:'physics',cls:'12',chapter:''}
 };}
 function fixCP(p){
  const b={opened:'',visits:0,summary:0,formula:0,topics:{},cards:{},topicTotal:0,cardTotal:0,test:{attempts:0,best:0,last:0,correct:0,total:0}};
@@ -111,6 +113,7 @@ function migrate(o){
  n.tests=Array.isArray(o.tests)?o.tests.slice(0,40):[];
  n.revisit=Array.isArray(o.revisit)?o.revisit:[];
  n.meta=Object.assign({},o.meta||{});
+ n.mentor=Array.isArray(o.mentor)?o.mentor.slice(-40):[];
  n.last=Object.assign(n.last,o.last||{});
  n.schema=SCHEMA;
  return n;
@@ -498,11 +501,11 @@ function drawHub(){
   html+=modeCard('flashcards','cards','Flashcards','Active recall',false);
   html+=modeCard('formula','formula','Formulas','Every key result',p.formula);
   html+=modeCard('test','test','Test','Shuffled MCQs',false);
-  html+=modeCard('play','play','Play','Visual game','soon');
-  html+=modeCard('lab','lab','Lab','Guided experiment','soon');
+  html+=modeCard('play','play','Play','Interactive sim',isHeroChapter()?false:'soon');
+  html+=modeCard('lab','lab','Lab','Guided experiment',isHeroChapter()?false:'soon');
   html+=modeCard('links','bulb','Analogies','Connect chapters',false);
   html+='</div>';
-  html+='<div class="card testLaunch"><div class="rowBetween"><div style="display:flex;gap:11px;align-items:center"><div class="testIcon">'+I.test+'</div><div><b>Chapter test</b><p class="muted small" style="margin:2px 0 0">10 or 20 shuffled questions</p></div></div></div><div class="grid2"><button class="ghost" onclick="quickChapterTest(10)">10 questions</button><button class="primary" onclick="quickChapterTest(20)">20 questions</button></div></div>';
+  html+='<div class="card testLaunch"><div class="rowBetween"><div style="display:flex;gap:11px;align-items:center"><div class="testIcon">'+I.test+'</div><div><b>Chapter test</b><p class="muted small" style="margin:2px 0 0">10 or 20 shuffled questions</p></div></div></div><div class="grid2"><button class="ghost" onclick="quickChapterTest(10)">10 questions</button><button class="primary" onclick="quickChapterTest(20)">20 questions</button></div>'+(isHeroChapter()?'<div class="quickRow" style="margin-top:10px"><button class="chipBtn" onclick="quickPyq()">Previous year · 10 questions</button></div>':'')+'</div>';
  }
  $('hubBody').innerHTML=html;
 }
@@ -528,7 +531,8 @@ async function openMode(mode){
  pushView({v:'mode'});V='mode';show('mode');
  $('modeTop').innerHTML=topBar(true,modeTitle(mode),cur.ch?cur.ch.title:'');
  $('modeBody').innerHTML=loadingCard();
- if(mode==='play'||mode==='lab'){drawComing(mode);return;}
+ if(mode==='play'){if(isHeroChapter()){drawPlay();return;}drawComing(mode);return;}
+ if(mode==='lab'){if(isHeroChapter()){drawLab();return;}drawComing(mode);return;}
  if(mode==='test'){drawTestSetup();return;}
  const req=++modeReq;
  const t=await loadTopic(cur.ch);
@@ -551,7 +555,8 @@ function drawComing(m){
  const play=m==='play';
  $('modeBody').innerHTML='<div class="card" style="text-align:center;padding:30px 18px"><div class="orb" style="margin:0 auto 12px">'+I[play?'play':'lab']+'</div><h2>'+(play?'Play engine':'Lab engine')+'</h2><p class="muted">This is being built for Wave Optics first, then every other chapter.</p></div><div class="card"><p class="eyebrow">Planned</p><p class="muted small">'+(play?'A live Young\'s double slit simulator with wavelength, slit separation and screen distance sliders, plus a polarisation and Malus law playground.':'A guided experiment that walks you through the same steps as a real lab, then checks your reading.')+'</p></div>';
 }
-function quickChapterTest(n){to.count=n;openMode('test');}
+function quickChapterTest(n){to.count=n;to.pyq=false;openMode('test');}
+function quickPyq(){to.count=10;to.pyq=true;openMode('test');}
 'use strict';
 /* Synapse study modes and the test engine */
 
@@ -648,15 +653,22 @@ function drawTestSetup(){
   '<div class="card"><p class="eyebrow">Chapter test</p><h2>'+esc(t)+'</h2><p class="muted small">Questions are shuffled on every attempt.</p>'+
   '<p class="eyebrow" style="margin-top:14px">Questions</p><div class="segmented tight">'+[10,20].map(n=>'<button class="'+(to.count===n?'active':'')+'" onclick="setTestCount('+n+')">'+n+'</button>').join('')+'</div>'+
   '<p class="eyebrow">Time</p><div class="segmented tight">'+[[0,'No timer'],[10,'10 min'],[20,'20 min'],[30,'30 min']].map(x=>'<button class="'+(to.limit===x[0]?'active':'')+'" onclick="setTestLimit('+x[0]+')">'+x[1]+'</button>').join('')+'</div>'+
+  '<p class="eyebrow">Question set</p><div class="segmented tight"><button class="'+(to.pyq?'':'active')+'" onclick="setTestScope(false)">All</button><button class="'+(to.pyq?'active':'')+'" onclick="setTestScope(true)">Previous year</button></div>'+
   '<button class="primary big" style="margin-top:14px" onclick="launchChapterTest()">Start test</button></div>';
 }
 function setTestCount(n){to.count=n;drawTestSetup();buzz(6);}
 function setTestLimit(m){to.limit=m;drawTestSetup();buzz(6);}
+function setTestScope(pyq){to.pyq=!!pyq;drawTestSetup();buzz(6);}
 async function launchChapterTest(){
  if(!cur.ch||!cur.ch.path){toast('Content coming for this chapter');return;}
  const t=await loadTopic(cur.ch);
  if(!t||!t.questions||!t.questions.length){toast('No questions in this chapter yet');return;}
- startQuiz(t.questions,{count:to.count,limit:to.limit,title:cur.ch.title,key:chapterKey(cur.sub,cur.cls,cur.ch),sub:cur.sub,chapter:cur.ch.title});
+ let qs=t.questions;
+ if(to.pyq){
+  qs=qs.filter(q=>q.tag==='pyq');
+  if(!qs.length){toast('No previous year questions here yet');return;}
+ }
+ startQuiz(qs,{count:to.count,limit:to.limit,title:cur.ch.title+(to.pyq?' · PYQ':''),key:chapterKey(cur.sub,cur.cls,cur.ch),sub:cur.sub,chapter:cur.ch.title});
 }
 
 /* ---------- quiz engine ---------- */
@@ -1026,22 +1038,6 @@ function openAbout(){
  openSheet('<h2>About Synapse</h2><p class="muted small">Version '+esc(BUILD)+' · save schema '+SCHEMA+'</p><div class="card"><p>Synapse is an offline revision app for Class 11 and 12 Physics, Chemistry, Biology and Maths, built around NEET, JEE, Boards and IAT.</p><p class="muted small">Your progress is stored only on this phone. The app works without internet once installed.</p></div><button class="primary big" onclick="closeSheet()">Close</button>');
 }
 
-/* ---------- mentor ---------- */
-function drawMentor(){
- $('mentorTop').innerHTML=logoBar('Mentor','Offline AI study partner');
- let h='';
- h+='<div class="card mentorHero"><div class="orb">'+I.sparkle+'</div><p class="eyebrow">Synapse Mentor</p><h2>Not installed yet</h2><p class="muted small">The offline model is planned for after Wave Optics is finished. It will run fully on this phone.</p><span class="badge">Planned</span></div>';
- h+='<div class="card"><p class="eyebrow">What it will do</p>';
- h+='<div class="feature">'+I.check+'<span>Explain any topic in simpler words</span></div>';
- h+='<div class="feature">'+I.check+'<span>Generate fresh practice questions</span></div>';
- h+='<div class="feature">'+I.check+'<span>Check written answers against a mark scheme</span></div>';
- h+='<div class="feature">'+I.check+'<span>Suggest what to revise next from your progress</span></div>';
- h+='<div class="feature">'+I.check+'<span>Add tasks and read completion from your Do It app</span></div>';
- h+='</div>';
- h+='<div class="card"><p class="eyebrow">How it stays offline</p><p class="muted small">A small quantised model is downloaded once, then runs locally. No account, no cloud, no data leaving the phone.</p></div>';
- $('mentorBody').innerHTML=h;
-}
-
 /* ---------- drawer ---------- */
 function openMenu(){
  drawMenu();
@@ -1159,3 +1155,354 @@ async function init(){
  },900);
 }
 init();
+'use strict';
+/* Synapse Wave Optics hero modes and the on-device mentor */
+
+let sim={tab:'ydse',lam:589,d:.50,D:1.00,theta:30};
+let lab=null;
+let mentorBusy=false;
+
+function isHeroChapter(){
+ return !!(cur&&cur.sub==='physics'&&cur.cls==='12'&&cur.ch&&cur.ch.id==='wave-optics');
+}
+
+/* ---------- play: interactive simulations ---------- */
+function drawPlay(){
+ if(!isHeroChapter()){drawComing('play');return;}
+ $('modeTop').innerHTML=topBar(true,'Play','Wave Optics · live simulation');
+ let h='<div class="segmented"><button class="'+(sim.tab==='ydse'?'active':'')+'" onclick="simTab(\'ydse\')">Double slit</button><button class="'+(sim.tab==='malus'?'active':'')+'" onclick="simTab(\'malus\')">Polarisation</button></div>';
+ h+='<div id="simBox"></div>';
+ $('modeBody').innerHTML=h;
+ simFrame();
+}
+function simTab(t){sim.tab=t;simFrame();buzz(6);}
+function simFrame(){
+ const box=$('simBox');if(!box)return;
+ if(sim.tab==='ydse'){
+  box.innerHTML=
+   '<div class="card simPanel"><p class="eyebrow">Young\'s double slit</p><h2>Fringe pattern</h2>'+
+   '<div id="ydseArt"></div>'+
+   '<div class="simSliders">'+
+    simSlider('Wavelength','lam',400,700,5,'nm')+
+    simSlider('Slit separation','d',0.10,1.00,0.01,'mm')+
+    simSlider('Screen distance','D',0.50,2.50,0.05,'m')+
+   '</div>'+
+   '<div id="ydseOut"></div></div>'+
+   '<div class="card"><p class="eyebrow">What to notice</p><p class="muted small" style="margin:0">Wider slits make fringes narrower. A longer screen spreads them out. Red light gives wider fringes than violet. The pattern stays centred, so the middle is always bright.</p></div>';
+  simPaint();
+ }else{
+  box.innerHTML=
+   '<div class="card simPanel"><p class="eyebrow">Malus\'s law</p><h2>Polaroid analyser</h2>'+
+   '<div id="malusArt"></div>'+
+   '<div class="simSliders">'+
+    simSlider('Analyser angle','theta',0,90,1,'deg')+
+   '</div>'+
+   '<div id="malusOut"></div></div>'+
+   '<div class="card"><p class="eyebrow">What to notice</p><p class="muted small" style="margin:0">Unpolarised light loses half its intensity at the first polaroid. Turning the analyser by 90 degrees blocks the rest. The transmitted intensity follows cos squared of the angle between the two axes.</p></div>';
+  simPaint();
+ }
+}
+function simSlider(label,key,min,max,step,unit){
+ return '<label class="simSlider"><span><b>'+esc(label)+'</b><em id="simv-'+key+'">'+sim[key]+' '+unit+'</em></span><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+sim[key]+'" oninput="simSet(\''+key+'\',this.value)"></label>';
+}
+function simSet(key,v){
+ sim[key]=+v;
+ const el=$('simv-'+key);
+ if(el){
+  const unit=key==='lam'?'nm':key==='d'?'mm':key==='D'?'m':'deg';
+  el.textContent=(key==='theta'?Math.round(sim[key]):sim[key])+' '+unit;
+ }
+ simPaint();
+}
+function betaMm(){return sim.lam*sim.D/sim.d/1000;}
+function simPaint(){
+ if(sim.tab==='ydse'){const a=$('ydseArt'),o=$('ydseOut');if(a)a.innerHTML=ydseArt();if(o)o.innerHTML=ydseOut();}
+ else{const a=$('malusArt'),o=$('malusOut');if(a)a.innerHTML=malusArt();if(o)o.innerHTML=malusOut();}
+}
+function ydseArt(){
+ const b=betaMm(),n=500,w=320,span=20;
+ let rects='';
+ for(let i=0;i<n;i++){
+  const x=(i/(n-1)-.5)*span;
+  const inten=Math.pow(Math.cos(Math.PI*x/b),2);
+  rects+='<rect x="'+(i*w/n).toFixed(2)+'" y="0" width="'+(w/n+.7).toFixed(2)+'" height="68" fill="var(--accent)" opacity="'+(.06+.94*inten).toFixed(2)+'"/>';
+ }
+ let path='';
+ for(let i=0;i<=160;i++){
+  const x=(i/160-.5)*span;
+  const inten=Math.pow(Math.cos(Math.PI*x/b),2);
+  path+=(i?'L':'M')+(i*w/160).toFixed(1)+' '+(124-38*inten).toFixed(1);
+ }
+ return '<svg class="simSvg" viewBox="0 0 320 132" preserveAspectRatio="none" aria-label="Double slit fringe pattern">'+
+  '<rect x="0" y="0" width="320" height="132" rx="10" fill="#05080E"/>'+rects+
+  '<path d="'+path+'" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity=".8"/>'+
+  '<line x1="0" y1="69" x2="320" y2="69" stroke="#FFFFFF" stroke-opacity=".12"/>'+
+  '</svg><div class="simScale"><span>-10 mm</span><span>centre</span><span>+10 mm</span></div>';
+}
+function ydseOut(){
+ const b=betaMm();
+ const deg=sim.lam/sim.d*1e-6*180/Math.PI;
+ return '<div class="simReadout">'+
+  '<div><p class="eyebrow">Fringe width</p><b>'+fmtNum(b,3)+' mm</b></div>'+
+  '<div><p class="eyebrow">Angular width</p><b>'+fmtNum(deg,4)+' deg</b></div>'+
+  '<div><p class="eyebrow">5th bright</p><b>'+fmtNum(5*b,2)+' mm</b></div>'+
+  '</div><p class="muted small" style="margin:10px 0 0">Fringe width uses beta = lambda D / d. This screen shows about 20 mm across.</p>';
+}
+function malusArt(){
+ const t=sim.theta*Math.PI/180,c=Math.cos(t),s=Math.sin(t);
+ const pass=Math.pow(c,2);
+ let waves='';
+ for(let k=0;k<3;k++){
+  let p='';
+  const y=34+k*18;
+  for(let i=0;i<=60;i++){p+=(i?'L':'M')+(i*1.1+8).toFixed(1)+' '+(y+Math.sin(i/3.4)*4).toFixed(1);}
+  waves+='<path d="'+p+'" fill="none" stroke="var(--accent)" stroke-width="1.4" opacity=".75"/>';
+ }
+ const ax=190,ay=58,len=30;
+ return '<svg class="simSvg" viewBox="0 0 320 132" preserveAspectRatio="none" aria-label="Malus law polaroids">'+
+  '<rect x="0" y="0" width="320" height="132" rx="10" fill="#05080E"/>'+waves+
+  '<rect x="78" y="20" width="9" height="78" rx="4" fill="#9FB3D9" opacity=".7"/>'+
+  '<rect x="'+(ax-4)+'" y="20" width="8" height="78" rx="4" fill="#9FB3D9" opacity=".7"/>'+
+  '<line x1="'+(ax-len*c)+'" y1="'+(ay-len*s)+'" x2="'+(ax+len*c)+'" y2="'+(ay+len*s)+'" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>'+
+  '<circle cx="'+ax+'" cy="'+ay+'" r="4" fill="var(--accent)"/>'+
+  '<path d="M236 58h56M284 52l8 6-8 6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" opacity="'+(0.2+0.8*pass).toFixed(2)+'"/>'+
+  '<text x="82" y="116" fill="#9FB3D9" font-size="8">first polaroid</text>'+
+  '<text x="182" y="116" fill="#9FB3D9" font-size="8">analyser</text>'+
+  '<text x="250" y="116" fill="#9FB3D9" font-size="8">out</text>'+
+  '</svg>';
+}
+function malusOut(){
+ const c=Math.pow(Math.cos(sim.theta*Math.PI/180),2);
+ return '<div class="simReadout">'+
+  '<div><p class="eyebrow">After first</p><b>'+fmtNum(50,1)+'%</b></div>'+
+  '<div><p class="eyebrow">cos squared</p><b>'+fmtNum(c,3)+'</b></div>'+
+  '<div><p class="eyebrow">Transmitted</p><b>'+fmtNum(50*c,1)+'%</b></div>'+
+  '</div><div class="bar" style="margin-top:12px"><i style="width:'+(50*c).toFixed(1)+'%"></i></div>'+
+  '<p class="muted small" style="margin:10px 0 0">With unpolarised light of intensity I0: I = (I0 / 2) cos squared theta. At 60 degrees only one eighth gets through.</p>';
+}
+function fmtNum(v,d){
+ d=d==null?2:d;
+ if(!isFinite(v))return '-';
+ return (Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace(/\.?0+$/,'');
+}
+
+/* ---------- lab: guided experiment ---------- */
+const LAB_STEPS=[
+ {q:'In a double slit experiment, lambda = 600 nm, d = 0.40 mm and D = 1.20 m. What is the fringe width?',
+  opts:['0.90 mm','1.80 mm','2.40 mm','3.60 mm'],a:1,
+  why:'beta = lambda D / d = (600 x 10^-9 x 1.20) / (0.40 x 10^-3) = 1.8 x 10^-3 m = 1.80 mm.'},
+ {q:'The screen distance D is doubled and everything else stays the same. What happens to the fringe width?',
+  opts:['It doubles','It halves','It stays the same','It becomes four times larger'],a:0,
+  why:'beta is directly proportional to D. Doubling D doubles the spacing between fringes. The pattern spreads out but the central fringe stays bright.'},
+ {q:'You measure a fringe width of 1.20 mm with d = 0.50 mm and D = 1.00 m. What is the wavelength?',
+  opts:['480 nm','600 nm','720 nm','750 nm'],a:1,
+  why:'lambda = beta d / D = (1.20 x 10^-3 x 0.50 x 10^-3) / 1.00 = 6.0 x 10^-7 m = 600 nm.'},
+ {q:'Unpolarised light of intensity I0 passes through a polaroid and then an analyser at 60 degrees. What intensity emerges?',
+  opts:['I0 / 2','I0 / 4','I0 / 8','Zero'],a:2,
+  why:'The first polaroid transmits I0/2. Malus\'s law then gives (I0/2) cos squared 60 = (I0/2)(1/4) = I0/8.'}
+];
+function drawLab(){
+ if(!isHeroChapter()){drawComing('lab');return;}
+ if(!lab)lab={i:0,state:'ask',pick:-1};
+ $('modeTop').innerHTML=topBar(true,'Lab','Wave Optics · guided experiment');
+ if(lab.i>=LAB_STEPS.length){drawLabDone();return;}
+ const s=LAB_STEPS[lab.i];
+ let h='<div class="card labHead"><div class="rowBetween"><div><p class="eyebrow">Step '+(lab.i+1)+' of '+LAB_STEPS.length+'</p><h2>Measurement bench</h2></div><span class="badge">'+(lab.i<3?'optics':'polarisation')+'</span></div><div class="bar" style="margin-top:10px"><i style="width:'+(lab.i/LAB_STEPS.length*100)+'%"></i></div></div>';
+ if(lab.i<3)h+='<div class="card">'+labBench()+'</div>';
+ h+='<div class="card"><h2 style="margin-bottom:12px">'+esc(s.q)+'</h2><div class="labOpts">';
+ s.opts.forEach((o,i)=>{
+  let cls='option';
+  if(lab.state!=='ask'){if(i===s.a)cls+=' correct';else if(i===lab.pick&&i!==s.a)cls+=' wrong';}
+  h+='<button class="'+cls+'" '+(lab.state!=='ask'?'disabled':'')+' onclick="labPick('+i+')"><b>'+String.fromCharCode(65+i)+'.</b> '+esc(o)+'</button>';
+ });
+ h+='</div></div>';
+ if(lab.state==='right')h+='<div class="card feedback ok"><p class="eyebrow">Correct</p><p>'+esc(s.why)+'</p><button class="primary small" onclick="labNext()">'+(lab.i+1>=LAB_STEPS.length?'Finish lab':'Next step')+'</button></div>';
+ else if(lab.state==='wrong')h+='<div class="card feedback bad"><p class="eyebrow">Not yet</p><p>Check the relation beta = lambda D / d. Rearrange it for the quantity you need, then try again.</p><button class="ghost small" onclick="labRetry()">Try again</button></div>';
+ $('modeBody').innerHTML=h;
+}
+function labBench(){
+ return '<svg class="simSvg" viewBox="0 0 320 96" preserveAspectRatio="none" aria-label="Double slit bench">'+
+  '<rect x="0" y="0" width="320" height="96" rx="10" fill="#05080E"/>'+
+  '<circle cx="24" cy="48" r="9" fill="var(--accent)" opacity=".8"/>'+
+  '<path d="M33 48h62" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 4"/>'+
+  '<rect x="98" y="14" width="7" height="68" rx="3" fill="#9FB3D9" opacity=".8"/>'+
+  '<rect x="96" y="36" width="11" height="5" rx="2" fill="#05080E"/>'+
+  '<rect x="96" y="55" width="11" height="5" rx="2" fill="#05080E"/>'+
+  '<path d="M108 40l54 8M108 58l54-8M108 48h62" stroke="var(--accent)" stroke-width="1.1" opacity=".65"/>'+
+  '<rect x="196" y="10" width="8" height="76" rx="3" fill="#9FB3D9" opacity=".8"/>'+
+  '<path d="M206 22h96M206 38h96M206 54h96M206 70h96" stroke="var(--accent)" stroke-width="2" opacity=".45"/>'+
+  '<text x="92" y="8" fill="#9FB3D9" font-size="8">slits</text>'+
+  '<text x="186" y="8" fill="#9FB3D9" font-size="8">screen</text>'+
+  '</svg>';
+}
+function labPick(i){
+ if(!lab||lab.state!=='ask')return;
+ const s=LAB_STEPS[lab.i];
+ lab.pick=i;
+ lab.state=i===s.a?'right':'wrong';
+ buzz(i===s.a?10:22);
+ drawLab();
+}
+function labRetry(){lab.state='ask';lab.pick=-1;drawLab();buzz(6);}
+function labNext(){
+ if(!lab)return;
+ lab.i++;lab.state='ask';lab.pick=-1;
+ if(lab.i>=LAB_STEPS.length){
+  const k=chapterKey(cur.sub,cur.cls,cur.ch);
+  const p=ensure(k);
+  p.lab={done:true,date:today()};
+  store();toast('Lab complete');
+ }
+ drawLab();buzz(8);
+}
+function labRestart(){lab={i:0,state:'ask',pick:-1};drawLab();buzz(6);}
+function drawLabDone(){
+ const k=chapterKey(cur.sub,cur.cls,cur.ch);
+ const p=ensure(k);
+ const when=p.lab&&p.lab.date?pretty(p.lab.date):'today';
+ $('modeBody').innerHTML='<div class="card scoreHero"><div class="orb">'+I.check+'</div><h2>Lab complete</h2><p class="muted">Four checks done on '+esc(when)+'.</p><span class="badge">Finished</span></div>'+
+  '<div class="card"><p class="eyebrow">What you practised</p><div class="feature">'+I.check+'<span>Using beta = lambda D / d in both directions</span></div><div class="feature">'+I.check+'<span>Predicting how the pattern changes with D</span></div><div class="feature">'+I.check+'<span>Recovering wavelength from a measured fringe width</span></div><div class="feature">'+I.check+'<span>Applying Malus\'s law after a polariser</span></div></div>'+
+  '<div class="grid2"><button class="ghost" onclick="labRestart()">Run again</button><button class="primary" onclick="back()">Done</button></div>';
+}
+
+/* ---------- mentor ---------- */
+function drawMentor(){
+ if(!S.mentor)S.mentor=[];
+ $('mentorTop').innerHTML=logoBar('Mentor','On-device study partner');
+ let h='';
+ h+='<div class="card mentorHero"><div class="orb">'+I.sparkle+'</div><p class="eyebrow">Synapse Mentor</p><h2>Ask your own notes</h2><p class="muted small">Runs fully on this phone. Answers are built from the chapter notes, formulas and your progress. Nothing is sent anywhere.</p><span class="badge">Offline</span></div>';
+ h+='<div class="promptChips">'+['Explain wave optics','What should I revise?','Show formulas','Quiz me'].map(x=>'<button class="chipBtn" onclick="mentorPrompt(\''+esc(x)+'\')">'+esc(x)+'</button>').join('')+'</div>';
+ h+='<div class="chatList" id="chatList">'+mentorMessages()+'</div>';
+ h+='<div class="mentorBar"><input id="mentorInput" placeholder="Ask about any chapter..." maxlength="220" autocomplete="off" onkeydown="if(event.key===\'Enter\')askMentor()"><button class="sendBtn" aria-label="Send" onclick="askMentor()">'+I.send+'</button></div>';
+ h+='<p class="footer">Mentor answers come from offline notes, not a cloud model.</p>';
+ $('mentorBody').innerHTML=h;
+ scrollChat();
+}
+function mentorMessages(){
+ const list=S.mentor||[];
+ let h='';
+ if(!list.length)h+=bubbleHtml({r:'m',t:'Hello '+(S.profile.name||'there')+'. Ask me to explain a topic, list formulas, suggest what to revise, or start a test. I work from the notes already on this phone.'});
+ list.forEach(m=>{h+=bubbleHtml(m);});
+ if(mentorBusy)h+=bubbleHtml({r:'m',t:'Checking your notes...'});
+ return h;
+}
+function bubbleHtml(m){
+ let h='<div class="bubbleRow '+(m.r==='u'?'me':'ai')+'"><div class="bubble">'+esc(m.t).replace(/\n/g,'<br>');
+ if(m.a&&m.a.fn)h+='<button class="ghost small bubbleBtn" onclick="'+m.a.fn+'">'+esc(m.a.label)+'</button>';
+ return h+'</div></div>';
+}
+function scrollChat(){const c=$('chatList');if(c)c.scrollTop=c.scrollHeight;}
+function paintChat(){const c=$('chatList');if(!c)return;c.innerHTML=mentorMessages();scrollChat();}
+function pushMentor(role,text,action){
+ S.mentor=S.mentor||[];
+ S.mentor.push({r:role,t:text,a:action||null});
+ S.mentor=S.mentor.slice(-40);
+ store();
+}
+function mentorPrompt(text){
+ const inp=$('mentorInput');
+ if(inp)inp.value=text;
+ askMentor();
+}
+async function askMentor(){
+ if(mentorBusy)return;
+ const inp=$('mentorInput');
+ if(!inp)return;
+ const q=(inp.value||'').trim();
+ if(!q){toast('Type a question first');return;}
+ inp.value='';
+ pushMentor('u',q);
+ mentorBusy=true;paintChat();
+ let res;
+ try{res=await mentorRespond(q);}
+ catch(e){res={t:'I could not read that from the notes. Try naming a chapter, topic or formula.'};}
+ if(typeof res==='string')res={t:res};
+ mentorBusy=false;
+ pushMentor('m',res.t,res.a||null);
+ paintChat();buzz(6);
+}
+async function mentorRespond(q){
+ const raw=q.toLowerCase().trim();
+ if(!raw)return {t:'Ask me anything about the chapters in the app.'};
+ if(/^(hi|hello|hey|good morning|good evening)\b/.test(raw))return {t:'Hello '+(S.profile.name||'there')+'. I can explain a topic, list formulas, suggest what to revise, or start a test. Everything stays on this phone.'};
+ if(/what can you do|how do you work|help me|who are you/.test(raw))return {t:'I am the Synapse Mentor. I search the offline chapter notes for the topic you name, show the matching explanation and formulas, and use your saved progress to suggest what to revise. I can also start a shuffled test. No internet and no account are needed.'};
+ if(/how many days|exam date|countdown|when is my exam/.test(raw)){
+  const n=daysLeft();
+  return {t:(n>=0?n+' days are left':'The target date has passed')+' before '+goalName()+' on '+pretty(S.profile.exam)+'. '+(n>0?'A steady chapter a day still leaves room for revision.':'Update the date in Settings or the menu if it has changed.'),a:{label:'Open date settings',fn:'openDateSheet()'}};
+ }
+ if(/what should i (revise|study)|what next|next chapter|study plan|weakest/.test(raw))return mentorNext();
+ if(/formula|equation|expression/.test(raw)&&!/explain/.test(raw)){
+  const f=await mentorFormulas(q);
+  if(f)return f;
+ }
+ const all=contentChapters();
+ const titleHit=all.find(x=>raw.includes(x.ch.title.toLowerCase()));
+ if(titleHit){
+  const t=await loadTopic(titleHit.ch);
+  if(t)return chapterOverview(t,titleHit);
+ }
+ const found=await mentorFind(q);
+ if(found)return found;
+ if(/quiz|test me|practice|questions/.test(raw))return {t:'A shuffled test is the fastest way to find gaps. Ten questions takes about ten minutes.',a:{label:'Start a 10 question test',fn:'quickPractice(10,0)'}};
+ return {t:'I could not match that to a topic in the installed notes. Try a chapter name such as Wave Optics, a idea such as fringe width or Malus law, or ask what to revise next.',a:{label:'Browse chapters',fn:"goTab('chapters')"}};
+}
+function chapterOverview(t,x){
+ const pts=(t.summary&&t.summary.points||[]).slice(0,3);
+ let txt=(t.summary&&t.summary.short||'')+'\n\n';
+ if(pts.length)txt+=pts.map(p=>p.title+': '+p.text).join('\n\n');
+ return {t:txt+'\n\nFrom '+t.chapter+'. Open the chapter for topics, cards and a test.',a:{label:'Open '+t.chapter,fn:"openHub('"+x.sub+"','"+x.cls+"','"+x.ch.id+"')"}};
+}
+async function mentorFind(q){
+ const words=q.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>2&&!MENTOR_STOP.includes(w));
+ if(!words.length)return null;
+ let best=null;
+ for(const x of contentChapters()){
+  const t=await loadTopic(x.ch);
+  if(!t)continue;
+  const check=(title,text,kind)=>{
+   const hay=(title+' '+text).toLowerCase();
+   let score=0;
+   words.forEach(w=>{if(hay.includes(w))score++;if(title.toLowerCase().includes(w))score+=2;});
+   if(score>0&&(!best||score>best.score))best={score:score,title:title,text:text,kind:kind,chapter:t.chapter,sub:x.sub,cls:x.cls,ch:x.ch};
+  };
+  (t.summary&&t.summary.points||[]).forEach(p=>check(p.title,p.text,'summary'));
+  (t.topics||[]).forEach(p=>check(p.title,p.body,'topic'));
+  (t.formulas||[]).forEach(f=>check(f.name,f.expression+'. '+f.meaning,'formula'));
+ }
+ if(!best||best.score<2)return null;
+ let body=String(best.text||'');
+ if(body.length>700)body=body.slice(0,700).replace(/\s+\S*$/,'')+'.';
+ return {t:best.title+'\n\n'+body+'\n\nFrom '+best.chapter+' · '+best.kind+'.',a:{label:'Open chapter',fn:"openHub('"+best.sub+"','"+best.cls+"','"+best.ch.id+"')"}};
+}
+async function mentorFormulas(q){
+ const words=q.toLowerCase().replace(/formula|equation|expression|all|the|show|list|of|for|and/g,' ').replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>2);
+ let hits=[];
+ for(const x of contentChapters()){
+  const t=await loadTopic(x.ch);
+  if(!t||!t.formulas)continue;
+  t.formulas.forEach(f=>{
+   const hay=(f.name+' '+f.expression+' '+f.meaning).toLowerCase();
+   let score=words.length?words.reduce((a,w)=>a+(hay.includes(w)?1:0),0):1;
+   if(score>0)hits.push({f:f,score:score,chapter:t.chapter});
+  });
+ }
+ if(!hits.length)return null;
+ hits.sort((a,b)=>b.score-a.score);
+ const list=hits.slice(0,6);
+ return {t:'Key formulas from the offline notes:\n\n'+list.map(x=>x.f.name+'\n'+x.f.expression+'\n'+x.f.meaning).join('\n\n')+'\n\nFrom '+list[0].chapter+'.',a:{label:'Open formula vault',fn:'openVault()'}};
+}
+function mentorNext(){
+ const list=contentChapters();
+ if(!list.length)return {t:'No chapter content is installed yet.'};
+ const rows=list.map(x=>{
+  const k=chapterKey(x.sub,x.cls,x.ch);
+  const p=S.progress.chapters[k];
+  return {x:x,pct:chapterPct(k),visits:p?p.visits||0:0};
+ });
+ const started=rows.filter(r=>r.visits>0&&r.pct<80).sort((a,b)=>a.pct-b.pct);
+ const unopened=rows.filter(r=>!r.visits);
+ const pick=started[0]||unopened[0]||rows.slice().sort((a,b)=>a.pct-b.pct)[0];
+ const reason=started.length?'It is your weakest started chapter.':pick.visits?'It is not finished yet.':'You have not opened it yet.';
+ return {t:'Revise '+pick.x.ch.title+' next.\n\n'+subjectName(pick.x.sub)+' · Class '+pick.x.cls+' · '+pick.pct+'% complete.\n'+reason+' A short test will show what is still missing.',a:{label:'Open '+pick.x.ch.title,fn:"openHub('"+pick.x.sub+"','"+pick.x.cls+"','"+pick.x.ch.id+"')"}};
+}
+const MENTOR_STOP=['the','and','for','are','can','you','should','next','what','which','when','where','why','how','does','with','from','that','this','your','about','explain','tell','give','show','please','study','learn','chapter','topic','prepare','revise','starting','start'];
