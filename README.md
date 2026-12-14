@@ -1,60 +1,63 @@
-# SYNAPSE 🧠⚡
+<div align="center">
 
-An **offline-first, 2D&3D animated, gamified revision application** built for **Class 11 & 12 Physics, Chemistry, and Biology**.
+  <!-- App Header & Title -->
+  <img src="https://img.icons8.com/fluency/144/brain.png" alt="SYNAPSE Logo" width="110" height="110" />
+  
+  <h1>⚡ SYNAPSE</h1>
+  <p><b>A Next-Gen NEET & JEE Study Companion Built for Focus, Speed & Clarity</b></p>
 
-Designed specifically for **NEET, JEE, and Class 11 & 12 Board exam aspirants**—as well as any curious learner studying this curriculum—**SYNAPSE** transforms dense textbooks and rote memorization into a playable, visual experience. Every concept is broken down into clear summaries, side-by-side cross-subject analogies, interactive 2D mini-games, and spaced-repetition recall.
+  <!-- Status & Release Badges -->
+  <p>
+    <img src="https://img.shields.io/badge/Platform-Android%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+    <img src="https://img.shields.io/badge/Engine-Capacitor-119EFF?style=for-the-badge&logo=capacitor&logoColor=white" alt="Capacitor" />
+    <img src="https://img.shields.io/badge/Status-Active%20Build-FF6B6B?style=for-the-badge" alt="Status" />
+    <img src="https://img.shields.io/github/last-commit/<your-username>/<repo-name>?style=for-the-badge&color=8A2BE2" alt="Last Commit" />
+  </p>
 
----
-
-## ✨ Core Learning Architecture
-
-Every topic in **SYNAPSE** is structured around four interactive pillars:
-
-1. **Concept Card:** A concise, original summary designed for rapid understanding without textbook clutter.
-2. **Formula Card:** Essential formulas complete with SI units, variable breakdowns, and syllabus references.
-3. **Synapse Analogy (Signature Feature):** Connects concepts across different chapters and subjects (e.g., Electrostatics ↔ Gravitation, or electrical circuits ↔ fluid flow) using side-by-side formula comparison tables that highlight structural similarities and changing constants.
-4. **Interactive Mini-Games:** Reusable 2D game engines that turn passive reading into active manipulation:
-   * **Slider Simulations:** Tweak physical or chemical variables in real time and observe live visual outcomes.
-   * **Drag-and-Drop Builders:** Assemble pathways, circuits, apparatus, or biological structures.
-   * **Sequencing Challenges:** Arrange multi-step reactions, physiological processes, or derivations in the exact logical order.
+</div>
 
 ---
 
-## 🎯 Revision & Retention Features
+## 🛠️ Tech Stack & Architecture
 
-* **End-of-Topic Active Recall Quizzes:** Short 3–5 question checkpoints per topic with instant feedback and clear explanations.
-* **Spaced-Repetition "Revisit Later" Queue:** Automatically schedules missed questions at expanding intervals so weak areas are reinforced before exam day.
-* **Quick Formula Vault & Search:** Fast global search across all formulas and concepts, paired with a dedicated last-minute formula sheet view.
-* **Progress & Weak-Spot Tracking:** Tracks completed topics, quiz accuracy, study streaks, daily goals, and highlights low-scoring chapters that need attention.
-* **Cross-Subject Knowledge Map:** Visualizes how chapters and formulas link together like a neural network.
+<div align="center">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=html,css,js,nodejs,androidstudio,github,githubactions,linux&perline=8" alt="Tech Stack Icons" />
+  </a>
+</div>
 
----
+<br/>
 
-## 🎯 Built For
-
-* **NEET & JEE Aspirants:** Build deep conceptual intuition and fast formula recall across high-weightage Class 11 & 12 chapters.
-* **Class 11 & 12 Board Students:** Clarify core NCERT fundamentals, derivations, and processes visually.
-* **Self-Learners & Science Enthusiasts:** Anyone looking to explore and master the Class 11 & 12 Physics, Chemistry, and Biology syllabus interactively.
-
----
-
-## 🛠️ Technical Design & Philosophy
-
-* **Data-Driven Content Engine:** All topics are stored as versioned, structured JSON files (`schemaVersion`), allowing new chapters and mini-game levels to be added cleanly without modifying core app logic.
-* **Lightweight & Dependency-Minimal:** Built with plain **HTML, CSS, and JavaScript** using **SVG / HTML5 Canvas** for smooth 2D animations, packaged into a native Android APK via **Capacitor** and automated **GitHub Actions** builds.
-* **100% Offline & Private:** Zero logins, zero ads, zero analytics, and zero background network calls. Everything runs locally on your device.
-* **Safe Data Portability & Seamless Updates:** Signed consistently so APK updates preserve all local progress, backed by schema migration support and one-tap JSON backup export/import.
-* **Accessible UI:** Default dark/AMOLED-friendly interface with a light theme option, adjustable font scaling, and a reduced-motion mode.
+* **Core Structure:** Clean, lightweight **HTML5** skeleton engineered for fast WebView rendering.
+* **UI & Styling:** Custom responsive **CSS3** crafted for distraction-free study sessions.
+* **App Logic:** Pure **JavaScript** handling syllabus tracking, interactive states, and smart study tools.
+* **Native Packaging:** Wrapped into a standalone Android APK via **Capacitor** & automated **GitHub Actions** workflows.
 
 ---
 
-## 📚 Syllabus Scope
+## ✨ Key Features
 
-* **Physics (Class 11 & 12):** Mechanics, Thermodynamics, Waves, Electrodynamics, Optics, and Modern Physics.
-* **Chemistry (Class 11 & 12):** Physical, Organic, and Inorganic Chemistry.
-* **Biology (Class 11 & 12):** Cell Biology, Plant & Human Physiology, Genetics, Evolution, and Ecology.
+- 📚 **NCERT-Aligned Flow:** Structured around Class 11 & 12 Physics, Chemistry, and Biology.
+- 🤖 **Hybrid Study Assistant:** Quick concept breakdowns and smart problem-solving support.
+- ⚡ **Lightweight & Fast:** Built from scratch to run smoothly without bloated background overhead.
+- 📱 **Mobile-First Workflow:** Developed, tested, and shipped directly from a mobile Linux/Termux pipeline.
 
 ---
 
-## 🚀 Status
-In active architectural design and v1 development—starting with the core JSON schema, reusable 2D mini-game engines, spaced-repetition engine, and local backup system.
+## 📸 App Preview
+
+> *Apne phone se app ke 2–3 screenshots lekar repo mein ek `screenshots/` folder bana kar upload kar dena, phir neeche wale links mein file ka naam update kar dena:*
+
+<div align="center">
+  <img src="screenshots/home.png" alt="Home Screen" width="250" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="screenshots/study.png" alt="Study Mode" width="250" />
+</div>
+
+---
+
+## 🚀 Build & Installation
+
+1. Go to the **Actions** tab or **Releases** section of this repository.
+2. Download the latest compiled `app-debug.apk` artifact.
+3. Install on your Android device and start
