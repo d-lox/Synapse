@@ -32,7 +32,7 @@
           { "id": "ac", "title": "Alternating Current" },
           { "id": "em-waves", "title": "Electromagnetic Waves" },
           { "id": "ray-optics", "title": "Ray Optics and Optical Instruments", "path": "data/topics/physics-12-ray-optics.json" },
-          { "id": "wave-optics", "title": "Wave Optics" },
+          { "id": "wave-optics", "title": "Wave Optics", "path": "data/topics/physics-12-wave-optics.json" },
           { "id": "dual-nature", "title": "Dual Nature of Radiation and Matter" },
           { "id": "atoms", "title": "Atoms" },
           { "id": "nuclei", "title": "Nuclei" },
