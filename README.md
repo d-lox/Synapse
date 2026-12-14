@@ -48,11 +48,6 @@
 
 > The app is currently under development. :*
 
-<div align="center">
-  <img src="screenshots/home.png" alt="Home Screen" width="250" />
-  &nbsp;&nbsp;&nbsp;
-  <img src="screenshots/study.png" alt="Study Mode" width="250" />
-</div>
 
 ---
 
