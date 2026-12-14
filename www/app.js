@@ -991,11 +991,36 @@ function drawSettings(){
  $('settingsBody').innerHTML=h;
 }
 function groupBlock(key,title,body){
- return '<details class="group" '+(settingsOpen[key]!==false?'open':'')+' ontoggle="setGroupOpen(\''+key+'\',this.open)">'+
+ return '<details class="group" data-key="'+key+'" '+(settingsOpen[key]?'open':'')+' ontoggle="onGroupToggle(\''+key+'\',this.open)">'+
   '<summary class="groupHead"><span class="groupTitle">'+esc(title)+'</span><span class="groupChev">'+I.chev+'</span></summary>'+
   '<div class="groupCard">'+body+'</div></details>';
 }
-function setGroupOpen(key,on){settingsOpen[key]=!!on;}
+const SETTINGS_ORDER=['profile','study','appearance','feedback','data','about'];
+function onGroupToggle(key,on){
+ if(!!settingsOpen[key]===!!on)return;
+ setGroupOpen(key,on);
+}
+function setGroupOpen(key,on){
+ const i=SETTINGS_ORDER.indexOf(key);
+ if(i<0)return;
+ const next={};
+ SETTINGS_ORDER.forEach(function(k,idx){
+  if(on)next[k]=idx<=i;
+  else next[k]=idx<i?!!settingsOpen[k]:false;
+ });
+ settingsOpen=next;
+ syncGroups();
+}
+function syncGroups(){
+ const nodes=document.querySelectorAll('#settingsBody details.group');
+ Array.prototype.forEach.call(nodes,function(n){
+  const k=n.getAttribute('data-key');
+  if(!k)return;
+  if(settingsOpen[k]){
+   if(!n.hasAttribute('open'))n.setAttribute('open','');
+  }else if(n.hasAttribute('open'))n.removeAttribute('open');
+ });
+}
 function setTheme(t){S.prefs.theme=t;store();paint();drawSettings();buzz();}
 function setAccent(a){S.prefs.accent=a;store();paint();drawSettings();buzz();}
 function setGlassOp(v){S.prefs.glassOp=+v;store();paint();const el=$('glassVal');if(el)el.textContent=v+'%';}
