@@ -52,12 +52,11 @@
   <div id="mentorBody"></div>
 </section>
 
-<nav id="dock" class="dock glass">
-  <button data-tab="home" onclick="goTab('home')" aria-label="Home"><span data-ic="home"></span><b>Home</b></button>
-  <button data-tab="chapters" onclick="goTab('chapters')" aria-label="Chapters"><span data-ic="layers"></span><b>Chapters</b></button>
-  <button data-tab="practice" onclick="goTab('practice')" aria-label="Tests"><span data-ic="play"></span><b>Tests</b></button>
-  <button data-tab="mentor" onclick="goTab('mentor')" aria-label="Mentor"><span data-ic="sparkle"></span><b>Mentor</b></button>
-  <button data-tab="settings" onclick="goTab('settings')" aria-label="Settings"><span data-ic="sliders"></span><b>Settings</b></button>
+<nav id="dock" class="dock glass" aria-label="Main navigation">
+  <div class="dockPill" id="dockPill"></div>
+  <button data-tab="home" onclick="goTab('home')" aria-label="Home"><span class="dockIcon" data-ic="home"></span><b>Home</b></button>
+  <button data-tab="practice" onclick="goTab('practice')" aria-label="Practice"><span class="dockIcon" data-ic="play"></span><b>Practice</b></button>
+  <button data-tab="settings" onclick="goTab('settings')" aria-label="Settings"><span class="dockIcon" data-ic="sliders"></span><b>Settings</b></button>
 </nav>
 
 <div id="sheetWrap" class="sheetWrap" onclick="if(event.target===this)closeSheet()">

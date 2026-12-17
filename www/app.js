@@ -6,8 +6,8 @@ const KEY = 'synapse.save';
 const SCHEMA = 6;
 let BUILD = '1.0.0';
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const ACCENTS = ['teal','blue','purple','green','coral','yellow'];
-const ACCENT_HEX = {teal:'#7CF3E3',blue:'#7DA7FF',purple:'#C39BFF',green:'#7CF3A6',coral:'#FF9A7A',yellow:'#FFD66B'};
+const ACCENTS = ['teal','blue','purple','green','coral','yellow','pink'];
+const ACCENT_HEX = {teal:'#63EEDB',blue:'#7DA7FF',purple:'#C39BFF',green:'#7CF3A6',coral:'#FF9A7A',yellow:'#FFD66B',pink:'#FF8FC7'};
 
 const I = {
 home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
@@ -516,7 +516,7 @@ function drawHub(){
   html+=modeCard('lab','lab','Lab','Guided experiment',isHeroChapter()?false:'soon');
   html+=modeCard('links','bulb','Analogies','Connect chapters',false);
   html+='</div>';
-  html+='<div class="card testLaunch"><div class="rowBetween"><div style="display:flex;gap:11px;align-items:center"><div class="testIcon">'+I.test+'</div><div><b>Chapter test</b><p class="muted small" style="margin:2px 0 0">10 or 20 shuffled questions</p></div></div></div><div class="grid2"><button class="ghost" onclick="quickChapterTest(10)">10 questions</button><button class="primary" onclick="quickChapterTest(20)">20 questions</button></div>'+(isHeroChapter()?'<div class="quickRow" style="margin-top:10px"><button class="chipBtn" onclick="quickPyq()">Previous year · 10 questions</button></div>':'')+'</div>';
+  html+='<div class="card testLaunch"><div class="rowBetween"><div style="display:flex;gap:11px;align-items:center"><div class="testIcon">'+I.test+'</div><div><b>Chapter test</b><p class="muted small" style="margin:2px 0 0">Shuffled MCQs from this chapter</p></div></div></div><div class="chipRow" style="margin-top:12px"><button class="chipBtn" onclick="quickChapterTest(10)">10 Q</button><button class="chipBtn accent" onclick="quickChapterTest(20)">20 Q</button>'+(isHeroChapter()?'<button class="chipBtn" onclick="quickPyq()">PYQ 10</button>':'')+'</div></div>';
  }
  $('hubBody').innerHTML=html;
 }
@@ -802,10 +802,8 @@ function drawPractice(){
  $('practiceTop').innerHTML=pageHead('Practice','Build tests from any chapter');
  let h='';
  h+='<div class="statGrid"><div class="stat"><p class="eyebrow">Tests</p><b>'+tests.length+'</b><span>attempts</span></div><div class="stat"><p class="eyebrow">Average</p><b>'+avg+'%</b><span>accuracy</span></div><div class="stat"><p class="eyebrow">Best</p><b>'+best+'%</b><span>score</span></div></div>';
- h+='<div class="card testLaunch"><div class="rowBetween"><div style="display:flex;gap:11px;align-items:center"><div class="testIcon">'+I.test+'</div><div><b>Build a test</b><p class="muted small" style="margin:2px 0 0">Pick chapters, count and time.</p></div></div></div>';
- h+='<div class="grid2"><button class="ghost" onclick="quickPractice(10,0)">Quick 10</button><button class="primary" onclick="openBuilder()">Choose chapters</button></div></div>';
- h+='<div class="sectionHead"><h2>Quick start</h2><span class="small muted">Shuffled</span></div>';
- h+='<div class="quickRow"><button class="chipBtn" onclick="quickPractice(10,0)">10 questions</button><button class="chipBtn" onclick="quickPractice(20,0)">20 questions</button><button class="chipBtn" onclick="quickPractice(30,30)">30 in 30 min</button>'+(S.profile.goal==='neet'?'<button class="chipBtn" onclick="neetMix()">NEET mix · 24 min</button>':'')+'</div>';
+ h+='<div class="card testLaunch"><div class="rowBetween"><div style="display:flex;gap:11px;align-items:center"><div class="testIcon">'+I.test+'</div><div><b>Build a test</b><p class="muted small" style="margin:2px 0 0">Pick chapters, count and time.</p></div></div><button class="primary small" onclick="openBuilder()">Build</button></div>';
+ h+='<p class="eyebrow" style="margin:14px 0 8px">Quick start</p><div class="chipRow"><button class="chipBtn" onclick="quickPractice(10,0)">Quick 10</button><button class="chipBtn accent" onclick="quickPractice(20,0)">20 Q</button><button class="chipBtn" onclick="quickPractice(30,30)">30 Q · 30 min</button>'+(S.profile.goal==='neet'?'<button class="chipBtn" onclick="neetMix()">NEET mix</button>':'')+'</div></div>';
 
  const due=(S.revisit||[]).filter(x=>!x.due||x.due<=today()).length;
  h+='<div class="sectionHead"><h2>Revisit</h2><button class="textBtn" onclick="openRevisit()">Open</button></div>';
@@ -997,28 +995,16 @@ function groupBlock(key,title,body){
 }
 const SETTINGS_ORDER=['profile','study','appearance','feedback','data','about'];
 function onGroupToggle(key,on){
- if(!!settingsOpen[key]===!!on)return;
- setGroupOpen(key,on);
-}
-function setGroupOpen(key,on){
- const i=SETTINGS_ORDER.indexOf(key);
- if(i<0)return;
- const next={};
- SETTINGS_ORDER.forEach(function(k,idx){
-  if(on)next[k]=idx<=i;
-  else next[k]=idx<i?!!settingsOpen[k]:false;
- });
- settingsOpen=next;
- syncGroups();
+ settingsOpen[key]=!!on;
 }
 function syncGroups(){
  const nodes=document.querySelectorAll('#settingsBody details.group');
  Array.prototype.forEach.call(nodes,function(n){
   const k=n.getAttribute('data-key');
   if(!k)return;
-  if(settingsOpen[k]){
-   if(!n.hasAttribute('open'))n.setAttribute('open','');
-  }else if(n.hasAttribute('open'))n.removeAttribute('open');
+  const want=!!settingsOpen[k];
+  if(want){ if(!n.open)n.open=true; }
+  else { if(n.open)n.open=false; }
  });
 }
 function setTheme(t){S.prefs.theme=t;store();paint();drawSettings();buzz();}
@@ -1167,10 +1153,9 @@ function initDock(){
  const dock=$('dock');
  if(!dock||dock.dataset.ready==='1')return;
  dock.dataset.ready='1';
- const pill=document.createElement('span');
- pill.className='dockPill';
- dock.insertBefore(pill,dock.firstChild);
- const buttons=Array.prototype.slice.call(dock.querySelectorAll('button'));
+ let pill=dock.querySelector('.dockPill');
+ if(!pill){pill=document.createElement('span');pill.className='dockPill';pill.id='dockPill';dock.insertBefore(pill,dock.firstChild);}
+ const buttons=Array.prototype.slice.call(dock.querySelectorAll('button[data-tab]'));
  function points(){
   const dr=dock.getBoundingClientRect();
   return buttons.map(function(b){
@@ -1187,14 +1172,16 @@ function initDock(){
   pts.forEach(function(o,i){
    const d=Math.abs(o.cx-x)/(o.width*1.15||1);
    const k=Math.max(0,1-d);
-   o.b.style.transform='translateY('+(-5*k).toFixed(2)+'px) scale('+(1+.16*k).toFixed(3)+')';
+   const lift=(-7*k).toFixed(2);
+   const sc=(1+.18*k).toFixed(3);
+   o.b.style.transform='translateY('+lift+'px) scale('+sc+')';
    o.b.classList.toggle('near',i===nearest);
   });
   return nearest;
  }
  function reset(){
   buttons.forEach(function(b){b.style.transform='';b.classList.remove('near');});
-  const btn=dock.querySelector('button.active');
+  const btn=dock.querySelector('button.active')||buttons[0];
   if(btn){
    const pts=points();
    const i=buttons.indexOf(btn);
@@ -1214,7 +1201,7 @@ function initDock(){
   dockState.index=paint(e.clientX-dock.getBoundingClientRect().left);
   e.preventDefault();
  },{passive:false});
- function end(){
+ function end(e){
   if(!dockState.active)return;
   dockState.active=false;dock.classList.remove('dragging');
   const i=dockState.index;reset();
@@ -1236,7 +1223,7 @@ function initDock(){
 function syncDock(){
  const dock=$('dock');if(!dock)return;
  const pill=dock.querySelector('.dockPill');if(!pill)return;
- const btn=dock.querySelector('button.active');if(!btn)return;
+ const btn=dock.querySelector('button.active')||dock.querySelector('button[data-tab]');if(!btn)return;
  const dr=dock.getBoundingClientRect(),br=btn.getBoundingClientRect();
  if(!br.width)return;
  pill.style.width=br.width+'px';
