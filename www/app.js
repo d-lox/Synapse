@@ -78,6 +78,7 @@ function blank(){return {
  prefs:{theme:'dark',accent:'teal',glass:'on',glassOp:65,font:16,motion:'on',haptics:'on',sound:'on'},
  daily:{type:'chapters',target:3},
  today:{date:'',chapters:0,questions:0,cards:0,minutes:0,opened:[]},
+ history:[],
  streak:{last:'',count:0,best:0},
  progress:{chapters:{},answers:{},bookmarks:{}},
  tests:[], revisit:[], meta:{}, mentor:[], last:{sub:'physics',cls:'12',chapter:''}
@@ -117,6 +118,7 @@ function migrate(o){
  }
  n.tests=Array.isArray(o.tests)?o.tests.slice(0,40):[];
  n.revisit=Array.isArray(o.revisit)?o.revisit:[];
+ n.history=Array.isArray(o.history)?o.history.slice(-30):[];
  n.meta=Object.assign({},o.meta||{});
  n.mentor=Array.isArray(o.mentor)?o.mentor.slice(-40):[];
  n.last=Object.assign(n.last,o.last||{});
@@ -142,6 +144,15 @@ function paint(){
 }
 function bootDay(){
  const t=today();
+ if(S.today.date && S.today.date!==t){
+  S.history=Array.isArray(S.history)?S.history:[];
+  const prev={date:S.today.date,questions:S.today.questions||0,minutes:S.today.minutes||0,chapters:S.today.chapters||0};
+  if(prev.questions||prev.minutes||prev.chapters){
+   S.history=S.history.filter(x=>x.date!==prev.date);
+   S.history.push(prev);
+   S.history=S.history.slice(-14);
+  }
+ }
  if(S.today.date!==t)S.today={date:t,chapters:0,questions:0,cards:0,minutes:0,opened:[]};
  if(S.streak.last!==t){
   const y=new Date();y.setDate(y.getDate()-1);
@@ -149,7 +160,52 @@ function bootDay(){
   S.streak.last=t;
   S.streak.best=Math.max(S.streak.best||0,S.streak.count);
  }
+ // ensure today in history snapshot
+ S.history=Array.isArray(S.history)?S.history:[];
  store();
+}
+function activitySeries(days){
+ days=days||7;
+ const out=[];
+ for(let i=days-1;i>=0;i--){
+  const d=new Date();d.setDate(d.getDate()-i);
+  const key=fmtDate(d);
+  const h=(S.history||[]).find(x=>x.date===key);
+  const isToday=key===S.today.date;
+  const q=isToday?(S.today.questions||0):(h?h.questions||0:0);
+  out.push({date:key,label:MONTHS[d.getMonth()]+' '+d.getDate(),short:String(d.getDate()),q:q});
+ }
+ return out;
+}
+function activityGraph(){
+ const data=activitySeries(7);
+ const max=Math.max(5, ...data.map(x=>x.q));
+ const W=320,H=140,PX=18,PY=18,IW=W-PX*2,IH=H-PY*2;
+ const pts=data.map((d,i)=>{
+  const x=PX + (IW*(data.length===1?0:i/(data.length-1)));
+  const y=PY + IH - (IH*(d.q/max));
+  return {x,y,q:d.q,label:d.short};
+ });
+ let line='';
+ pts.forEach((p,i)=>{ line += (i===0?('M'+p.x.toFixed(1)+' '+p.y.toFixed(1)):(' L'+p.x.toFixed(1)+' '+p.y.toFixed(1))); });
+ // smooth curve
+ let smooth='';
+ pts.forEach((p,i)=>{
+  if(i===0){ smooth='M'+p.x.toFixed(1)+' '+p.y.toFixed(1); return; }
+  const prev=pts[i-1];
+  const cx=((prev.x+p.x)/2).toFixed(1);
+  smooth += ' C'+cx+' '+prev.y.toFixed(1)+', '+cx+' '+p.y.toFixed(1)+', '+p.x.toFixed(1)+' '+p.y.toFixed(1);
+ });
+ const area=smooth + ' L'+pts[pts.length-1].x.toFixed(1)+' '+(PY+IH).toFixed(1)+' L'+pts[0].x.toFixed(1)+' '+(PY+IH).toFixed(1)+' Z';
+ const dots=pts.map(p=>'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"></circle>').join('');
+ const labels=pts.map(p=>'<text x="'+p.x.toFixed(1)+'" y="'+(H-2)+'" text-anchor="middle" font-size="9" fill="var(--dim)">'+esc(p.label)+'</text>').join('');
+ const grid=[0,.5,1].map(t=>{const y=PY+IH-(IH*t);return '<line x1="'+PX+'" y1="'+y.toFixed(1)+'" x2="'+(W-PX)+'" y2="'+y.toFixed(1)+'" stroke="var(--line)" stroke-dasharray="4 4"/>';}).join('');
+ const total=data.reduce((a,b)=>a+b.q,0);
+ return '<div class="card activityCard"><div class="rowBetween" style="margin-bottom:8px"><div><p class="eyebrow">Daily activity</p><b style="font-size:1rem">Questions solved</b><p class="muted small" style="margin:2px 0 0">Last 7 days · '+total+' total</p></div><span class="badge">7 days</span></div>'
+ + '<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="160" aria-label="Daily activity graph">'
+ + '<defs><linearGradient id="agFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent)" stop-opacity=".35"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>'
+ + grid + '<path d="'+area+'" fill="url(#agFill)"></path><path d="'+smooth+'" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>' + dots + labels
+ + '</svg></div>';
 }
 function daysLeft(){
  if(!S.profile.exam)return 0;
@@ -419,8 +475,8 @@ function drawHome(){
  });
 
  html+='<div class="sectionHead"><h2>Practice</h2><button class="textBtn" onclick="goTab(\'practice\')">Open</button></div>';
- html+='<div class="card testLaunch"><div class="rowBetween"><div style="display:flex;gap:11px;align-items:center"><div class="testIcon">'+I.test+'</div><div><b>Start a test</b><p class="muted small" style="margin:2px 0 0">Questions are shuffled every attempt.</p></div></div></div>';
- html+='<div class="grid2"><button class="ghost" onclick="quickPractice(10,0)">10 questions</button><button class="primary" onclick="quickPractice(20,0)">20 questions</button></div></div>';
+ html+='<div class="card testLaunch"><div class="rowBetween"><div style="display:flex;gap:11px;align-items:center"><div class="testIcon">'+I.test+'</div><div><b>Start a test</b><p class="muted small" style="margin:2px 0 0">Questions are shuffled every attempt.</p></div></div><button class="primary small" onclick="goTab(\'practice\')">Practice</button></div>';
+ html+='<div class="chipRow" style="margin-top:12px"><button class="chipBtn" onclick="quickPractice(10,0)">Quick 10</button><button class="chipBtn accent" onclick="quickPractice(20,0)">20 Q</button><button class="chipBtn" onclick="openBuilder()">Custom</button></div></div>';
  $('homeBody').innerHTML=html;
 }
 function quickCard(icon,title,sub,fn){
@@ -1089,6 +1145,7 @@ function drawMenu(){
  h+='<div class="statGrid"><div class="stat"><p class="eyebrow">Streak</p><b>'+(S.streak.count||1)+'</b><span>days</span></div><div class="stat"><p class="eyebrow">Opened</p><b>'+openedCount()+'</b><span>chapters</span></div><div class="stat"><p class="eyebrow">Overall</p><b>'+pct+'%</b><span>progress</span></div></div>';
  const done=S.today.chapters||0,target=S.daily.target||3;
  h+='<div class="card"><div class="rowBetween"><div><p class="eyebrow">Today</p><b>'+done+' / '+target+' chapters</b></div><span class="chip">'+(S.today.questions||0)+' Qs</span></div><div class="bar"><i style="width:'+Math.min(100,done/target*100)+'%"></i></div></div>';
+ h+=activityGraph();
  h+='<div class="donutWrap">'+donut(pct,78)+'<div class="bars">';
  subjects().forEach(k=>{const p=subjectPct(k);h+='<div class="barRow"><b>'+esc(subjectName(k))+'</b><span class="barTrack"><i class="barFill" style="width:'+p+'%"></i></span><span>'+p+'%</span></div>';});
  h+='</div></div>';
@@ -1097,8 +1154,6 @@ function drawMenu(){
  h+=menuLink('formula','Formula vault','Every formula in one place','openVault()');
  h+=menuLink('test','Practice','Build a mixed test','goTab(\'practice\')');
  h+=menuLink('chart','Chapters','Browse the syllabus','goTab(\'chapters\')');
- h+=menuLink('sliders','Settings','Theme, glass, profile','goTab(\'settings\')');
- h+=menuLink('info','About','Version and credits','openAbout()');
  h+='</div>';
  h+='<p class="footer">Synapse v'+esc(BUILD)+'</p>';
  $('menuBody').innerHTML=h;
