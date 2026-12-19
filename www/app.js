@@ -137,8 +137,10 @@ function paint(){
  h.setAttribute('data-motion',S.prefs.motion);
  h.style.setProperty('--font',S.prefs.font+'px');
  const t=Math.max(0,Math.min(100,+S.prefs.glassOp||0));
- h.style.setProperty('--glass-alpha',((100-t)/100*.72).toFixed(3));
- h.style.setProperty('--glass-blur',(4+(100-t)/100*26).toFixed(0)+'px');
+ const strength=(100-t)/100; // 0 = clear, 1 = frosted
+ h.style.setProperty('--glass-alpha',(strength*.72).toFixed(3));
+ h.style.setProperty('--glass-blur',(4+strength*28).toFixed(0)+'px');
+ h.style.setProperty('--glass-hi',strength.toFixed(3));
  const m=document.querySelector('meta[name="theme-color"]');
  if(m)m.setAttribute('content',S.prefs.theme==='light'?'#F7F3EA':'#070A10');
 }
@@ -1010,6 +1012,7 @@ function drawSettings(){
  b+='<div class="rowItem"><div class="grow"><b>Current goal</b><small>'+esc(goalName())+' · '+esc(pretty(S.profile.exam))+'</small></div><span class="badge">'+esc(mdText(daysLeft()))+'</span></div>';
  h+=groupBlock('profile','Profile',b);
 
+ b='';
  b+='<div class="rowItem"><div class="grow"><b>Daily target</b><small>Chapters per day</small></div><div class="stepper"><button onclick="stepTarget(-1)">-</button><b>'+S.daily.target+'</b><button onclick="stepTarget(1)">+</button></div></div>';
  b+='<div class="rowItem"><div class="grow"><b>Exam date</b><small>'+esc(pretty(S.profile.exam))+' · '+esc(mdText(daysLeft()))+'</small></div><button class="dateChip" onclick="openDateSheet()">'+I.cal+' Edit</button></div>';
  b+='<div class="rowItem column"><b>Target exam</b><div class="segmented tight" style="margin-top:8px">'+[['neet','NEET'],['jee','JEE'],['boards','Boards'],['iat','IAT']].map(x=>'<button class="'+(S.profile.goal===x[0]?'active':'')+'" onclick="setGoal(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
@@ -1019,6 +1022,7 @@ function drawSettings(){
  }
  h+=groupBlock('study','Study',b);
 
+ b='';
  b+='<div class="rowItem column"><b>Theme</b><div class="segmented tight" style="margin-top:8px">'+[['dark','Dark'],['light','Light']].map(x=>'<button class="'+(S.prefs.theme===x[0]?'active':'')+'" onclick="setTheme(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
  b+='<div class="rowItem column"><b>Accent</b><div class="swatches" style="margin-top:10px">'+ACCENTS.map(a=>'<button class="swatch '+(S.prefs.accent===a?'active':'')+'" style="--sw:'+ACCENT_HEX[a]+'" onclick="setAccent(\''+a+'\')"></button>').join('')+'</div></div>';
  b+=switchRow('glass','Liquid glass','Frosted dock, drawer and sheets');
@@ -1027,15 +1031,18 @@ function drawSettings(){
  b+=switchRow('motion','Reduce motion','Turn off transitions and animations');
  h+=groupBlock('appearance','Appearance',b);
 
+ b='';
  b+=switchRow('haptics','Haptics','A small vibration on taps');
  b+=switchRow('sound','Touch sound','A quiet click on buttons');
  h+=groupBlock('feedback','Feedback',b);
 
+ b='';
  b+='<div class="rowItem"><div class="grow"><b>Backup progress</b><small>Copy a text backup</small></div><button class="iconBtn" onclick="openBackup()">'+I.download+'</button></div>';
  b+='<div class="rowItem"><div class="grow"><b>Restore backup</b><small>Paste a previous backup</small></div><button class="iconBtn" onclick="openRestore()">'+I.upload+'</button></div>';
  b+='<div class="rowItem danger"><div class="grow"><b>Reset everything</b><small>Delete all progress on this phone</small></div><button class="iconBtn" onclick="askReset()">'+I.trash+'</button></div>';
  h+=groupBlock('data','Data',b);
 
+ b='';
  b+='<div class="rowItem"><div class="grow"><b>Synapse</b><small>Offline revision for NEET, JEE, Boards and IAT</small></div><span class="badge">v'+esc(BUILD)+'</span></div>';
  b+='<div class="rowItem" onclick="openAbout()"><div class="grow"><b>About this build</b><small>Version, storage and credits</small></div><div class="chev">'+I.arrow+'</div></div>';
  h+=groupBlock('about','About',b);
