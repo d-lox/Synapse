@@ -847,8 +847,7 @@ function addRevisit(q,ctx){
 'use strict';
 /* Synapse practice, settings, mentor, drawer, sheets and boot */
 
-let settingsOpen={profile:false,study:false,appearance:false,feedback:false,data:false,about:false};
-function resetSettings(){Object.keys(settingsOpen).forEach(function(k){settingsOpen[k]=false;});}
+function resetSettings(){}
 
 /* ---------- practice ---------- */
 function drawPractice(){
@@ -1045,23 +1044,9 @@ function drawSettings(){
  $('settingsBody').innerHTML=h;
 }
 function groupBlock(key,title,body){
- return '<details class="group" data-key="'+key+'" '+(settingsOpen[key]?'open':'')+' ontoggle="onGroupToggle(\''+key+'\',this.open)">'+
-  '<summary class="groupHead"><span class="groupTitle">'+esc(title)+'</span><span class="groupChev">'+I.chev+'</span></summary>'+
-  '<div class="groupCard">'+body+'</div></details>';
-}
-const SETTINGS_ORDER=['profile','study','appearance','feedback','data','about'];
-function onGroupToggle(key,on){
- settingsOpen[key]=!!on;
-}
-function syncGroups(){
- const nodes=document.querySelectorAll('#settingsBody details.group');
- Array.prototype.forEach.call(nodes,function(n){
-  const k=n.getAttribute('data-key');
-  if(!k)return;
-  const want=!!settingsOpen[k];
-  if(want){ if(!n.open)n.open=true; }
-  else { if(n.open)n.open=false; }
- });
+ return '<div class="group" data-key="'+key+'">'+
+  '<div class="groupHead static"><span class="groupTitle">'+esc(title)+'</span></div>'+
+  '<div class="groupCard">'+body+'</div></div>';
 }
 function setTheme(t){S.prefs.theme=t;store();paint();drawSettings();buzz();}
 function setAccent(a){S.prefs.accent=a;store();paint();drawSettings();buzz();}
