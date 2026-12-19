@@ -81,7 +81,7 @@ function blank(){return {
  history:[],
  streak:{last:'',count:0,best:0},
  progress:{chapters:{},answers:{},bookmarks:{}},
- tests:[], revisit:[], meta:{}, mentor:[], last:{sub:'physics',cls:'12',chapter:''}
+ tests:[], revisit:[], meta:{}, mentor:[], ai:{enabled:false,downloaded:false,installed:false,model:'Qwen 3.5 2B (Q4_K_M)'}, last:{sub:'physics',cls:'12',chapter:''}
 };}
 function fixCP(p){
  const b={opened:'',visits:0,summary:0,formula:0,topics:{},cards:{},topicTotal:0,cardTotal:0,test:{attempts:0,best:0,last:0,correct:0,total:0}};
@@ -121,6 +121,7 @@ function migrate(o){
  n.history=Array.isArray(o.history)?o.history.slice(-30):[];
  n.meta=Object.assign({},o.meta||{});
  n.mentor=Array.isArray(o.mentor)?o.mentor.slice(-40):[];
+ n.ai=Object.assign({enabled:false,downloaded:false,installed:false,model:'Qwen 3.5 2B (Q4_K_M)'}, (o.ai&&typeof o.ai==='object')?o.ai:{});
  n.last=Object.assign(n.last,o.last||{});
  n.schema=SCHEMA;
  return n;
@@ -460,8 +461,8 @@ function drawHome(){
  html+='<div class="quickGrid">';
  html+=quickCard('play','Continue',last&&last.ch?last.ch.title:'Start a chapter','continueLast()');
  html+=quickCard('test','Practice','Shuffled questions','goTab(\'practice\')');
+ html+=quickCard('sparkle','Mentor','Ask AI · offline','goTab(\'mentor\')');
  html+=quickCard('formula','Formulas','Quick formula vault','openVault()');
- html+=quickCard('refresh','Revisit','Repair weak answers','openRevisit()');
  html+='</div>';
 
  html+='<div class="sectionHead"><h2>Subjects</h2><button class="textBtn" onclick="goTab(\'chapters\')">All chapters</button></div>';
@@ -1142,6 +1143,7 @@ function drawMenu(){
  subjects().forEach(k=>{const p=subjectPct(k);h+='<div class="barRow"><b>'+esc(subjectName(k))+'</b><span class="barTrack"><i class="barFill" style="width:'+p+'%"></i></span><span>'+p+'%</span></div>';});
  h+='</div></div>';
  h+='<div class="drawerLinks">';
+ h+=menuLink('sparkle','Mentor','Offline AI study partner','goTab(\'mentor\')');
  h+=menuLink('refresh','Revisit','Wrong answers, next day','openRevisit()');
  h+=menuLink('formula','Formula vault','Every formula in one place','openVault()');
  h+=menuLink('test','Practice','Build a mixed test','goTab(\'practice\')');
@@ -1526,15 +1528,29 @@ function drawLabDone(){
 }
 
 /* ---------- mentor ---------- */
+const AI_MODEL = {
+ name:'Qwen 3.5 2B (Q4_K_M)',
+ file:'Qwen3.5-2B-Instruct-Q4_K_M.gguf',
+ // Official model page/download source (user can pick the exact Q4_K_M file)
+ page:'https://huggingface.co/bartowski/Qwen_Qwen3.5-2B-Instruct-GGUF',
+ url:'https://huggingface.co/bartowski/Qwen_Qwen3.5-2B-Instruct-GGUF/resolve/main/Qwen_Qwen3.5-2B-Instruct-Q4_K_M.gguf',
+ size:'~1.6 GB',
+ note:'Optional on-device AI model for Mentor.'
+};
+function ensureAi(){ if(!S.ai||typeof S.ai!=='object') S.ai={enabled:false,downloaded:false,installed:false,model:AI_MODEL.name}; return S.ai; }
 function drawMentor(){
  if(!S.mentor)S.mentor=[];
+ const ai=ensureAi();
  $('mentorTop').innerHTML=pageHead('Mentor','On-device study partner');
  let h='';
- h+='<div class="card mentorHero"><div class="orb">'+I.sparkle+'</div><p class="eyebrow">Synapse Mentor</p><h2>Ask your own notes</h2><p class="muted small">Runs fully on this phone. Answers are built from the chapter notes, formulas and your progress. Nothing is sent anywhere.</p><span class="badge">Offline</span></div>';
+ h+='<div class="card mentorHero"><div class="orb">'+I.sparkle+'</div><p class="eyebrow">Synapse Mentor</p><h2>Ask your study mentor</h2><p class="muted small">Works offline from your chapter notes and progress. You can also download an optional on-device AI model for smarter answers, study advice, and question practice.</p><span class="badge">'+(ai.downloaded?'AI model saved':'Offline notes')+'</span></div>';
+ h+='<div class="card"><div class="rowBetween" style="gap:12px"><div style="min-width:0"><p class="eyebrow">Offline AI model (optional)</p><b>'+esc(AI_MODEL.name)+'</b><p class="muted small" style="margin:4px 0 0">'+esc(AI_MODEL.size)+' · Q4_K_M · runs on phone (no account). '+(ai.downloaded?'Marked as downloaded.':'Not downloaded.')+'</p></div><button class="primary small" onclick="openAiModelSheet()">'+(ai.downloaded?'Manage':'Download')+'</button></div>';
+ h+='<div class="rowItem" style="padding:12px 0 0;margin-top:10px;border-top:1px solid var(--line);border-bottom:0"><div class="grow"><b>Use AI model when available</b><small>Mentor uses your notes now; this enables AI mode when the model is installed.</small></div><button class="switch" data-on="'+(ai.enabled?'1':'0')+'" onclick="toggleAiEnabled()"></button></div>';
+ h+='<p class="muted small" style="margin:10px 0 0">The mentor can use your app data (goal, exam date, progress, weak chapters, chapter notes) to give study advice and create practice questions.</p></div>';
  h+='<div class="promptChips">'+['Explain wave optics','What should I revise?','Show formulas','Quiz me'].map(x=>'<button class="chipBtn" onclick="mentorPrompt(\''+esc(x)+'\')">'+esc(x)+'</button>').join('')+'</div>';
  h+='<div class="chatList" id="chatList">'+mentorMessages()+'</div>';
  h+='<div class="mentorBar"><input id="mentorInput" placeholder="Ask about any chapter..." maxlength="220" autocomplete="off" onkeydown="if(event.key===\'Enter\')askMentor()"><button class="sendBtn" aria-label="Send" onclick="askMentor()">'+I.send+'</button></div>';
- h+='<p class="footer">Mentor answers come from offline notes, not a cloud model.</p>';
+ h+='<p class="footer">Mentor works offline from your notes. Optional AI model: '+esc(AI_MODEL.name)+'.</p>';
  $('mentorBody').innerHTML=h;
  scrollChat();
 }
@@ -1564,6 +1580,64 @@ function mentorPrompt(text){
  if(inp)inp.value=text;
  askMentor();
 }
+
+function toggleAiEnabled(){
+ const ai=ensureAi();
+ ai.enabled=!ai.enabled;
+ store();
+ drawMentor();
+ toast(ai.enabled?'AI model mode enabled':'AI model mode turned off');
+}
+function downloadAiModel(){ openAiModelSheet(); }
+function openAiModelSheet(){
+ const ai=ensureAi();
+ let h='<h2>'+esc(AI_MODEL.name)+'</h2>';
+ h+='<p class="muted small">Optional offline model for Mentor. It is not required for Synapse to work.</p>';
+ h+='<div class="card" style="margin-top:10px"><p class="eyebrow">Model</p><b>'+esc(AI_MODEL.name)+'</b><p class="muted small" style="margin:6px 0 0">Format: GGUF (Q4_K_M) · Size: '+esc(AI_MODEL.size)+'</p><p class="muted small" style="margin:6px 0 0">Use: study answers, question generation, revision advice using your Synapse progress.</p></div>';
+ h+='<div class="card"><p class="eyebrow">How to use</p><p class="muted small" style="margin:0">1. Download the model file (Q4_K_M).<br>2. Keep it on your phone.<br>3. Mark as downloaded here. Full in-app AI chat needs an on-device AI engine build (coming when we add the native AI runtime). For now Mentor works offline from your notes.</p></div>';
+ h+='<div class="grid2" style="margin-top:12px"><button class="ghost" onclick="copyAiLink()">Copy link</button><button class="primary" onclick="startAiDownload()">Download</button></div>';
+ h+='<div class="grid2" style="margin-top:10px"><button class="ghost" onclick="markAiDownloaded('+(ai.downloaded?'false':'true')+')">'+(ai.downloaded?'Mark not downloaded':'Mark downloaded')+'</button><button class="ghost" onclick="closeSheet()">Close</button></div>';
+ h+='<p class="muted small" style="margin-top:12px">Download source: Hugging Face (bartowski GGUF). You can choose the Q4_K_M file from the model page.</p>';
+ openSheet(h);
+}
+function copyAiLink(){
+ const txt=AI_MODEL.url;
+ try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(()=>toast('Model link copied')); return; } }catch(e){}
+ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('Model link copied');}catch(e){toast('Could not copy');} ta.remove();
+}
+function startAiDownload(){
+ const ai=ensureAi();
+ // Open the official model download URL in browser/downloader (works on Android)
+ try{
+  window.open(AI_MODEL.url,'_blank');
+  toast('Download started/opened');
+ }catch(e){
+  location.href=AI_MODEL.url;
+ }
+ // leave as not downloaded until user confirms
+}
+function markAiDownloaded(v){
+ const ai=ensureAi();
+ ai.downloaded=!!v;
+ if(ai.downloaded) ai.enabled=true;
+ store();
+ closeSheet();
+ drawMentor();
+ toast(ai.downloaded?'Model marked as downloaded':'Model marked as not downloaded');
+}
+function mentorContext(){
+ const subs=subjects().map(k=>subjectName(k)+': '+subjectPct(k)+'%').join(', ');
+ const weak=contentChapters().map(x=>{
+  const p=S.progress.chapters[chapterKey(x.sub,x.cls,x.ch)]||{};
+  return {title:x.ch.title,sub:subjectName(x.sub),pct:chapterPct(chapterKey(x.sub,x.cls,x.ch)),visits:(p.visits||0)};
+ }).filter(x=>x.visits>0).sort((a,b)=>a.pct-b.pct).slice(0,3);
+ return {
+  name:S.profile.name||'Student', goal:goalName(), exam:pretty(S.profile.exam), days:daysLeft(),
+  overall:overallPct(), subjects:subs,
+  weak:weak.map(x=>x.title+' ('+x.pct+'%)').join(', ')||'No weak chapter data yet',
+  today:(S.today.questions||0)+' questions today'
+ };
+}
 async function askMentor(){
  if(mentorBusy)return;
  const inp=$('mentorInput');
@@ -1584,13 +1658,19 @@ async function askMentor(){
 async function mentorRespond(q){
  const raw=q.toLowerCase().trim();
  if(!raw)return {t:'Ask me anything about the chapters in the app.'};
- if(/^(hi|hello|hey|good morning|good evening)\b/.test(raw))return {t:'Hello '+(S.profile.name||'there')+'. I can explain a topic, list formulas, suggest what to revise, or start a test. Everything stays on this phone.'};
- if(/what can you do|how do you work|help me|who are you/.test(raw))return {t:'I am the Synapse Mentor. I search the offline chapter notes for the topic you name, show the matching explanation and formulas, and use your saved progress to suggest what to revise. I can also start a shuffled test. No internet and no account are needed.'};
+ if(/^(hi|hello|hey|good morning|good evening)\b/.test(raw)){
+  const ctx=mentorContext();
+  return {t:'Hello '+(S.profile.name||'there')+'. I can help with study advice, chapter explanations, formulas, and quick tests. Goal: '+ctx.goal+' · '+ctx.days+' days left. Weak area: '+ctx.weak+'.'};
+ }
+ if(/what can you do|how do you work|help me|who are you/.test(raw))return {t:'I am the Synapse Mentor. I use your offline chapter notes and your progress (goal, exam date, weak chapters, questions done) to guide you. I can also prepare a practice test. Optional on-device AI model: '+AI_MODEL.name+' (download from Mentor).'};
  if(/how many days|exam date|countdown|when is my exam/.test(raw)){
   const n=daysLeft();
   return {t:(n>=0?n+' days are left':'The target date has passed')+' before '+goalName()+' on '+pretty(S.profile.exam)+'. '+(n>0?'A steady chapter a day still leaves room for revision.':'Update the date in Settings or the menu if it has changed.'),a:{label:'Open date settings',fn:'openDateSheet()'}};
  }
- if(/what should i (revise|study)|what next|next chapter|study plan|weakest/.test(raw))return mentorNext();
+ if(/what should i (revise|study)|what next|next chapter|study plan|weakest|advice|plan/.test(raw))return mentorNext();
+ if(/make|create|generate/.test(raw) && /question|mcq|quiz|test/.test(raw)){
+  return {t:'I can make a practice test from the chapters you have. Pick a quick test now, or build a custom one. (When the on-device AI model is connected, Mentor will also generate fresh questions.)',a:{label:'Build a test',fn:'goTab(\'practice\')'}};
+ }
  if(/formula|equation|expression/.test(raw)&&!/explain/.test(raw)){
   const f=await mentorFormulas(q);
   if(f)return f;
@@ -1604,7 +1684,8 @@ async function mentorRespond(q){
  const found=await mentorFind(q);
  if(found)return found;
  if(/quiz|test me|practice|questions/.test(raw))return {t:'A shuffled test is the fastest way to find gaps. Ten questions takes about ten minutes.',a:{label:'Start a 10 question test',fn:'quickPractice(10,0)'}};
- return {t:'I could not match that to a topic in the installed notes. Try a chapter name such as Wave Optics, a idea such as fringe width or Malus law, or ask what to revise next.',a:{label:'Browse chapters',fn:"goTab('chapters')"}};
+ const ctx=mentorContext();
+ return {t:'I could not match that to a specific note. You can ask me to explain a chapter, show formulas, suggest what to revise, or make a test.\n\nYour status: '+ctx.goal+' · '+ctx.days+' days left · '+ctx.overall+'% overall · '+ctx.today+'.',a:{label:'Browse chapters',fn:"goTab('chapters')"}};
 }
 function chapterOverview(t,x){
  const pts=(t.summary&&t.summary.points||[]).slice(0,3);
